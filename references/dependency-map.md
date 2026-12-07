@@ -92,6 +92,13 @@ and flags them.
 - content:content-gap
 - bulletproof
 
+### references/branding/default-style.md
+- reporting:monthly-report (report styling)
+- reporting:seo-news-brief (deck styling)
+- reporting:seo-report (report styling)
+- reporting:algorithm-update (report styling)
+- aggregation:template-learn (baseline to compare against learned formats)
+
 ### references/tools/*.md
 - aggregation:tool-setup
 - reporting:report-setup

@@ -105,6 +105,7 @@ will select the right one. Skills are organized by category.
 | `technical:schema-generator` | JSON-LD structured data for any page type |
 | `technical:redirect-mapper` | Build redirect maps for migrations |
 | `technical:technical-audit` | Structured technical SEO walkthrough |
+| `technical:screaming-frog-reader` | Ingest SF crawl exports, return prioritized fixes |
 
 ### Content
 | Skill | What it does |
@@ -162,6 +163,44 @@ overrides client style guides, blueprints, and built-in rules.
 
 **Priority order:** Operator feedback → Client style guide → Blueprint style rules →
 Anti-AI baseline → Skill-specific guidance.
+
+## Export fallback (universal)
+Every skill that uses external data must accept a pasted or uploaded export as a
+fallback when no connector is available. This is non-negotiable — the team will often
+work without MCP connectors set up.
+
+**Accepted formats:** CSV, TSV, XLSX (pasted or uploaded), Google Sheets link,
+pasted table text, PDF export, screenshot of a dashboard.
+
+**How it works:**
+1. Skill checks for the relevant MCP connector
+2. Not found → check for API key
+3. Not found → ask: "I don't have a live connection to [tool]. You can either
+   set one up (see CONNECTORS.md) or paste/upload an export. Here's how to
+   get the data I need:"
+4. Provide exact export steps for the tool (from `references/tools/[tool].md`)
+5. Accept whatever the operator provides and work with it
+6. State in the output: "Data source: [tool] export ([date])" — never hide the
+   data source
+
+**For Google Search Console exports:**
+- Performance → Export → CSV or Google Sheets
+- State the date range of the export
+- Note: GSC exports are limited to 1000 rows unless using the API
+
+**For GA4 exports:**
+- Reports → Export → CSV or Google Sheets
+- Or: Explorations → Export → CSV
+- State the date range and any applied filters
+
+**Skills never refuse to work because a connector is missing.** They adapt to
+whatever data is available and state what they're working with.
+
+## Default branding
+`references/branding/default-style.md` defines the neutral visual style — colors,
+fonts, report and deck styling — used when no client or company brand guide is
+provided. Any brand guide uploaded to the project overrides these defaults.
+No agency or client branding appears in default output.
 
 ## Template system
 Skills that produce deliverables check for blueprints before using their built-in format.
