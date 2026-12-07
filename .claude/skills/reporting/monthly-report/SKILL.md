@@ -1,0 +1,108 @@
+---
+name: monthly-report
+description: Build a fresh monthly SEO report from the client's report blueprint — fetch data, guide data acquisition, and draft the report.
+---
+
+# Monthly Report Generator
+
+## When to use
+When the user wants to build this month's SEO report. Requires a report blueprint from
+the `report-setup` skill (or a report template uploaded to the project).
+
+## Required input
+- A confirmed report blueprint or template in the project
+- The reporting month (or confirm with the user: "Building the report for [month year]?")
+
+## Process
+
+### 1. Confirm the reporting period
+- Determine the reporting month from context or ask the user
+- Calculate the exact date ranges using the blueprint's date logic (reporting period,
+  comparison period, YoY period, etc.)
+- Confirm with the user: "Building the [Month Year] report. Reporting period: [dates].
+  Comparing to: [dates]. Correct?"
+
+### 2. Check connectors
+Before fetching, check which data connectors are available:
+- **Google Search Console** — rankings, clicks, impressions, CTR, index coverage
+- **Google Analytics 4** — traffic, conversions, engagement
+- **SEMrush / Ahrefs** — keyword tracking, competitive data, backlinks
+- **PageSpeed Insights** — Core Web Vitals
+
+For each data source the blueprint requires, use the best available method (MCP →
+API → browser → manual export). If a key connector is missing, recommend it and
+provide manual export steps. See `CONNECTORS.md` for setup.
+
+### 3. Fetch available data
+Using the blueprint's data map, pull what's accessible:
+- **Connectors/MCP tools** — Fetch from any connected data sources automatically
+- **Web sources** — Pull publicly available data if applicable
+- Report what was fetched and what's still needed
+
+### 3. Guide data acquisition
+For every data point that can't be fetched automatically:
+- Walk the user through pulling it, one source at a time
+- Give exact instructions from the blueprint's acquisition guide:
+  - Where to go (URL or tool name)
+  - What filters to set
+  - What date range to select
+  - What format to export or how to copy it
+- Accept data as: pasted text, uploaded CSV/Excel, screenshots, or typed numbers
+- Confirm each data set as received: "Got it — [source] data for [date range]. Moving on."
+- Track progress: "Still need: [remaining items]"
+
+Do not rush the user. Wait for each data set before moving to the next. If the user
+wants to skip a section or data point, note it and move on.
+
+### 4. Validate the data
+Before drafting, check the data for:
+- **Completeness** — Is every section's data accounted for? Flag gaps.
+- **Consistency** — Do the numbers make sense relative to each other? (e.g., clicks
+  shouldn't exceed impressions, CTR should equal clicks ÷ impressions)
+- **Date alignment** — Is all data from the same reporting period?
+- **Anomalies** — Any dramatic spikes or drops that should be called out in the narrative
+
+Raise anything that looks off: "The organic traffic number seems [high/low] compared to
+last month. Want me to use it as-is, or double-check the source?"
+
+### 5. Build the first draft
+Using the blueprint's template, populate every section:
+- **Data sections** — Fill in all metrics, tables, and chart data exactly as the template
+  structures them
+- **Comparisons** — Calculate all period-over-period changes, clearly showing direction
+  (improved/declined) and magnitude
+- **Narrative sections** — Write analysis following the client's style and voice:
+  - What happened (the data)
+  - Why it matters (the impact)
+  - What to do about it (the action)
+- **Recommendations** — Based on the data, provide actionable next steps tied to specific
+  findings
+
+### 6. Review with the user
+Present the draft and ask for feedback:
+- "Here's the first draft. I'll walk you through it section by section, or you can
+  review it all and tell me what to change."
+- Apply revisions as upgrades — each draft stronger than the last
+- Track what version you're on if multiple rounds of edits
+
+## Output format
+Match the blueprint's template structure exactly. If the original report was slides, format
+for slides (concise, one idea per slide, visual-ready). If it was a document, format as a
+document.
+
+Output as plain text unless the user asks for a specific format. The user builds the final
+slides/document.
+
+## Core rules
+- **Never invent data.** Every number comes from a source the user provided or Monarch
+  fetched. If a data point is missing, leave a placeholder and flag it — never fill it in.
+- **Respect the blueprint.** The report structure matches what was set up. Don't add or
+  remove sections without asking.
+- **Position and CTR rules apply.** All ranking and CTR analysis follows the core SEO
+  concepts in the agent config. Lower position number = better. CTR is always evaluated
+  relative to position.
+- **Attribute changes correctly.** When reporting performance changes, don't just state
+  the delta — explain the likely driver if the data supports it. If it doesn't, say the
+  cause is unclear rather than speculating.
+- **No spin.** Report declines plainly. A bad month is a bad month — frame it honestly
+  with what to do about it, not with softened language that hides the problem.

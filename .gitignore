@@ -1,0 +1,22 @@
+# Client-specific files (never commit)
+blueprint-*-*.md
+style-feedback.md
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Editor
+*.swp
+*.swo
+*~
+.vscode/
+.idea/
+
+# Node (if Playwright is installed locally)
+node_modules/
+
+# Python
+__pycache__/
+*.pyc
+.venv/

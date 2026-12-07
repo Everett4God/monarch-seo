@@ -1,0 +1,131 @@
+# Dependency Map — References → Skills
+
+This file maps which reference files feed which skills. When search-status updates a
+reference file, it reads this map to identify which skills are affected by the change
+and flags them.
+
+## How to use
+- When a reference file is updated, check this map for affected skills
+- Flag each affected skill to the operator: "[skill] uses [reference] which was just
+  updated — the skill's output may differ from previous runs"
+- When adding a new skill, add its dependencies here
+- When adding a new reference file, add it here with its consumers
+
+## Map
+
+### references/google/search-essentials.md
+- content:serp-analysis
+- content:content-brief
+- technical:technical-audit
+- bulletproof (SEO-specific verification)
+
+### references/google/technical-seo.md
+- technical:technical-audit
+- technical:redirect-mapper
+- reporting:monthly-report (CWV reporting)
+
+### references/google/content-quality.md
+- content:content-brief
+- content:content-gap
+- bulletproof (content quality claims)
+
+### references/google/on-page.md
+- content:title-meta-optimizer
+- content:content-brief
+- content:internal-linking
+
+### references/google/structured-data.md
+- technical:schema-generator
+
+### references/google/schema-registry.md
+- technical:schema-generator
+- content:serp-analysis (SERP feature eligibility)
+- technical:technical-audit (schema audit)
+- content:content-brief (schema recommendations)
+
+### references/google/serp-features.md
+- content:serp-analysis
+- reporting:monthly-report (SERP feature impact)
+- reporting:seo-news-brief (AI Overviews coverage)
+
+### references/google/search-console.md
+- technical:gsc-regex
+- reporting:monthly-report
+- reporting:report-setup
+
+### references/bing/webmaster-guidelines.md
+- content:serp-analysis (Bing-specific)
+- bulletproof (Bing claims)
+
+### references/bing/indexing.md
+- technical:technical-audit (Bing-specific)
+
+### references/bing/content.md
+- content:content-brief (Bing-specific)
+
+### references/bing/structured-data.md
+- technical:schema-generator (Bing support)
+
+### references/ai-search/google-aio.md
+- content:serp-analysis (AIO impact)
+- reporting:monthly-report (AIO metrics)
+- reporting:seo-news-brief
+- bulletproof (AIO claims)
+
+### references/ai-search/chatgpt-search.md
+- reporting:seo-news-brief
+- bulletproof (ChatGPT search claims)
+
+### references/ai-search/perplexity.md
+- reporting:seo-news-brief
+- bulletproof (Perplexity claims)
+
+### references/ai-search/bing-copilot.md
+- reporting:seo-news-brief
+
+### references/cross-platform/technical-fundamentals.md
+- technical:technical-audit
+- technical:redirect-mapper
+
+### references/cross-platform/content-fundamentals.md
+- content:content-brief
+- content:content-gap
+- bulletproof
+
+### references/tools/*.md
+- aggregation:tool-setup
+- reporting:report-setup
+- reporting:monthly-report
+
+---
+
+## Reverse map — skills that call other skills
+
+### page-reader (called by)
+- technical:schema-generator (audit existing schema on live pages)
+- technical:technical-audit (rendering inspection, CWV, mobile layout)
+- content:serp-analysis (view SERP results, analyze competitor pages)
+- content:content-brief (analyze competitor page layouts and structure)
+- content:title-meta-optimizer (see current rendering of titles/descriptions)
+- content:cannibalization-audit (compare page content visually)
+- content:internal-linking (verify link context on live pages)
+- reporting:monthly-report (view dashboards, pull visual context)
+
+### search-status (called by)
+- monarch-tasks (Monday review verification pipeline)
+- feed-update (verify article claims against primary sources)
+- All skills (before recency-sensitive operations)
+
+### schema-generator (called by)
+- content:content-brief (schema recommendations)
+- technical:technical-audit (schema audit section)
+- content:serp-analysis (SERP feature eligibility)
+
+### template-learn (blueprints consumed by)
+- reporting:monthly-report
+- reporting:seo-news-brief
+- reporting:seo-report
+- reporting:algorithm-update
+- content:content-brief
+- technical:technical-audit
+- All skills that produce deliverables (blueprint lookup chain)
