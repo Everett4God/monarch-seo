@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SEO News Brief — December 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --hull: #2D3436;
+    --plate: #3D4F5F;
+    --stripe: #FFFFFF;
+    --undercoat: #DFE6E9;
+    --accent: #00B4D8;
+    --accent-bright: #48CAE4;
+    --signal-green: #00E676;
+    --signal-amber: #FFD600;
+    --signal-red: #FF1744;
+    --signal-gray: #90A4AE;
+    --surface: #F8F9FA;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Barlow', 'Segoe UI', system-ui, sans-serif;
+    background: #1a1a1a;
+    padding: 32px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 32px;
+  }
+
+  /* Slide frame */
+  .slide {
+    width: 960px;
+    height: 540px;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 4px 24px rgba(0,0,0,0.4);
+  }
+
+  /* Slide footer */
+  .slide-footer {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 32px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 40px;
+    font-family: 'Barlow Condensed', 'Arial Narrow', system-ui, sans-serif;
+    font-size: 8pt;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+
+  /* Slide number */
+  .slide-num {
+    position: absolute;
+    top: 20px;
+    right: 32px;
+    font-family: 'JetBrains Mono', 'Consolas', monospace;
+    font-size: 10pt;
+    font-weight: 500;
+  }
+
+  /* ========== SLIDE 1: TITLE ========== */
+  .slide.title {
+    background: var(--hull);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+  }
+  .slide.title h1 {
+    font-family: 'Barlow Condensed', 'Arial Narrow', system-ui, sans-serif;
+    font-size: 36pt;
+    font-weight: 700;
+    color: var(--stripe);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+  .slide.title .accent-rule {
+    width: 100px;
+    height: 3px;
+    background: var(--accent);
+    margin: 16px auto;
+  }
+  .slide.title .subtitle {
+    font-size: 14pt;
+    color: var(--undercoat);
+    font-weight: 400;
+  }
+  .slide.title .slide-footer {
+    color: var(--signal-gray);
+  }
+  .slide.title .slide-num { color: var(--signal-gray); }
+
+  /* ========== SLIDE 2: SECTION DIVIDER ========== */
+  .slide.divider {
+    background: var(--hull);
+    display: flex;
+    align-items: center;
+    padding-left: 80px;
+  }
+  .slide.divider .accent-bar {
+    position: absolute;
+    left: 56px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 4px;
+    height: 80px;
+    background: var(--accent);
+  }
+  .slide.divider .section-num {
+    font-family: 'JetBrains Mono', 'Consolas', monospace;
+    font-size: 48pt;
+    color: var(--accent);
+    font-weight: 500;
+    margin-bottom: 8px;
+  }
+  .slide.divider .section-name {
+    font-family: 'Barlow Condensed', 'Arial Narrow', system-ui, sans-serif;
+    font-size: 28pt;
+    font-weight: 700;
+    color: var(--stripe);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+  .slide.divider .slide-footer { color: var(--signal-gray); }
+  .slide.divider .slide-num { color: var(--signal-gray); }
+
+  /* ========== CONTENT SLIDES ========== */
+  .slide.content {
+    background: var(--stripe);
+    padding: 48px 56px 48px 56px;
+  }
+  .slide.content .left-bar {
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 8px;
+    background: var(--hull);
+  }
+  .slide.content .section-label {
+    font-family: 'Barlow Condensed', 'Arial Narrow', system-ui, sans-serif;
+    font-size: 9pt;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--accent);
+    margin-bottom: 6px;
+  }
+  .slide.content h2 {
+    font-family: 'Barlow Condensed', 'Arial Narrow', system-ui, sans-serif;
+    font-size: 22pt;
+    font-weight: 600;
+    color: var(--hull);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    margin-bottom: 20px;
+  }
+  .slide.content p {
+    font-size: 12pt;
+    line-height: 1.6;
+    color: var(--hull);
+    margin-bottom: 12px;
+  }
+  .slide.content .slide-footer {
+    color: var(--signal-gray);
+    background: var(--stripe);
+  }
+  .slide.content .slide-num { color: var(--plate); }
+
+  /* Readout row in slides */
+  .slide .readout-row {
+    display: flex;
+    gap: 12px;
+    margin: 16px 0;
+  }
+  .slide .readout-tile {
+    flex: 1;
+    border: 1px solid var(--plate);
+    padding: 12px;
+    text-align: center;
+  }
+  .slide .readout-tile.dark {
+    background: var(--hull);
+    color: var(--stripe);
+  }
+  .slide .readout-tile .label {
+    font-family: 'Barlow Condensed', 'Arial Narrow', system-ui, sans-serif;
+    font-size: 8pt;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--undercoat);
+  }
+  .slide .readout-tile .value {
+    font-family: 'JetBrains Mono', 'Consolas', monospace;
+    font-size: 20pt;
+    font-weight: 500;
+    margin: 4px 0 2px;
+    color: var(--stripe);
+  }
+  .slide .readout-tile .change {
+    font-family: 'JetBrains Mono', 'Consolas', monospace;
+    font-size: 9pt;
+    font-weight: 500;
+  }
+  .change.up { color: var(--signal-green); }
+  .change.down { color: var(--signal-red); }
+  .change.flat { color: var(--signal-gray); }
+
+  /* Impact panel in slides */
+  .slide .impact-panel {
+    border: 1px solid var(--plate);
+    padding: 14px 18px;
+    margin-top: 16px;
+    position: relative;
+  }
+  .slide .impact-panel::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 4px;
+  }
+  .slide .impact-panel.amber::before { background: var(--signal-amber); }
+  .slide .impact-panel.green::before { background: var(--signal-green); }
+  .slide .impact-panel.red::before { background: var(--signal-red); }
+  .slide .impact-panel.blue::before { background: var(--accent); }
+  .slide .impact-panel .impact-label {
+    font-family: 'Barlow Condensed', 'Arial Narrow', system-ui, sans-serif;
+    font-size: 8pt;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--plate);
+    margin-bottom: 6px;
+  }
+  .slide .impact-panel p {
+    font-size: 11pt;
+    margin-bottom: 0;
+  }
+
+  /* Bullet list */
+  .slide.content ul {
+    margin: 10px 0 10px 20px;
+    list-style: none;
+  }
+  .slide.content ul li {
+    font-size: 12pt;
+    line-height: 1.6;
+    margin-bottom: 8px;
+    padding-left: 16px;
+    position: relative;
+  }
+  .slide.content ul li::before {
+    content: '▎';
+    position: absolute;
+    left: 0;
+    color: var(--accent);
+    font-weight: 600;
+  }
+
+  /* Source citation */
+  .slide .source {
+    position: absolute;
+    bottom: 36px;
+    left: 56px;
+    font-size: 8pt;
+    color: var(--signal-gray);
+  }
+</style>
+</head>
+<body>
+
+<!-- SLIDE 1: Title -->
+<div class="slide title">
+  <h1>SEO News Brief</h1>
+  <div class="accent-rule"></div>
+  <div class="subtitle">Brewcraft Coffee Co. &nbsp;|&nbsp; December 2026</div>
+  <div class="slide-footer">
+    <span>SEO News Brief &nbsp;|&nbsp; December 2026</span>
+    <span>Confidential</span>
+  </div>
+</div>
+
+<!-- SLIDE 2: Section divider -->
+<div class="slide divider">
+  <div class="accent-bar"></div>
+  <div style="margin-left: 24px;">
+    <div class="section-num">01</div>
+    <div class="section-name">Google Updates</div>
+  </div>
+  <div class="slide-num">02</div>
+  <div class="slide-footer">
+    <span>SEO News Brief &nbsp;|&nbsp; December 2026</span>
+    <span>Confidential</span>
+  </div>
+</div>
+
+<!-- SLIDE 3: News item -->
+<div class="slide content">
+  <div class="left-bar"></div>
+  <div class="section-label">Google Updates</div>
+  <h2>December Core Update Rolling Out</h2>
+  <p>Google confirmed the December 2026 core update on December 2, with rollout expected to take approximately two weeks. Early data shows volatility primarily in health, finance, and e-commerce verticals.</p>
+
+  <div class="impact-panel amber">
+    <div class="impact-label">▎ Impact Assessment</div>
+    <p>Monitor Brewcraft's organic traffic and keyword positions daily through mid-December. If significant drops appear, compare affected pages against Google's quality rater guidelines before making changes.</p>
+  </div>
+
+  <div class="impact-panel blue" style="margin-top: 10px;">
+    <div class="impact-label">▎ Next Steps</div>
+    <p>No immediate action needed. Wait for the rollout to complete before assessing impact. Document any ranking changes for the monthly report.</p>
+  </div>
+
+  <div class="source">Source: Google Search Central Blog, December 2, 2026</div>
+  <div class="slide-num">03</div>
+  <div class="slide-footer">
+    <span>SEO News Brief &nbsp;|&nbsp; December 2026</span>
+    <span>Confidential</span>
+  </div>
+</div>
+
+<!-- SLIDE 4: News item with data -->
+<div class="slide content">
+  <div class="left-bar"></div>
+  <div class="section-label">Google Updates</div>
+  <h2>AI Overviews Expand to 15 New Markets</h2>
+  <p>Google expanded AI Overviews to 15 additional countries in November, bringing the total to over 100 markets. For US-based queries, AI Overviews now appear in approximately 30% of informational searches.</p>
+
+  <div class="readout-row">
+    <div class="readout-tile dark">
+      <div class="label">AIO Appearance Rate</div>
+      <div class="value">~30%</div>
+      <div class="change up">▲ from ~18% in Q2</div>
+    </div>
+    <div class="readout-tile dark">
+      <div class="label">Markets</div>
+      <div class="value">100+</div>
+      <div class="change up">▲ +15 in Nov</div>
+    </div>
+    <div class="readout-tile dark">
+      <div class="label">Impact on CTR</div>
+      <div class="value">Varies</div>
+      <div class="change flat">— query dependent</div>
+    </div>
+  </div>
+
+  <div class="impact-panel green">
+    <div class="impact-label">▎ Next Steps</div>
+    <p>Standard SEO best practices apply — no special tactics for AI Overviews. Focus on authoritative, well-structured content that answers the query directly. Monitor GSC for impression changes on informational keywords.</p>
+  </div>
+
+  <div class="source">Source: Google Search Central Blog, November 2026</div>
+  <div class="slide-num">04</div>
+  <div class="slide-footer">
+    <span>SEO News Brief &nbsp;|&nbsp; December 2026</span>
+    <span>Confidential</span>
+  </div>
+</div>
+
+<!-- SLIDE 5: Section divider -->
+<div class="slide divider">
+  <div class="accent-bar"></div>
+  <div style="margin-left: 24px;">
+    <div class="section-num">02</div>
+    <div class="section-name">Technical & Structured Data</div>
+  </div>
+  <div class="slide-num">05</div>
+  <div class="slide-footer">
+    <span>SEO News Brief &nbsp;|&nbsp; December 2026</span>
+    <span>Confidential</span>
+  </div>
+</div>
+
+<!-- SLIDE 6: News item -->
+<div class="slide content">
+  <div class="left-bar"></div>
+  <div class="section-label">Technical & Structured Data</div>
+  <h2>FAQ Rich Results: Six Months Post-Deprecation</h2>
+  <p>It has been six months since Google fully removed FAQ rich results (May 7, 2026). Search Console dropped the FAQ report and Rich Results Test support in June. Key takeaway: the schema type remains valid and recommended.</p>
+
+  <ul>
+    <li><strong>FAQPage schema is still valid</strong> — Google crawls it and uses it for content understanding</li>
+    <li><strong>Bing still supports FAQ rich results</strong> — keep the markup for cross-platform benefit</li>
+    <li><strong>No action needed</strong> — do not remove existing FAQ schema from Brewcraft's product pages</li>
+    <li><strong>AI features may benefit</strong> — structured Q&A content helps AI Overviews cite your pages</li>
+  </ul>
+
+  <div class="impact-panel blue">
+    <div class="impact-label">▎ Brewcraft Status</div>
+    <p>Brewcraft has FAQPage schema on 12 product pages. Recommendation: keep it. No changes needed.</p>
+  </div>
+
+  <div class="source">Source: Google Search Central, May–June 2026 · Schema registry verified December 2026</div>
+  <div class="slide-num">06</div>
+  <div class="slide-footer">
+    <span>SEO News Brief &nbsp;|&nbsp; December 2026</span>
+    <span>Confidential</span>
+  </div>
+</div>
+
+<!-- SLIDE 7: Summary -->
+<div class="slide content">
+  <div class="left-bar"></div>
+  <div class="section-label">Summary</div>
+  <h2>Key Actions This Month</h2>
+
+  <ul>
+    <li><strong>Monitor the December core update</strong> — track daily through mid-December, document changes for the monthly report</li>
+    <li><strong>No changes for AI Overviews</strong> — standard SEO applies, focus on content quality</li>
+    <li><strong>Keep FAQ schema</strong> — still valid, still crawled, still benefits Bing and potentially AI features</li>
+    <li><strong>Review CWV</strong> — PageSpeed Insights API shows LCP regression on mobile for /brewing-guides (investigate before next report)</li>
+  </ul>
+
+  <div class="impact-panel green" style="margin-top: 24px;">
+    <div class="impact-label">▎ Overall Assessment</div>
+    <p>No critical actions required. December core update is the main item to watch. All other changes are informational — no immediate work needed for Brewcraft.</p>
+  </div>
+
+  <div class="slide-num">07</div>
+  <div class="slide-footer">
+    <span>SEO News Brief &nbsp;|&nbsp; December 2026</span>
+    <span>Confidential</span>
+  </div>
+</div>
+
+</body>
+</html>

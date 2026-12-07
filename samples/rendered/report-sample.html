@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FreshTrail Outdoors — Technical SEO Crawl Report</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --hull: #2D3436;
+    --plate: #3D4F5F;
+    --stripe: #FFFFFF;
+    --undercoat: #DFE6E9;
+    --accent: #00B4D8;
+    --accent-bright: #48CAE4;
+    --signal-green: #00E676;
+    --signal-amber: #FFD600;
+    --signal-red: #FF1744;
+    --signal-gray: #90A4AE;
+    --surface: #F8F9FA;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Barlow', 'Segoe UI', system-ui, sans-serif;
+    font-size: 11pt;
+    line-height: 1.4;
+    color: var(--hull);
+    background: var(--stripe);
+    padding: 0;
+  }
+
+  /* Page container */
+  .page {
+    max-width: 850px;
+    margin: 0 auto;
+    padding: 48px 54px;
+  }
+
+  /* Stencil headings */
+  h1, h2 {
+    font-family: 'Barlow Condensed', 'Arial Narrow', system-ui, sans-serif;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+
+  h1 {
+    font-size: 28pt;
+    font-weight: 700;
+    color: var(--hull);
+    margin-bottom: 4px;
+  }
+
+  h2 {
+    font-size: 20pt;
+    font-weight: 600;
+    color: var(--hull);
+    letter-spacing: 0.04em;
+    margin-top: 40px;
+    margin-bottom: 16px;
+    padding-bottom: 8px;
+    border-bottom: 2px solid var(--hull);
+  }
+
+  h3 {
+    font-family: 'Barlow', 'Segoe UI', system-ui, sans-serif;
+    font-size: 14pt;
+    font-weight: 600;
+    color: var(--hull);
+    margin-top: 28px;
+    margin-bottom: 10px;
+  }
+
+  p { margin-bottom: 10px; line-height: 1.5; }
+
+  /* Title block */
+  .title-block {
+    background: var(--hull);
+    color: var(--stripe);
+    padding: 40px 48px;
+    margin: -48px -54px 40px -54px;
+  }
+  .title-block h1 { color: var(--stripe); }
+  .title-block .subtitle {
+    color: var(--undercoat);
+    font-size: 11pt;
+    margin-top: 8px;
+  }
+  .title-block .accent-rule {
+    width: 80px;
+    height: 3px;
+    background: var(--accent);
+    margin-top: 12px;
+  }
+  .title-block .meta {
+    margin-top: 20px;
+    font-family: 'JetBrains Mono', 'Consolas', monospace;
+    font-size: 9pt;
+    color: var(--signal-gray);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+
+  /* Data readout tiles */
+  .readout-row {
+    display: flex;
+    gap: 16px;
+    margin: 24px 0;
+  }
+  .readout-tile {
+    flex: 1;
+    border: 1px solid var(--plate);
+    padding: 16px;
+    text-align: center;
+  }
+  .readout-tile.dark {
+    background: var(--hull);
+    color: var(--stripe);
+  }
+  .readout-tile .label {
+    font-family: 'Barlow Condensed', 'Arial Narrow', system-ui, sans-serif;
+    font-size: 9pt;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--signal-gray);
+  }
+  .readout-tile.dark .label { color: var(--undercoat); }
+  .readout-tile .value {
+    font-family: 'JetBrains Mono', 'Consolas', monospace;
+    font-size: 24pt;
+    font-weight: 500;
+    margin: 6px 0 4px;
+  }
+  .readout-tile.dark .value { color: var(--stripe); }
+  .readout-tile .change {
+    font-family: 'JetBrains Mono', 'Consolas', monospace;
+    font-size: 10pt;
+    font-weight: 500;
+  }
+  .change.up { color: var(--signal-green); }
+  .change.down { color: var(--signal-red); }
+  .change.flat { color: var(--signal-gray); }
+
+  /* Panel / callout blocks */
+  .panel {
+    border: 1px solid var(--plate);
+    margin: 20px 0;
+    padding: 16px 20px;
+    position: relative;
+    background: var(--stripe);
+  }
+  .panel::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 4px;
+  }
+  .panel.info::before { background: var(--accent); }
+  .panel.positive::before { background: var(--signal-green); }
+  .panel.caution::before { background: var(--signal-amber); }
+  .panel.critical::before { background: var(--signal-red); }
+
+  .panel .panel-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+  }
+  .panel .panel-label {
+    font-family: 'Barlow Condensed', 'Arial Narrow', system-ui, sans-serif;
+    font-size: 9pt;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--plate);
+  }
+  .panel .panel-tag {
+    font-family: 'Barlow Condensed', 'Arial Narrow', system-ui, sans-serif;
+    font-size: 8pt;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    padding: 2px 10px;
+    border-radius: 10px;
+    color: var(--stripe);
+  }
+  .panel .panel-tag.critical { background: var(--signal-red); }
+  .panel .panel-tag.caution { background: var(--signal-amber); color: var(--hull); }
+  .panel .panel-tag.positive { background: var(--signal-green); color: var(--hull); }
+  .panel .panel-tag.info { background: var(--accent); }
+
+  /* Tables */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 16px 0;
+    font-size: 10.5pt;
+  }
+  thead th {
+    background: var(--plate);
+    color: var(--stripe);
+    font-family: 'Barlow Condensed', 'Arial Narrow', system-ui, sans-serif;
+    font-size: 9pt;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    padding: 10px 14px;
+    text-align: left;
+  }
+  thead th.num { text-align: right; }
+  tbody td {
+    padding: 9px 14px;
+    border-bottom: 1px solid var(--undercoat);
+    color: var(--hull);
+  }
+  tbody tr:nth-child(even) td { background: var(--surface); }
+  td.num {
+    text-align: right;
+    font-family: 'JetBrains Mono', 'Consolas', monospace;
+    font-size: 10pt;
+  }
+  td.url {
+    font-family: 'JetBrains Mono', 'Consolas', monospace;
+    font-size: 9pt;
+    word-break: break-all;
+  }
+  .marker { font-weight: 600; }
+  .marker.up { color: var(--signal-green); }
+  .marker.down { color: var(--signal-red); }
+  .marker.flat { color: var(--signal-gray); }
+
+  /* Section divider */
+  hr.section {
+    border: none;
+    border-top: 2px solid var(--hull);
+    margin: 40px 0;
+  }
+
+  /* Summary table */
+  .summary-table {
+    margin: 20px 0;
+  }
+  .summary-table td:first-child {
+    font-weight: 600;
+  }
+  .summary-table .count {
+    font-family: 'JetBrains Mono', 'Consolas', monospace;
+    font-weight: 500;
+  }
+
+  /* Source citation */
+  .source {
+    font-size: 8pt;
+    color: var(--signal-gray);
+    margin-top: 4px;
+  }
+
+  /* Footer */
+  .footer {
+    margin-top: 48px;
+    padding-top: 16px;
+    border-top: 1px solid var(--undercoat);
+    display: flex;
+    justify-content: space-between;
+    font-size: 8pt;
+    color: var(--signal-gray);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    font-family: 'Barlow Condensed', 'Arial Narrow', system-ui, sans-serif;
+  }
+
+  /* Chart container */
+  .chart-area {
+    margin: 24px 0;
+    padding: 20px;
+    border: 1px solid var(--undercoat);
+  }
+  .chart-bar-row {
+    display: flex;
+    align-items: center;
+    margin-bottom: 8px;
+  }
+  .chart-bar-label {
+    width: 140px;
+    font-size: 9pt;
+    font-weight: 600;
+    text-align: right;
+    padding-right: 12px;
+    white-space: nowrap;
+  }
+  .chart-bar-track {
+    flex: 1;
+    height: 24px;
+    background: var(--surface);
+    position: relative;
+  }
+  .chart-bar-fill {
+    height: 100%;
+    position: absolute;
+    left: 0;
+    top: 0;
+  }
+  .chart-bar-value {
+    font-family: 'JetBrains Mono', 'Consolas', monospace;
+    font-size: 9pt;
+    font-weight: 500;
+    padding-left: 8px;
+    line-height: 24px;
+    position: relative;
+    z-index: 1;
+  }
+
+  ul { margin: 8px 0 8px 20px; }
+  li { margin-bottom: 4px; line-height: 1.5; }
+  code {
+    font-family: 'JetBrains Mono', 'Consolas', monospace;
+    font-size: 9.5pt;
+    background: var(--surface);
+    padding: 1px 5px;
+    border: 1px solid var(--undercoat);
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- Title block -->
+  <div class="title-block">
+    <h1>Technical SEO Crawl Report</h1>
+    <div class="subtitle">FreshTrail Outdoors — freshtrail.example.com</div>
+    <div class="accent-rule"></div>
+    <div class="meta">December 2026 &nbsp;·&nbsp; Screaming Frog Export Analysis</div>
+  </div>
+
+  <!-- KPI readout tiles -->
+  <div class="readout-row">
+    <div class="readout-tile dark">
+      <div class="label">URLs Crawled</div>
+      <div class="value">1,247</div>
+      <div class="change flat">— baseline</div>
+    </div>
+    <div class="readout-tile dark">
+      <div class="label">Critical Issues</div>
+      <div class="value" style="color: var(--signal-red);">3</div>
+      <div class="change down">■ action required</div>
+    </div>
+    <div class="readout-tile dark">
+      <div class="label">High Priority</div>
+      <div class="value" style="color: var(--signal-amber);">12</div>
+      <div class="change down">▼ fix soon</div>
+    </div>
+    <div class="readout-tile dark">
+      <div class="label">Indexable Pages</div>
+      <div class="value">943</div>
+      <div class="change up">▲ 76%</div>
+    </div>
+  </div>
+
+  <!-- Summary panel -->
+  <div class="panel info">
+    <div class="panel-header">
+      <span class="panel-label">Executive Summary</span>
+      <span class="panel-tag info">Overview</span>
+    </div>
+    <p>The crawl found 1,247 URLs across freshtrail.example.com. 943 are indexable. Three critical issues need immediate attention: two redirect loops and one blocked sitemap page. Twelve high-priority issues affect on-page SEO — missing titles and meta descriptions on key product pages.</p>
+  </div>
+
+  <h2>Issue Breakdown</h2>
+
+  <!-- Priority summary table -->
+  <table class="summary-table">
+    <thead>
+      <tr>
+        <th>Priority</th>
+        <th>Category</th>
+        <th class="num">Issues</th>
+        <th class="num">URLs Affected</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="marker down">■</span> Critical</td>
+        <td>Redirect loops, blocked sitemap page</td>
+        <td class="num">3</td>
+        <td class="num">3</td>
+      </tr>
+      <tr>
+        <td><span class="marker down">▼</span> High</td>
+        <td>Missing titles, missing metas, duplicate metas</td>
+        <td class="num">12</td>
+        <td class="num">9</td>
+      </tr>
+      <tr>
+        <td><span class="marker flat">●</span> Medium</td>
+        <td>302 redirects, thin content, missing H1s</td>
+        <td class="num">28</td>
+        <td class="num">24</td>
+      </tr>
+      <tr>
+        <td><span class="marker flat">—</span> Low</td>
+        <td>Alt text, URL casing, oversized images</td>
+        <td class="num">47</td>
+        <td class="num">38</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- Issue distribution chart -->
+  <h3>Issues by Type</h3>
+  <div class="chart-area">
+    <div class="chart-bar-row">
+      <div class="chart-bar-label">Missing Alt Text</div>
+      <div class="chart-bar-track">
+        <div class="chart-bar-fill" style="width: 72%; background: var(--accent);"></div>
+        <div class="chart-bar-value">34</div>
+      </div>
+    </div>
+    <div class="chart-bar-row">
+      <div class="chart-bar-label">Thin Content</div>
+      <div class="chart-bar-track">
+        <div class="chart-bar-fill" style="width: 36%; background: var(--accent);"></div>
+        <div class="chart-bar-value">17</div>
+      </div>
+    </div>
+    <div class="chart-bar-row">
+      <div class="chart-bar-label">Missing Meta Desc</div>
+      <div class="chart-bar-track">
+        <div class="chart-bar-fill" style="width: 19%; background: var(--signal-amber);"></div>
+        <div class="chart-bar-value">9</div>
+      </div>
+    </div>
+    <div class="chart-bar-row">
+      <div class="chart-bar-label">302 Redirects</div>
+      <div class="chart-bar-track">
+        <div class="chart-bar-fill" style="width: 15%; background: var(--signal-amber);"></div>
+        <div class="chart-bar-value">7</div>
+      </div>
+    </div>
+    <div class="chart-bar-row">
+      <div class="chart-bar-label">Missing Title</div>
+      <div class="chart-bar-track">
+        <div class="chart-bar-fill" style="width: 6%; background: var(--signal-red);"></div>
+        <div class="chart-bar-value">3</div>
+      </div>
+    </div>
+    <div class="chart-bar-row">
+      <div class="chart-bar-label">Redirect Loops</div>
+      <div class="chart-bar-track">
+        <div class="chart-bar-fill" style="width: 4%; background: var(--signal-red);"></div>
+        <div class="chart-bar-value">2</div>
+      </div>
+    </div>
+  </div>
+
+  <hr class="section">
+
+  <h2>Critical Issues</h2>
+
+  <!-- Critical panel 1 -->
+  <div class="panel critical">
+    <div class="panel-header">
+      <span class="panel-label">Redirect Loop</span>
+      <span class="panel-tag critical">Critical</span>
+    </div>
+    <p><strong>2 URLs</strong> redirect to each other in a loop, creating an infinite redirect chain.</p>
+    <table>
+      <thead>
+        <tr><th>Source URL</th><th>Redirects To</th><th>Status</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="url">/sale/winter-2025</td>
+          <td class="url">/promotions/winter</td>
+          <td class="num">301</td>
+        </tr>
+        <tr>
+          <td class="url">/promotions/winter</td>
+          <td class="url">/sale/winter-2025</td>
+          <td class="num">301</td>
+        </tr>
+      </tbody>
+    </table>
+    <p><strong>Fix:</strong> Decide which URL should be the destination, then update the other redirect to point to it. Remove the circular chain.</p>
+  </div>
+
+  <!-- Critical panel 2 -->
+  <div class="panel critical">
+    <div class="panel-header">
+      <span class="panel-label">Blocked Sitemap Page</span>
+      <span class="panel-tag critical">Critical</span>
+    </div>
+    <p><code>/camping-gear/tents</code> is in the XML sitemap but blocked by robots.txt. This sends a conflicting signal — the sitemap asks Google to crawl it, while robots.txt tells Google not to.</p>
+    <p><strong>Fix:</strong> Either remove the page from the sitemap or remove the robots.txt disallow rule, depending on whether the page should be indexed.</p>
+  </div>
+
+  <hr class="section">
+
+  <h2>High Priority Issues</h2>
+
+  <div class="panel caution">
+    <div class="panel-header">
+      <span class="panel-label">Missing Title Tags</span>
+      <span class="panel-tag caution">High</span>
+    </div>
+    <p><strong>3 indexable pages</strong> have no title tag. Google will generate one, usually poorly.</p>
+    <table>
+      <thead>
+        <tr><th>URL</th><th class="num">Word Count</th><th>H1</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="url">/hiking-boots</td>
+          <td class="num">1,203</td>
+          <td>Best Hiking Boots 2027</td>
+        </tr>
+        <tr>
+          <td class="url">/clearance</td>
+          <td class="num">847</td>
+          <td>Clearance Sale</td>
+        </tr>
+        <tr>
+          <td class="url">/gift-guide</td>
+          <td class="num">1,540</td>
+          <td>Outdoor Gift Guide</td>
+        </tr>
+      </tbody>
+    </table>
+    <p><strong>Fix:</strong> Add descriptive title tags. Use the H1 as a starting point, add the brand, stay under 60 characters.</p>
+  </div>
+
+  <div class="panel caution">
+    <div class="panel-header">
+      <span class="panel-label">Duplicate Meta Descriptions</span>
+      <span class="panel-tag caution">High</span>
+    </div>
+    <p><strong>6 pages</strong> share identical meta descriptions. Each page needs a unique description that matches its specific content.</p>
+    <table>
+      <thead>
+        <tr><th>Duplicate Description</th><th class="num">Pages</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>"Shop the best outdoor gear at FreshTrail Outdoors."</td>
+          <td class="num">4</td>
+        </tr>
+        <tr>
+          <td>"Camping Gear - FreshTrail Outdoors"</td>
+          <td class="num">2</td>
+        </tr>
+      </tbody>
+    </table>
+    <p><strong>Fix:</strong> Write a unique meta description for each page targeting its primary keyword. Keep under 160 characters.</p>
+  </div>
+
+  <hr class="section">
+
+  <h2>Recommended Next Steps</h2>
+
+  <div class="panel positive">
+    <div class="panel-header">
+      <span class="panel-label">Action Plan</span>
+      <span class="panel-tag positive">Prioritized</span>
+    </div>
+    <ol style="margin: 0 0 0 20px;">
+      <li style="margin-bottom: 8px;"><strong>Fix redirect loops</strong> — 2 URLs creating infinite chains. Immediate impact on crawl efficiency and any internal links pointing to these URLs.</li>
+      <li style="margin-bottom: 8px;"><strong>Resolve sitemap/robots.txt conflict</strong> — decide whether <code>/camping-gear/tents</code> should be indexed, then align sitemap and robots.txt.</li>
+      <li style="margin-bottom: 8px;"><strong>Add title tags</strong> to 3 high-content pages. These pages have strong content but no title — adding one should improve click-through rate from search.</li>
+      <li style="margin-bottom: 8px;"><strong>Deduplicate meta descriptions</strong> across 6 pages. Write unique descriptions targeting each page's primary keyword.</li>
+      <li style="margin-bottom: 8px;"><strong>Convert 302s to 301s</strong> for 7 permanent redirects. Ensures full link equity passes to the destination.</li>
+    </ol>
+  </div>
+
+  <div class="source">Data source: Screaming Frog export (December 2026). All URLs and metrics are fictional sample data.</div>
+
+  <!-- Footer -->
+  <div class="footer">
+    <span>FreshTrail Outdoors — Technical SEO Crawl Report</span>
+    <span>December 2026 &nbsp;·&nbsp; Confidential</span>
+  </div>
+
+</div>
+</body>
+</html>
