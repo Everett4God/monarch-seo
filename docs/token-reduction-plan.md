@@ -18,20 +18,21 @@ calls the script, gets back a small JSON summary, and works from that.
 
 | Script | Skill(s) it serves | What it does | Estimated token savings |
 |---|---|---|---|
-| `fetch-page.py` | `page-reader`, `unslopify`, `technical:schema-generator` | Playwright fetch → strips to: title, meta tags, headings tree, visible text (truncated), schema markup, canonical, robots directives, render-time, JS-dependent content flag. Returns ~2-4 KB JSON instead of ~50-200 KB raw HTML. | 90-95% per page |
-| `parse-sf-export.py` | `technical:screaming-frog-reader` | Reads Screaming Frog CSV export → detects tab type from headers, runs issue detection (the logic currently described in the skill), returns prioritized issue summary as JSON. | 80-90% (a 10K-row crawl CSV can be 5+ MB) |
-| `gsc-export-parser.py` | `reporting:monthly-report`, `content:serp-analysis`, `content:content-gap`, `content:cannibalization-audit` | Reads GSC CSV/TSV export → computes summary stats (top queries, position buckets, CTR by position band, movers), returns JSON. | 70-85% depending on row count |
-| `ga4-export-parser.py` | `reporting:monthly-report` | Reads GA4 CSV export → computes session/user/conversion summaries, MoM/YoY deltas, returns JSON. | 70-80% |
-| `psi-fetch.py` | `page-reader`, `reporting:monthly-report` | Calls PageSpeed Insights API → returns Core Web Vitals (LCP, INP, CLS), performance score, top opportunities as JSON. No HTML involved. | 95%+ (API returns ~50 KB JSON; script returns ~500 B) |
-| `crux-fetch.py` | `reporting:monthly-report` | Calls CrUX API → returns field CWV data (p75 values, good/needs-improvement/poor distribution) as JSON. | 95%+ |
-| `wayback-fetch.py` | `page-reader`, `feed-update` | Calls Wayback Machine API → returns snapshot list, latest snapshot URL, diff summary between two dates. | Moderate (avoids fetching archived HTML) |
+| `fetch-page.py` | `page-reader`, `unslopify`, `technical:schema-generator` | Playwright fetch → writes complete extraction to disk (full DOM text, all tags, all links, full schema blocks). Returns summary (~2-4 KB): verbatim title, meta tags, headings tree, visible text sample, schema markup, canonical, robots directives, render-time ms, JS-dependent content flag, plus `full_data_path`. | 90-95% per page |
+| `parse-sf-export.py` | `technical:screaming-frog-reader` | Reads Screaming Frog CSV export → writes all rows with detected issues to disk (every affected URL, verbatim status codes and character counts). Returns summary: issue counts by severity, top 25 by impact, total affected URLs, `full_data_path`. Flags SF license-tier row cap in `source_limits`. | 80-90% (a 10K-row crawl CSV can be 5+ MB) |
+| `gsc-export-parser.py` | `reporting:monthly-report`, `content:serp-analysis`, `content:content-gap`, `content:cannibalization-audit` | Reads GSC CSV/TSV export → writes all rows to structured JSON on disk (verbatim queries, URLs, exact clicks/impressions/position/CTR). Returns summary: top queries, position buckets, CTR by position band, movers, `full_data_path`. Flags "GSC export capped at 1,000 rows" in `source_limits` when row count hits 1,000. | 70-85% depending on row count |
+| `ga4-export-parser.py` | `reporting:monthly-report` | Reads GA4 CSV export → writes all rows to disk. Returns summary: session/user/conversion totals (exact), MoM/YoY deltas (exact percentages), top pages by sessions, `full_data_path`. Flags GA4 sampling in `source_limits` when detected. | 70-80% |
+| `psi-fetch.py` | `page-reader`, `reporting:monthly-report` | Calls PageSpeed Insights API → writes full Lighthouse JSON to disk. Returns summary: exact performance score, exact CWV values (LCP ms, INP ms, CLS), top 5 opportunities with exact savings estimates, `full_data_path`. Sets `source_limits` noting lab vs. field data source. | 95%+ (API returns ~50 KB JSON; script returns ~500 B) |
+| `crux-fetch.py` | `reporting:monthly-report` | Calls CrUX API → writes full API response to disk. Returns summary: exact p75 values (LCP ms, INP ms, CLS), exact good/NI/poor percentages, form factor, `full_data_path`. Sets `source_limits`: "28-day rolling average" always, plus "low-traffic origin" when data is unavailable. | 95%+ |
+| `wayback-fetch.py` | `page-reader`, `feed-update` | Calls Wayback Machine API → writes full snapshot list to disk. Returns summary: snapshot count, latest snapshot URL and exact timestamp, `full_data_path`. | Moderate (avoids fetching archived HTML) |
 
 ### How it works
 
 1. Skill's SKILL.md says: "Run `python3 -I .claude/skills/<skill>/fetch-page.py <url>` and work from the JSON output."
-2. Script prints JSON to stdout. Claude reads the JSON.
-3. If the script fails (missing dependency, network error), Claude falls back to the current behavior (ask for pasted data or use Playwright directly).
-4. Scripts have no Claude-specific dependencies. They use: `playwright`, `requests`, `csv`, `json`, `sys` — standard or pip-installable.
+2. Script writes the complete extraction to a file on disk and prints a compact JSON summary to stdout (including `full_data_path` and `source_limits`).
+3. Claude works from the summary for initial analysis. When it needs exact data (to cite a specific URL, verify a number, or drill into an issue), it reads the relevant rows from the full file.
+4. If the script fails (missing dependency, network error), Claude falls back to the current behavior (ask for pasted data or use Playwright directly).
+5. Scripts have no Claude-specific dependencies. They use: `playwright`, `requests`, `csv`, `json`, `sys` — standard or pip-installable.
 
 ### Shared utilities
 
@@ -149,6 +150,68 @@ call it the same way they call any other connector.
 > and side projects. For work clients, use the bundled scripts (Phase 1)
 > or the team's own tool stack. If employer policy allows it, great — but
 > verify first.
+
+---
+
+## Exact data rules
+
+Every bundled script follows these four rules. Token savings come from
+structure, not from dropping data.
+
+### 1. Verbatim fields
+
+Tags, URLs, status codes, character counts, and API metrics pass through
+**unrounded and unparaphrased**. A title tag is the exact string from the
+DOM, not a summary of it. A position is `4.7`, not "around 5." A status
+code is `301`, not "a redirect." A CWV metric is `2847 ms`, not "about
+3 seconds." Scripts never editorialize numeric or categorical values.
+
+### 2. Full data on disk
+
+Each script writes the **complete extraction** to a file (JSON or CSV in a
+`script-output/` directory next to the input, or in a configured output
+path) and returns a compact summary to stdout **plus that file's absolute
+path**. Claude works from the summary for the initial analysis, and reads
+exact rows from the full file when it needs to cite, compare, or drill
+down. The summary is the index; the file is the source of truth.
+
+**Output contract (every script):**
+```json
+{
+  "summary": { ... },
+  "full_data_path": "/absolute/path/to/complete-extraction.json",
+  "row_count": 1247,
+  "source_limits": null
+}
+```
+
+### 3. Complete issue lists
+
+Every affected URL, query, or row is **counted and saved in full** in the
+on-disk file. The on-screen summary trims to a configurable sample (default:
+top 25 by severity or impact), but the total count and the full file path
+are always present so Claude can pull the rest when asked.
+
+**Example:** A crawl with 142 missing-alt-text URLs returns a summary
+showing the 25 worst plus `"total": 142` and the path to the file
+containing all 142.
+
+### 4. Source limits flagged
+
+When the source data itself is sampled, truncated, or capped, the script's
+output says so in a `source_limits` field. Claude surfaces this in every
+deliverable that uses the data.
+
+| Source | Limit to flag |
+|---|---|
+| GSC CSV export | "GSC export capped at 1,000 rows; full data requires the API" |
+| GSC API | "GSC API returns max 25,000 rows per query; high-volume properties may be sampled" |
+| GA4 export | "GA4 export subject to sampling on high-cardinality dimensions" |
+| CrUX API | "CrUX data is a 28-day rolling average; not available for low-traffic origins" |
+| Screaming Frog | "Crawl limited to [n] URLs by license tier" (detected from row count vs. config) |
+| PageSpeed Insights | "Lab data from a single Lighthouse run; field data from CrUX (28-day p75)" |
+
+If no limit applies, `source_limits` is `null`.
 
 ---
 
