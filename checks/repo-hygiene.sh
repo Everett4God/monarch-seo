@@ -19,6 +19,11 @@ BLOCKED_PATTERNS=(
   "merkle"
   "dentsu"
   "cardinal Path"
+  # Game IP — design is inspired-by only, no direct references
+  "titanfall"
+  "respawn"
+  "respawn entertainment"
+  "electronic arts"
   # Personal identifiers (add as needed)
   # "firstname lastname"
 )

@@ -196,11 +196,14 @@ pasted table text, PDF export, screenshot of a dashboard.
 **Skills never refuse to work because a connector is missing.** They adapt to
 whatever data is available and state what they're working with.
 
-## Default branding
-`references/branding/default-style.md` defines the neutral visual style — colors,
-fonts, report and deck styling — used when no client or company brand guide is
-provided. Any brand guide uploaded to the project overrides these defaults.
-No agency or client branding appears in default output.
+## Monarch house style
+`references/branding/default-style.md` defines the Monarch visual identity —
+hull/plate/stripe palette, stencil-label typography, panel-and-plating layout,
+HUD-style data readouts, hazard markers. This is the default for all output when
+no client or company brand guide is provided.
+
+A client brand guide uploaded to the project overrides these rules for that
+client's output. No agency, client, or game-IP branding appears anywhere.
 
 ## Template system
 Skills that produce deliverables check for blueprints before using their built-in format.
