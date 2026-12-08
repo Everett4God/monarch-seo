@@ -40,8 +40,15 @@ python3 -m playwright install chromium
 `fetch-page.py` still runs but reads source HTML only, and its output says
 rendering was not verified.
 
-For PageSpeed Insights and CrUX, create a free API key in Google Cloud with
-both APIs enabled and set it for your user:
+For PageSpeed Insights and CrUX, create one free API key in Google Cloud:
+
+1. At console.cloud.google.com, create or pick a project.
+2. In APIs & Services > Library, enable **PageSpeed Insights API** and
+   **Chrome UX Report API**.
+3. In APIs & Services > Credentials, choose Create credentials > API key.
+4. Edit the key and restrict it to those two APIs.
+
+Then save it for your user as `MONARCH_GOOGLE_KEY`:
 
 ```
 # macOS / Linux (add to ~/.zshrc or ~/.bashrc)

@@ -129,6 +129,50 @@ monarch-seo/
   Python's install folder in place of `.local\bin`.
 - Python on Windows runs as `python` or `py`, not `python3`.
 
+#### Helper script setup (one time)
+
+Monarch's helper scripts read pages, crawl exports, Search Console and GA4
+exports, and Google's speed data for Claude, so far less raw data goes into the
+conversation. Most of them need nothing beyond Python. Two optional pieces make
+the rest work:
+
+**1. Page rendering (Playwright).** Lets `fetch-page.py` see JavaScript-rendered
+content. Without it, pages are read as source HTML only.
+
+```bash
+cd ~/monarch-seo
+pip install -r requirements.txt
+python3 -m playwright install chromium   # python on Windows
+```
+
+**2. A Google API key for PageSpeed Insights and the Chrome UX Report.** One
+free key covers both. PageSpeed works without a key on a shared quota that is
+often used up; CrUX field data always needs one.
+
+1. Go to [console.cloud.google.com](https://console.cloud.google.com/) and
+   create or pick a project.
+2. In **APIs & Services > Library**, enable **PageSpeed Insights API** and
+   **Chrome UX Report API**.
+3. In **APIs & Services > Credentials**, choose **Create credentials > API key**.
+4. Edit the key and, under **API restrictions**, restrict it to those two APIs.
+5. Save it on your computer as `MONARCH_GOOGLE_KEY`, then open a new terminal:
+
+```bash
+# macOS (zsh)
+echo 'export MONARCH_GOOGLE_KEY="paste-your-key"' >> ~/.zshrc
+# Linux, or Git Bash on Windows
+echo 'export MONARCH_GOOGLE_KEY="paste-your-key"' >> ~/.bashrc
+```
+
+```powershell
+# Windows PowerShell (user scope, no admin needed)
+[Environment]::SetEnvironmentVariable("MONARCH_GOOGLE_KEY", "paste-your-key", "User")
+```
+
+Keep the key out of the repo and out of client files. If your company manages
+Google Cloud, ask IT whether you can create a project and key. See
+[docs/helper-scripts.md](docs/helper-scripts.md) for what each script does.
+
 
 ### Option B: Claude Desktop Projects (no CLI)
 

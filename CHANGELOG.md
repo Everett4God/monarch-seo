@@ -6,7 +6,7 @@ Versions follow [Semantic Versioning](https://semver.org/).
 
 ---
 
-## [Unreleased]
+## [1.2.0] - 2026-12-08
 
 ### Added
 
@@ -21,6 +21,9 @@ Versions follow [Semantic Versioning](https://semver.org/).
   - monthly-report: `gsc-export-parser.py` (Search Console Performance
     exports) and `ga4-export-parser.py` (GA4 report exports).
 - docs/helper-scripts.md: setup, usage and output format.
+- README: "Helper script setup" with Playwright install and a step-by-step
+  Google API key (PageSpeed Insights API and Chrome UX Report API) saved as
+  `MONARCH_GOOGLE_KEY`.
 - requirements.txt (Playwright only, for rendering in fetch-page.py).
 
 ### Changed
