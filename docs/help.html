@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Monarch SEO Help</title>
+<meta name="description" content="How to use Monarch SEO: every skill with what to give it and how to ask, plus templates, style feedback, data connectors, sourcing rules, modes and updates.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+:root{color-scheme:dark;--hull:#2D3436;--deep:#1f2527;--plate:#3D4F5F;--plate2:#34444f;--line:#4a5d6c;--ink:#FFFFFF;--soft:#DFE6E9;--mute:#a9b6bd;--teal:#00B4D8;--ice:#48CAE4;--green:#00E676;--amber:#FFD600;--red:#FF1744;--gray:#90A4AE}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:120px}
+body{margin:0;background:var(--hull);color:var(--soft);font:17px/1.6 Barlow,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:var(--ice)}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(--ice);outline-offset:3px}
+code,pre,.mono{font-family:"JetBrains Mono",ui-monospace,monospace}
+code{font-size:.86em;color:var(--ice);overflow-wrap:anywhere}
+.wrap{max-width:1180px;margin:0 auto;padding:0 max(5vw,16px)}
+.band{padding:clamp(32px,4.5vw,64px) 0}
+.alt{background:var(--deep)}
+.nav{background:var(--deep);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:10}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:58px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none;font:700 21px/1 "Barlow Condensed",sans-serif;letter-spacing:.06em}
+.brand small{color:var(--teal);font-size:13px;letter-spacing:.2em}
+.nav nav{display:flex;gap:18px;flex-wrap:wrap}
+.nav nav a{color:var(--soft);text-decoration:none;font-size:15px}
+.nav nav a:hover,.nav nav a[aria-current]{color:var(--ice)}
+.toc{background:var(--plate);border-bottom:1px solid var(--line)}
+.toc .wrap{display:flex;gap:6px;overflow-x:auto;padding-block:8px}
+.toc a{flex:none;color:var(--soft);text-decoration:none;font-size:14.5px;padding:6px 10px;border-radius:3px}
+.toc a:hover{background:var(--plate2);color:var(--ink)}
+@media(min-width:900px){.toc{position:sticky;top:58px;z-index:9}}
+h1,h2,h3{font-family:"Barlow Condensed","Arial Narrow",sans-serif;color:var(--ink);line-height:1.05;letter-spacing:-.01em;margin:0}
+h1{font-size:clamp(40px,6vw,60px);font-weight:700}
+h2{font-size:clamp(28px,3.6vw,40px);font-weight:700;text-wrap:balance}
+h3{font-size:22px;font-weight:600}
+p{margin:12px 0 0}
+.lede{font-size:clamp(17px,1.8vw,20px);max-width:40em}
+.head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:end}
+.find{display:grid;gap:10px}
+.find label{font-size:14px;color:var(--mute)}
+.find input{width:100%;height:50px;border-radius:4px;border:1px solid var(--line);background:var(--deep);color:var(--ink);font:16px "JetBrains Mono",monospace;padding:0 14px}
+.find input::placeholder{color:var(--gray)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.chip{min-height:40px;padding:0 14px;border-radius:3px;border:1px solid var(--line);background:var(--deep);color:var(--soft);font:600 16px/1 "Barlow Condensed",sans-serif;letter-spacing:.04em;cursor:pointer}
+.chip span{font:12px "JetBrains Mono",monospace;color:var(--mute);margin-left:6px}
+.chip[aria-pressed=true]{border-color:var(--teal);background:color-mix(in srgb,var(--teal) 16%,var(--deep));color:var(--ink)}
+.count{font:13px "JetBrains Mono",monospace;color:var(--mute);margin-top:14px}
+.deck{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:14px;margin-top:14px}
+.sk{background:var(--deep);border:1px solid var(--line);border-radius:6px;overflow:hidden;display:flex;flex-direction:column}
+.sk .bar{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--plate);padding:8px 12px;font:13px/1.2 "JetBrains Mono",monospace;color:var(--ink);border-bottom:1px solid var(--line)}
+.sk .bar em{font-style:normal;font-size:11.5px;color:var(--mute);white-space:nowrap}
+.sk .in{padding:12px 14px 14px;display:grid;gap:8px;flex:1}
+.sk .in p{margin:0;font-size:15.5px}
+.sk dl{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 10px;font-size:14.5px}
+.sk dt{color:var(--mute)}
+.sk dd{margin:0}
+.ask{font:13px/1.45 "JetBrains Mono",monospace;color:var(--ice);background:#151b1d;border:1px solid #2b3a44;border-radius:3px;padding:8px 10px}
+.empty{padding:28px;border:1px dashed var(--line);border-radius:6px;color:var(--mute);text-align:center;margin-top:14px}
+.empty button{margin-top:10px}
+.two{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(24px,4vw,56px);align-items:start}
+.panel{background:var(--deep);border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.alt .panel{background:var(--hull)}
+.panel .bar{background:var(--plate);padding:8px 14px;font:13px/1 "JetBrains Mono",monospace;color:var(--soft);border-bottom:1px solid var(--line)}
+.panel .in{padding:16px 18px 18px}
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:10px;counter-reset:s}
+.steps li{display:grid;grid-template-columns:34px minmax(0,1fr);gap:12px;counter-increment:s}
+.steps li::before{content:counter(s);display:grid;place-items:center;width:30px;height:30px;border-radius:3px;background:var(--plate);color:var(--ink);font:700 18px/1 "Barlow Condensed",sans-serif}
+ul.plain{margin:10px 0 0;padding-left:20px}
+ul.plain li{margin:5px 0}
+pre.cmd{margin:12px 0 0;background:#151b1d;border:1px solid #2b3a44;border-radius:3px;padding:10px 12px;font-size:13.5px;color:var(--ice);white-space:pre-wrap;overflow-wrap:anywhere}
+.tiers{display:grid;gap:10px}
+.tier{display:grid;grid-template-columns:86px minmax(0,1fr);gap:14px;background:var(--hull);border:1px solid var(--line);border-left-width:4px;border-radius:4px;padding:12px 14px}
+.alt .tier{background:var(--hull)}
+.tier b{font:700 20px/1.1 "Barlow Condensed",sans-serif;color:var(--ink)}
+.tier span{display:block;font-size:15px;color:var(--mute)}
+.t1{border-left-color:var(--green)}.t2{border-left-color:var(--teal)}.t3{border-left-color:var(--amber)}.t4{border-left-color:var(--red)}
+.tbl{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:600 15px "Barlow Condensed",sans-serif;letter-spacing:.03em;color:var(--ink);background:var(--plate)}
+td:first-child{color:var(--ink);white-space:nowrap}
+.verdicts{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.verdicts span{font:600 12.5px/1 "JetBrains Mono",monospace;padding:6px 9px;border-radius:3px;border:1px solid}
+.v1{color:var(--green);border-color:var(--green)}.v2{color:var(--amber);border-color:var(--amber)}.v3{color:var(--red);border-color:var(--red)}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:22px}
+footer{background:var(--deep);padding:28px 0 36px;font-size:15px;color:var(--mute);border-top:1px solid var(--line)}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
+footer a{color:var(--soft)}
+@media(max-width:900px){.head,.two{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:640px){.grid2{grid-template-columns:minmax(0,1fr)}.tier{grid-template-columns:minmax(0,1fr);gap:4px}table{font-size:13px}th,td{padding:6px 5px}td:first-child{white-space:normal}}
+</style>
+</head>
+<body>
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="/monarch-seo/">MONARCH <small>SEO</small></a>
+    <nav aria-label="Monarch SEO">
+      <a href="/monarch-seo/">Overview</a>
+      <a href="/monarch-seo/setup">Setup guide</a>
+      <a href="/monarch-seo/help" aria-current="page">Help</a>
+      <a href="https://github.com/Everett4God/monarch-seo">GitHub</a>
+    </nav>
+  </div>
+</header>
+<div class="toc"><div class="wrap" role="navigation" aria-label="On this page">
+  <a href="#skills">Skill lookup</a><a href="#asking">How to ask</a><a href="#templates">Templates</a><a href="#style">Style feedback</a><a href="#data">Data and tools</a><a href="#sourcing">Sourcing</a><a href="#checks">Quality checks</a><a href="#modes">Modes</a><a href="#upkeep">Upkeep</a><a href="#persona">Persona</a><a href="#clients">Clients</a>
+</div></div>
+
+<main>
+<section class="band" id="skills">
+  <div class="wrap">
+    <div class="head">
+      <div>
+        <h1>Monarch SEO help</h1>
+        <p class="lede">Every skill, what to give it and how to ask for it. You never need a command: describe the work and Monarch picks the skill. Naming one works too.</p>
+      </div>
+      <div class="find">
+        <label for="q">Find a skill by name or task</label>
+        <input id="q" type="search" placeholder="try: redirects, schema, report" autocomplete="off">
+      </div>
+    </div>
+    <div class="chips" id="chips" role="group" aria-label="Filter by bank"></div>
+    <p class="count" id="count" aria-live="polite"></p>
+    <div class="deck" id="deck"></div>
+    <div class="empty" id="empty" hidden>No skill matches that. Try a plainer word, or <button class="chip" id="reset" type="button">show all 33</button></div>
+  </div>
+</section>
+
+<section class="band alt" id="asking">
+  <div class="wrap two">
+    <div>
+      <h2>Plain English is the interface</h2>
+      <p>Ask for the deliverable you want and include whatever you have: URLs, keyword lists, exports, pasted numbers. The more context you give, the better the output. Monarch tells you what is confirmed fact and what is its own analysis, and it won't make up numbers it doesn't have.</p>
+      <p>Type <code>/monarch</code> for the full skill menu with example asks, or say <code>monarch help</code> for a plain-language tour. Ask about one skill and it explains what it does, what to give it, what you get back and how to ask.</p>
+    </div>
+    <div class="panel"><div class="bar">~/examples</div><div class="in">
+      <pre class="cmd">"Build a keyword map for the blog section"
+"Tell me everything about competitor.com's SEO strategy"
+"Run a technical audit on example.com"
+"Build a redirect map. Here are the old and new URLs"
+"Write this month's SEO report. Here are the numbers"
+"Bulletproof this"</pre>
+    </div></div>
+  </div>
+</section>
+
+<section class="band" id="templates">
+  <div class="wrap two">
+    <div>
+      <h2>Teach it your templates first</h2>
+      <p>Monarch is built to work with your team's formats, not replace them. Before you ask it to produce anything, give it a completed example of each deliverable you make. It studies the format the way a new associate would, then matches it from then on.</p>
+      <p>It learns from PowerPoint decks, Word documents, PDFs, Markdown, pasted text, shared Google Docs, and even a screenshot of a deliverable. Each format gets its own blueprint. For monthly and quarterly reports, the blueprint also captures the data pipeline: sources, filters, date logic and acquisition steps.</p>
+      <p>After repeated use, say <code>improve this template</code>. Monarch proposes changes based on what it has seen, such as sections you always edit after delivery, and you approve or reject each one.</p>
+    </div>
+    <div class="panel"><div class="bar">~/template-learn</div><div class="in">
+      <ol class="steps">
+        <li><div>Upload a completed deliverable. Filled beats blank.</div></li>
+        <li><div>Say <code>learn this template</code>.</div></li>
+        <li><div>Monarch analyzes it and shows you the blueprint: section order, naming, data layout, writing style and visual conventions.</div></li>
+        <li><div>Review it and correct anything.</div></li>
+        <li><div>In Claude Desktop Projects, save the blueprint file back to the project. In Claude Code it lives in the client's <code>blueprints/</code> folder.</div></li>
+      </ol>
+    </div></div>
+  </div>
+</section>
+
+<section class="band alt" id="style">
+  <div class="wrap two">
+    <div>
+      <h2>Corrections stick</h2>
+      <p>The writing-style layer is always on. It steers away from common AI tells such as overused words, filler phrases and robotic structure.</p>
+      <p>When you correct Monarch's wording, tone or phrasing, it saves the correction to <code>style-feedback.md</code> in that client's project and follows it in every later session.</p>
+    </div>
+    <div class="panel"><div class="bar">~/style-feedback.md</div><div class="in">
+      <pre class="cmd">"Don't say leverage"
+"We call it the help center, not the hub"
+"Always say customers, not users"</pre>
+    </div></div>
+  </div>
+</section>
+
+<section class="band" id="data">
+  <div class="wrap">
+    <h2>Data and tools</h2>
+    <p class="lede">Every skill works with whatever you have, in this order: live connectors (MCP servers), then API access, then manual exports with click-by-click steps. Say <code>set up tools</code> and Monarch checks what is connected and walks you through the rest. You don't need everything on day one.</p>
+    <div class="tbl" style="margin-top:22px"><table>
+      <thead><tr><th>Tool</th><th>What Monarch uses it for</th><th>Priority</th></tr></thead>
+      <tbody>
+        <tr><td>Google Search Console</td><td>Rankings, impressions, clicks, CTR, index coverage, Core Web Vitals</td><td>High</td></tr>
+        <tr><td>Google Analytics 4</td><td>Traffic, sessions, conversions, engagement, landing page performance</td><td>High</td></tr>
+        <tr><td>SEMrush</td><td>Keyword research, position tracking, competitive and backlink data</td><td>High</td></tr>
+        <tr><td>Ahrefs</td><td>Alternative to SEMrush; use whichever the client is on</td><td>Medium</td></tr>
+        <tr><td>DataForSEO</td><td>Budget alternative for SERP, keyword and backlink data</td><td>Optional</td></tr>
+        <tr><td>Screaming Frog</td><td>Crawl exports for technical audits and fixes</td><td>Recommended</td></tr>
+        <tr><td>PageSpeed Insights</td><td>Lighthouse and Core Web Vitals checks</td><td>Recommended</td></tr>
+        <tr><td>Firecrawl</td><td>Alternate fetch and crawl tool</td><td>Optional</td></tr>
+        <tr><td>Playwright</td><td>Default browser for rendering pages, used by page-reader</td><td>Bundled</td></tr>
+      </tbody>
+    </table></div>
+    <p>Within a single report, Monarch doesn't mix data sources for the same metric. Full connector notes are in <a href="https://github.com/Everett4God/monarch-seo/blob/main/CONNECTORS.md">CONNECTORS.md</a>.</p>
+  </div>
+</section>
+
+<section class="band alt" id="sourcing">
+  <div class="wrap two">
+    <div>
+      <h2>Every claim gets an evidence tier</h2>
+      <p>Monarch prefers official sources, cites them with dates, and keeps confirmed changes apart from speculation and its own analysis. Best practices are always tied to a named platform: Google's guidelines for Google Search, Bing's for Bing, and each AI search engine's own documentation for that engine.</p>
+      <p>Only Tier 1 and Tier 2 evidence can change Monarch's reference files, and only with your approval.</p>
+    </div>
+    <div class="tiers">
+      <div class="tier t1"><b>Tier 1</b><div>Official platform changes<span>Straight from the platform, such as Google Search Central. Can update references, with your approval.</span></div></div>
+      <div class="tier t2"><b>Tier 2</b><div>Research-based insights<span>Studies with published methodology. Added as labeled research notes, not platform guidance.</span></div></div>
+      <div class="tier t3"><b>Tier 3</b><div>Industry reporting<span>Trade press coverage. Used to find and check the primary source, never cited as if it were one.</span></div></div>
+      <div class="tier t4"><b>Tier 4</b><div>Speculation and anecdote<span>Threads, forums, opinions. Watched at most, never cited as evidence.</span></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="checks">
+  <div class="wrap">
+    <h2>Quality checks you can run on anything</h2>
+    <div class="grid2">
+      <div class="panel"><div class="bar">~/bulletproof</div><div class="in">
+        <h3>"Bulletproof this"</h3>
+        <p>Adversarial claim checking. Every assertion is attacked for truth, accuracy, logic, outdated information and value. Works on your own reports, competitor claims, data readings or recommendations.</p>
+        <div class="verdicts"><span class="v1">PASSED</span><span class="v2">CONDITIONAL</span><span class="v3">SHOT DOWN</span></div>
+      </div></div>
+      <div class="panel"><div class="bar">~/unslopify</div><div class="in">
+        <h3>"Unslopify this"</h3>
+        <p>Cleans up a sloppy deliverable: strips filler and AI-speak, tightens padding and fixes formatting. You get the clean version, a change summary, and any inaccurate claims flagged with what was wrong, the actual fact and the source.</p>
+      </div></div>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" id="modes">
+  <div class="wrap">
+    <h2>Modes</h2>
+    <div class="grid2">
+      <div class="panel"><div class="bar">~/lite-mode</div><div class="in">
+        <h3>Lite mode</h3>
+        <p>Say <code>lite mode</code> or <code>brief</code> to cut output to essentials: findings and data only, the most compact format, optional sections skipped. It stays on across skills until you say <code>full</code>.</p>
+      </div></div>
+      <div class="panel"><div class="bar">~/walkthrough-mode</div><div class="in">
+        <h3>Walkthrough mode</h3>
+        <p>In a technical audit you build yourself, Monarch acts as a guide: it explains each section, tells you what data to pull, reads the results, records findings and suggests what to check next.</p>
+      </div></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="upkeep">
+  <div class="wrap two">
+    <div>
+      <h2>Keeping it current</h2>
+      <p><strong>Weekly news review.</strong> On a Monday, say <code>what's due</code> or <code>monarch tasks</code>. Monarch reviews the week's search news, verifies findings against primary sources, proposes reference updates for your approval and flags every skill they affect.</p>
+      <p><strong>Feed it an article.</strong> Paste or link one and say <code>feed update</code>. Monarch pulls out each claim, traces it to its source, tags its tier and proposes updates only for what is verified.</p>
+      <p><strong>Freshness checks.</strong> Before time-sensitive advice, search-status checks its information against official sources. Ask for one any time with <code>run a freshness check</code>.</p>
+    </div>
+    <div class="panel"><div class="bar">~/monarch-update</div><div class="in">
+      <h3>Updating Monarch</h3>
+      <p>Say <code>pull the latest updates</code>, or run it yourself:</p>
+      <pre class="cmd">! git pull</pre>
+      <p>New skills load on the next conversation. Client folders and style feedback aren't in the repo, so updates never touch them.</p>
+      <p>On Claude Desktop Projects, re-copy the latest <code>SETUP-projects.md</code> and paste it into the project instructions again. Your blueprints are kept separately.</p>
+    </div></div>
+  </div>
+</section>
+
+<section class="band alt" id="persona">
+  <div class="wrap two">
+    <div>
+      <h2>Make the voice yours</h2>
+      <p>Monarch ships with a default voice: confident, composed and precise, with every recommendation framed as an objective and a payoff. Edit <code>PERSONA.md</code> to change it, keeping its five sections.</p>
+      <p>The persona is commentary, never content. When voice and accuracy pull apart, the answer wins.</p>
+    </div>
+    <div class="panel"><div class="bar">~/PERSONA.md</div><div class="in">
+      <ul class="plain mono" style="font-size:14px;margin-top:0">
+        <li>Identity</li><li>Voice</li><li>Habits</li><li>Never</li><li>Override</li>
+      </ul>
+    </div></div>
+  </div>
+</section>
+
+<section class="band" id="clients">
+  <div class="wrap two">
+    <div>
+      <h2>One client per project, always</h2>
+      <p>Each client gets an isolated project so data, blueprints and style feedback never mix. In Claude Code, <code>bin/init-client</code> builds the folder. In Claude Desktop Projects, make one project per client and fill in the Your Client section of the instructions.</p>
+      <p>New here? The <a href="/monarch-seo/setup">setup guide</a> walks through both paths step by step.</p>
+    </div>
+    <div class="panel"><div class="bar">~/clients/acme-corp</div><div class="in">
+      <pre class="cmd" style="margin-top:0">.claude/settings.json   project settings
+CLAUDE.md               client instructions
+client-info.md          fill this in
+style-feedback.md       filled in as you go
+blueprints/             learned templates
+data/                   exports and working data</pre>
+    </div></div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Monarch SEO is open source under the MIT license. <a href="https://github.com/Everett4God/monarch-seo">View on GitHub</a></span>
+    <span><a href="/monarch-seo/">Overview</a> &middot; <a href="/monarch-seo/setup">Setup guide</a> &middot; <a href="/projects.html">All projects</a></span>
+  </div>
+</footer>
+
+<script>
+{
+  const banks=['Content','Technical','Reporting','Core','Setup'];
+  const S=[
+    ['keyword-research','Content','Builds a keyword map: clusters by topic, classifies intent, assigns keywords to URLs and prioritizes them. Other content skills build on its output.','Tool exports, GSC data or seed keywords','Build a keyword map for the blog section'],
+    ['serp-analysis','Content','Shows what the results page really looks like for a keyword: features present, who owns them, realistic click opportunity and the format you need.','A keyword or list of keywords','Analyze the SERPs for project management software'],
+    ['competitor-analysis','Content','A full competitive SEO profile: content strategy, technical health, ranking footprint, strengths, weaknesses and openings for you.','One or more competitor domains','Tell me everything about competitor.com\'s SEO strategy'],
+    ['content-brief','Content','A writer-ready brief: search intent, what top pages cover, a full outline with section guidance and a clear definition of done.','A target keyword or topic','Write a content brief for remote team productivity'],
+    ['title-meta-optimizer','Content','Batch rewrites of title tags, meta descriptions and H1s, grounded in page content, with before, after and character counts.','A set of URLs or current titles and metas','Optimize these titles and metas'],
+    ['content-gap','Content','Turns a content gap export into decisions: new page, expand an existing page, intent mismatch or not worth pursuing.','A SEMrush or Ahrefs content gap export','What content gaps do we have against competitor.com?'],
+    ['internal-linking','Content','Finds natural spots for internal links and gives exact anchor text and copy edits, not just a list of pages.','Page content and the site\'s pages','Find internal linking opportunities on these pages'],
+    ['cannibalization-audit','Content','Finds pages competing for the same keywords or saying the same thing, groups them and recommends consolidation.','A keyword group or set of URLs, ideally GSC data','Check for cannibalization on our pricing keywords'],
+    ['local-seo','Content','Local audit: Google Business Profile completeness, NAP consistency, local landing pages, local pack, reviews and citations.','The business and its locations','Run a local SEO audit for this business'],
+    ['technical-audit','Technical','A structured 10-section technical health check that pulls crawl data, GSC, PageSpeed and page rendering into one prioritized deliverable.','A site, plus any crawl or GSC data you have','Run a technical audit on example.com'],
+    ['gsc-regex','Technical','Builds and checks regex filters for Search Console in the RE2 syntax GSC uses, and explains what they match.','The pattern you want to filter','Build a GSC regex filter for branded queries'],
+    ['schema-generator','Technical','Valid JSON-LD for any page type, with notes on which types can earn rich results and other search features.','A page type or URL','Generate schema markup for our product page'],
+    ['redirect-mapper','Technical','A validated redirect map that checks chains, loops, intent mismatches and orphaned pages, and flags high-value URLs.','Old and new URL lists','Build a redirect map. Here are the old and new URLs'],
+    ['screaming-frog-reader','Technical','Reads Screaming Frog crawl exports and returns fixes grouped by severity and impact.','Screaming Frog CSV exports','Here is the crawl export. What do we fix first?'],
+    ['backlink-analysis','Technical','Classifies a link profile, flags toxic patterns, finds your strongest assets and link opportunities, and compares against competitors.','An Ahrefs, SEMrush or Majestic export','Analyze our backlink profile. Here is the Ahrefs export'],
+    ['log-file-analysis','Technical','Reads server logs for crawl behavior: bot frequency, status codes, crawl waste and budget health.','Raw access logs or a log analyzer export','Analyze our server logs for crawl behavior'],
+    ['hreflang','Technical','Generates, validates and audits hreflang: return tags, self-references, valid codes, x-default, and the right implementation method.','Your international URLs and markets','Generate hreflang tags for our international pages'],
+    ['monthly-report','Reporting','Builds this month\'s report from the client\'s blueprint: fetches what it can, walks you through the rest, checks the data and drafts it.','A learned report blueprint and this month\'s data','Write this month\'s SEO report'],
+    ['seo-report','Reporting','A one-off performance narrative from raw numbers, for QBRs, stakeholder updates or anything outside the monthly cycle.','The numbers','Write an SEO performance summary from these numbers'],
+    ['seo-news-brief','Reporting','The monthly news deck: 5 to 7 sourced items from last month, each with summary, impact, next steps and primary-source links.','The month you want','Build the news brief for November'],
+    ['algorithm-update','Reporting','A reference document on one Google update that keeps confirmed facts, industry speculation and analysis apart.','The update you want covered','Break down the latest Google algorithm update'],
+    ['bulletproof','Core','Attacks every claim for truth, accuracy, logic and value, with a verdict of PASSED, CONDITIONAL or SHOT DOWN.','Any draft, claim set or recommendation','Bulletproof this'],
+    ['unslopify','Core','Strips filler, AI-speak and formatting bloat from a deliverable, and flags inaccurate claims with proof.','The deliverable','Unslopify this'],
+    ['writing-style','Core','Always on. Avoids AI tells and saves every style correction you make so it never repeats the mistake.','Your corrections, whenever you make them','We say customers, not users'],
+    ['page-reader','Core','Opens a page in a real browser to see what users see, and compares it with what search bots may miss.','A URL','Look at example.com/pricing'],
+    ['search-status','Core','Checks time-sensitive information against official sources before it is used, and updates references when things change.','A topic to check, or nothing','Check if this guidance is still current'],
+    ['feed-update','Core','Breaks an article into claims, traces each to its source, tags its evidence tier and proposes updates for verified ones.','An article link or text','Feed update: here is the article'],
+    ['monarch-tasks','Core','The maintenance scheduler: shows what is due and runs the Monday search news review.','Nothing; run it on Mondays','What\'s due?'],
+    ['monarch','Core','The launcher: every skill grouped by category, with example asks.','Nothing','/monarch'],
+    ['monarch-help','Core','Explains what Monarch can do in plain language, overall or for one skill.','Your question','Monarch help'],
+    ['monarch-update','Core','Pulls the latest skills and improvements from the repo.','Nothing','Pull the latest updates'],
+    ['tool-setup','Setup','Finds the best way to connect each SEO tool, from MCP to API to browser to manual export, with exact steps.','The tools your team uses','Set up tools'],
+    ['template-learn','Setup','Turns a finished deliverable into a blueprint that later runs follow exactly. Run it once per deliverable type per client.','A completed deliverable','Learn this template']
+  ];
+  const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const q=document.getElementById('q'),deck=document.getElementById('deck'),chips=document.getElementById('chips'),count=document.getElementById('count'),empty=document.getElementById('empty');
+  let bank='All';
+  const card=s=>`<article class="sk"><div class="bar"><span>${esc(s[0])}</span><em>${esc(s[1].toUpperCase())}</em></div><div class="in"><p>${esc(s[2])}</p><dl><dt>Give it</dt><dd>${esc(s[3])}</dd></dl><div class="ask">"${esc(s[4])}"</div></div></article>`;
+  const drawChips=()=>{chips.innerHTML=['All',...banks].map(b=>`<button type="button" class="chip" data-b="${b}" aria-pressed="${b===bank}">${b}<span>${b==='All'?S.length:S.filter(s=>s[1]===b).length}</span></button>`).join('')};
+  const draw=()=>{
+    const t=q.value.trim().toLowerCase();
+    const hits=S.filter(s=>(bank==='All'||s[1]===bank)&&(!t||s.join(' ').toLowerCase().includes(t)));
+    deck.innerHTML=hits.map(card).join('');
+    empty.hidden=hits.length>0;
+    count.textContent=`${hits.length} of ${S.length} skills`;
+  };
+  chips.addEventListener('click',e=>{const b=e.target.closest('[data-b]');if(!b)return;bank=b.dataset.b;drawChips();draw()});
+  q.addEventListener('input',draw);
+  document.getElementById('reset').addEventListener('click',()=>{q.value='';bank='All';drawChips();draw();q.focus()});
+  drawChips();draw();
+}
+</script>
+</body>
+</html>

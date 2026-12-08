@@ -4,7 +4,7 @@ The Monarch visual identity. Industrial, utilitarian, built to read fast under
 pressure. Panel-and-plating construction, stencil-style labels, high-contrast data
 readouts, hazard and callout markers where they earn their place.
 
-This is both the default style and the Pilot's personal styling. When the operator
+This is both the default style and the operator's personal styling. When the operator
 uploads a client brand guide, that guide overrides these rules for client-facing
 output. Internal work and anything without a client guide uses Monarch.
 
