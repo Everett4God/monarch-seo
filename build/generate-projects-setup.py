@@ -85,13 +85,17 @@ def strip_frontmatter(text: str) -> str:
     return text
 
 
-def condense_skill(text: str) -> str:
+def condense_skill(text: str, compact: bool = False) -> str:
     """Condense a SKILL.md for inline inclusion.
 
     Keeps the essential behavioral rules and process steps.
     Removes verbose examples, ASCII diagrams, and redundant headers.
     Bumps all headings down so skill internals don't clash with the
     document's heading hierarchy (## → #####, ### → ######).
+
+    When compact=True, aggressively strips output format examples,
+    template code blocks, and verbose tables to fit within Projects
+    character limits.
     """
     text = strip_frontmatter(text)
 
@@ -114,6 +118,61 @@ def condense_skill(text: str) -> str:
         text,
         flags=re.DOTALL,
     )
+
+    if compact:
+        # Strip "## Output format" sections — these are examples, not rules.
+        # The model follows the process steps; output format is guidance, not
+        # mandatory structure, and accounts for ~30-40% of skill char count.
+        text = re.sub(
+            r"## Output format\n.*?(?=\n## |\Z)",
+            "",
+            text,
+            flags=re.DOTALL,
+        )
+
+        # Strip "## Lite mode" sections — covered by global lite mode rules
+        text = re.sub(
+            r"## Lite mode\n.*?(?=\n## |\Z)",
+            "",
+            text,
+            flags=re.DOTALL,
+        )
+
+        # Strip template code blocks longer than 8 lines (output scaffolds)
+        def _strip_long_blocks(m):
+            lines = m.group(0).split("\n")
+            if len(lines) > 10:
+                return ""
+            return m.group(0)
+        text = re.sub(r"```[\s\S]*?```", _strip_long_blocks, text)
+
+        # Strip repeated table rows — keep header + separator + first 2 data rows
+        def _truncate_table(m):
+            lines = m.group(0).strip().split("\n")
+            if len(lines) > 5:
+                return "\n".join(lines[:5]) + "\n| ... | ... |\n"
+            return m.group(0)
+        text = re.sub(
+            r"(?:^\|.+\|$\n){4,}",
+            _truncate_table,
+            text,
+            flags=re.MULTILINE,
+        )
+
+        # Strip "**Full mode:**" and "**Lite mode:**" labeled sections within
+        # output format blocks (catches inline variants)
+        text = re.sub(
+            r"\*\*Full mode:\*\*\n.*?(?=\*\*Lite mode:\*\*|\n## |\n---|\Z)",
+            "",
+            text,
+            flags=re.DOTALL,
+        )
+        text = re.sub(
+            r"\*\*Lite mode:\*\*\n.*?(?=\n## |\n---|\Z)",
+            "",
+            text,
+            flags=re.DOTALL,
+        )
 
     # Bump headings: ## → #####, ### → ###### (keeps them under #### skill name)
     # Process longer prefixes first to avoid double-bumping
@@ -176,7 +235,7 @@ def extract_writing_quality(claude_md: str) -> str:
     return match.group(1).strip() if match else ""
 
 
-def build_skill_sections() -> str:
+def build_skill_sections(compact: bool = False) -> str:
     """Build the inlined skill instruction sections."""
     sections = []
 
@@ -193,7 +252,7 @@ def build_skill_sections() -> str:
                 continue
 
             content = read_file(skill_file)
-            condensed = condense_skill(content)
+            condensed = condense_skill(content, compact=compact)
 
             category_skills.append(
                 f"#### {display_name}\n\n{condensed}\n"
@@ -205,7 +264,7 @@ def build_skill_sections() -> str:
     return "\n\n---\n\n".join(sections)
 
 
-def build_projects_setup() -> str:
+def build_projects_setup(compact: bool = False) -> str:
     """Assemble the full SETUP-projects.md."""
     setup_src = read_file(SETUP_SRC)
     claude_md = read_file(CLAUDE_MD)
@@ -262,7 +321,7 @@ def build_projects_setup() -> str:
         "setups. In Projects, use the export fallback: ask the user to paste or",
         "upload the data. Every skill accepts manual data input.",
         "",
-        build_skill_sections(),
+        build_skill_sections(compact=compact),
         "",
         "---",
         "",
@@ -293,13 +352,25 @@ def build_projects_setup() -> str:
 
 
 def main():
-    output = build_projects_setup()
+    compact = "--compact" in sys.argv
+
+    # First pass: generate full version
+    output = build_projects_setup(compact=compact)
+    char_count = len(output)
+
+    # Auto-compact: if full version exceeds limit and --compact wasn't
+    # already set, regenerate in compact mode automatically
+    if char_count > 200_000 and not compact:
+        print(f"  Full version: {char_count:,} chars (over 200K limit)")
+        print(f"  Auto-compacting...")
+        compact = True
+        output = build_projects_setup(compact=True)
+        char_count = len(output)
 
     SETUP_OUT.write_text(output, encoding="utf-8")
 
     # Stats
     line_count = output.count("\n")
-    char_count = len(output)
     skill_count = sum(
         1 for _, _, skills in SKILL_MAP
         for skill_path, _ in skills
@@ -311,14 +382,15 @@ def main():
         if not (SKILLS_DIR / skill_path / "SKILL.md").exists()
     )
 
-    print(f"Generated: {SETUP_OUT.relative_to(REPO_ROOT)}")
+    mode = "compact" if compact else "full"
+    print(f"Generated: {SETUP_OUT.relative_to(REPO_ROOT)} ({mode})")
     print(f"  {line_count:,} lines, {char_count:,} characters")
     print(f"  {skill_count} skills inlined, {empty_count} placeholders")
     print()
 
     if char_count > 200_000:
-        print(f"  WARNING: {char_count:,} chars exceeds typical Projects limit (~200K).")
-        print(f"  Consider condensing skill instructions further.")
+        print(f"  WARNING: {char_count:,} chars still exceeds ~200K limit even in compact mode.")
+        print(f"  Skills may need manual trimming.")
     elif char_count > 150_000:
         print(f"  NOTE: {char_count:,} chars is large. Monitor for context issues.")
     else:

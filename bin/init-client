@@ -1,0 +1,165 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+# init-client — Create a new client project directory for Monarch SEO
+#
+# Creates a project directory with the right .claude/ structure pointing
+# back to the monarch-seo repo for skill files. Each client gets its own
+# isolated directory with its own data, blueprints, and style feedback.
+#
+# Usage:
+#   monarch-seo/bin/init-client <client-name> [parent-dir]
+#
+# Examples:
+#   monarch-seo/bin/init-client acme-corp
+#   monarch-seo/bin/init-client acme-corp ~/clients
+#
+# Creates:
+#   <parent-dir>/<client-name>/
+#   ├── .claude/
+#   │   └── settings.json        # Points allowedTools at monarch-seo skills
+#   ├── CLAUDE.md                 # Client-specific agent instructions
+#   ├── client-info.md            # Client profile (fill in)
+#   ├── style-feedback.md         # Writing corrections (auto-populated)
+#   └── blueprints/               # Learned templates go here
+
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+MONARCH_ROOT="$(cd "$SCRIPT_DIR/.." && pwd)"
+
+if [ $# -lt 1 ]; then
+    echo "Usage: $0 <client-name> [parent-dir]"
+    echo ""
+    echo "Creates a new Monarch SEO client project directory."
+    echo ""
+    echo "Arguments:"
+    echo "  client-name   Kebab-case client name (e.g., acme-corp)"
+    echo "  parent-dir    Where to create it (default: current directory)"
+    exit 1
+fi
+
+CLIENT_NAME="$1"
+PARENT_DIR="${2:-.}"
+PROJECT_DIR="$PARENT_DIR/$CLIENT_NAME"
+
+if [ -d "$PROJECT_DIR" ]; then
+    echo "Error: $PROJECT_DIR already exists."
+    exit 1
+fi
+
+echo "Creating Monarch SEO project: $CLIENT_NAME"
+echo "  Location: $(cd "$PARENT_DIR" && pwd)/$CLIENT_NAME"
+echo "  Monarch repo: $MONARCH_ROOT"
+echo ""
+
+# Create directory structure
+mkdir -p "$PROJECT_DIR/.claude"
+mkdir -p "$PROJECT_DIR/blueprints"
+mkdir -p "$PROJECT_DIR/data"
+
+# .claude/settings.json — point skills at the monarch-seo repo
+cat > "$PROJECT_DIR/.claude/settings.json" << SETTINGS
+{
+  "permissions": {
+    "allow": [],
+    "deny": []
+  },
+  "mcpServers": {}
+}
+SETTINGS
+
+# CLAUDE.md — client-specific instructions that layer on top of monarch-seo
+cat > "$PROJECT_DIR/CLAUDE.md" << 'CLAUDEMD'
+# Client Project
+
+## Monarch SEO Agent
+
+This is a Monarch SEO client project. The agent skills and core instructions
+live in the monarch-seo repository. This file holds client-specific overrides.
+
+@client-info.md
+
+## Client data isolation
+
+All data in this project belongs to this client only. Never reference data,
+metrics, or strategies from other client projects.
+
+## Blueprints
+
+Learned templates are stored in `blueprints/`. When producing a deliverable,
+check for a matching blueprint before using the skill's built-in format.
+
+Lookup chain:
+1. `blueprints/blueprint-[type]-[client].md` (client-specific)
+2. `blueprints/blueprint-[type].md` (company-wide)
+3. Skill's built-in format (fallback)
+
+## Writing feedback
+
+Style corrections are saved to `style-feedback.md` and persist across
+sessions. This file has the highest style priority.
+CLAUDEMD
+
+# client-info.md — client profile to fill in
+cat > "$PROJECT_DIR/client-info.md" << 'CLIENTINFO'
+# Client Profile
+
+Fill in what applies. Delete lines you don't need.
+
+- **Company:**
+- **Website:**
+- **Industry/vertical:**
+- **Target audience:**
+- **Target market:**
+- **Competitors:**
+- **CMS:**
+- **Key products/services:**
+- **Tools in use:**
+
+## Brand & style
+
+- **Brand voice:**
+- **Terminology preferences:**
+- **Formatting rules:**
+
+## Scope of work
+
+- **In scope:**
+- **Out of scope:**
+- **Deliverables:**
+- **KPIs / success metrics:**
+CLIENTINFO
+
+# style-feedback.md — empty, auto-populated by writing-style skill
+cat > "$PROJECT_DIR/style-feedback.md" << 'FEEDBACK'
+# Style Feedback
+
+Writing corrections are saved here automatically. This file persists
+across sessions and has the highest style priority.
+
+---
+FEEDBACK
+
+# .gitignore
+cat > "$PROJECT_DIR/.gitignore" << 'GITIGNORE'
+# Client data — keep out of version control unless intentional
+data/exports/
+data/screenshots/
+*.xlsx
+*.csv
+
+# Claude session files
+.claude/projects/
+GITIGNORE
+
+echo "Done. Project created at: $PROJECT_DIR"
+echo ""
+echo "Next steps:"
+echo "  1. cd $PROJECT_DIR"
+echo "  2. Fill in client-info.md with client details"
+echo "  3. Open with Claude Code: claude"
+echo "     (Run from inside the monarch-seo repo with this project as context,"
+echo "      or add the monarch-seo skills path to .claude/settings.json)"
+echo "  4. Say 'set up tools' to connect SEO tools"
+echo "  5. Upload a deliverable and say 'learn this template'"
+echo ""
+echo "Monarch skills are loaded from: $MONARCH_ROOT/.claude/skills/"

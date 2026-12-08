@@ -22,36 +22,61 @@ invocation, file access, and tool connectors.
 
 ```bash
 git clone <repo-url> monarch-seo
+cd monarch-seo
 ```
 
-### Step 2: Create a client project directory
+### Step 2: Create a client project
 
-For each client, create a project directory that points to the Monarch repo:
+Each client gets its own isolated project directory with client-specific data,
+blueprints, and style feedback. Use the included setup script:
 
 ```bash
-mkdir ~/projects/acme-seo
-cd ~/projects/acme-seo
+bin/init-client acme-corp ~/clients
 ```
 
-Add a `.claude/settings.json` that includes the Monarch skills path, or symlink
-the skills directory. The simplest approach: work inside the cloned `monarch-seo/`
-directory and use separate branches or subdirectories per client.
+This creates a ready-to-use project directory:
 
-### Step 3: Teach it your templates
+```
+~/clients/acme-corp/
+├── .claude/
+│   └── settings.json        # Project settings
+├── CLAUDE.md                 # Client-specific instructions
+├── client-info.md            # Client profile (fill this in)
+├── style-feedback.md         # Writing corrections (auto-populated)
+├── blueprints/               # Learned templates
+└── data/                     # Exports and working data
+```
+
+### Step 3: Start Claude Code from the monarch-seo repo
+
+```bash
+cd monarch-seo
+claude
+```
+
+Skills load automatically from `.claude/skills/`. When working on a specific
+client, reference their project directory for client-specific context.
+
+**One client per project directory.** Never mix client data across directories.
+Client data stays inside their project — never shared, never referenced from
+another client's work.
+
+### Step 4: Teach it your templates
 
 Upload a completed example of any deliverable you produce — monthly report, content
 brief, audit, deck — and say **"learn this template."** Monarch analyzes the format
 and builds a blueprint it follows exactly from then on.
 
-This is the most important step. Do it before producing any deliverables.
+This is the most important step. Do it before producing any deliverables. Blueprints
+are saved to the client's `blueprints/` directory.
 
-### Step 4: Connect your tools
+### Step 5: Connect your tools
 
 Say **"set up tools"** and Monarch walks you through connecting your SEO tools.
 Recommended: Google Search Console, GA4, SEMrush or Ahrefs, Screaming Frog,
 PageSpeed Insights. Playwright is bundled for page rendering.
 
-### Step 5: Start working
+### Step 6: Start working
 
 Skills are available automatically. Ask for what you need in plain English, or
 invoke a skill by name (e.g., `/technical:technical-audit`).
@@ -73,6 +98,10 @@ python3 build/generate-projects-setup.py
 ```
 
 This produces `SETUP-projects.md` — a single file with all skill logic inlined.
+The generator auto-compacts when the output exceeds the Projects character limit
+(~200K), stripping output format examples while preserving all process rules and
+behavioral instructions. Force compact mode with `--compact`.
+
 If you don't have CLI access, use the pre-generated `SETUP-projects.md` included
 in the repo.
 

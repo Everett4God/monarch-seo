@@ -254,42 +254,6 @@ it matters.
 
 **Run in order. Stop at the first terminal verdict.**
 
-```
-1. Is this a factual claim?
-   → NO (opinion, recommendation, goal statement): SKIP — not a verifiable
-     claim. Label "non-factual, no verification needed" and move on.
-   → YES: continue.
-
-2. Does it contain a number, metric, or percentage?
-   → YES: Recalculate immediately. Check the base, the delta, the unit.
-     → Math wrong: SHOT DOWN. Instant kill, no gauntlet needed.
-     → Math correct: continue (number verified, still needs source check).
-   → NO: continue.
-
-3. Does it cite a specific source?
-   → YES: Does the source exist? Does it say what the claim says it says?
-     → Source doesn't exist: SHOT DOWN (fabricated citation).
-     → Source exists but says something different: SHOT DOWN (misrepresented).
-     → Source matches: continue to gauntlet (source verified, logic still
-       needs testing).
-   → NO (unsourced claim): Route to gauntlet sections 1 + 3 only (truth
-     check + logic check). Skip sections 2, 5, 6.
-
-4. Is it about current platform behavior (Google, Bing, AI search)?
-   → YES: Route to search-status for freshness check first.
-     → search-status says changed/stale: SHOT DOWN or CONDITIONAL
-       depending on severity.
-     → search-status says current: continue to gauntlet section 4
-       (SEO-specific verification).
-   → NO: continue.
-
-5. Does it assert a ranking factor or SEO mechanism?
-   → YES: Check against the known-myths list in gauntlet section 4.
-     → Known myth: SHOT DOWN. Cite the myth from the list.
-     → Not on the list: route to full gauntlet.
-   → NO: route to full gauntlet.
-```
-
 **Claims that survive triage** go to the full gauntlet with these routing
 hints attached:
 - Source verified in triage → gauntlet section 6 (source integrity) can
@@ -421,54 +385,6 @@ in full.
 
 ---
 
-##### Output format
-
-**Triage kills** — one-line verdict, no gauntlet detail:
-
-```
-###### Claim: "[the claim, quoted exactly]"
-**Verdict: SHOT DOWN (triage)** — [check that killed it]: [evidence]
-```
-
-**Full mode** — fill every field for each claim that survived triage:
-
-```
-###### Claim: "[the claim, quoted exactly]"
-
-**Triage result:** [survived — routing: sections X, Y abbreviated]
-
-**Verdict: [PASSED / CONDITIONAL / SHOT DOWN]**
-
-**Attacks:**
-1. [Question asked] → [What was found]
-2. [Question asked] → [What was found]
-[continue for every relevant question from the gauntlet]
-
-**Issues found:** [numbered list of specific problems, or "None" for PASSED]
-
-**[For CONDITIONAL]**
-To resolve: [exactly what data, verification, or input would move this to PASSED or
-SHOT DOWN]
-
-**[For SHOT DOWN]**
-Reason: [specific, factual reason the claim failed]
-Replacement: [a corrected or alternative claim, if one exists]
-```
-
-**Lite mode** — compact table, one row per claim (triage kills included):
-
-```
-| # | Claim (shortened) | Verdict | Killed by | Action |
-|---|---|---|---|---|
-| 1 | "[first 60 chars]..." | SHOT DOWN (triage) | Bad math: 15% of 100 ≠ 150 | Fix or cut |
-| 2 | "[first 60 chars]..." | SHOT DOWN | Gauntlet §3: post hoc fallacy | Cut |
-| 3 | "[first 60 chars]..." | PASSED | — | — |
-| 4 | "[first 60 chars]..." | CONDITIONAL | Gauntlet §1: unverifiable | Needs [data] |
-```
-
-Follow up with full details only for SHOT DOWN and CONDITIONAL claims
-that went through the gauntlet (not triage kills — those are self-evident).
-
 ##### Behavior rules
 - **Be antagonistic.** Default stance: "this claim is wrong." Make it prove itself.
 - **Run the full gauntlet.** Don't stop at the first failure. Report everything.
@@ -572,22 +488,7 @@ When a significant change is confirmed:
 3. **Assess impact** — For each affected skill, describe how the change would affect
    its output or behavior
 4. **Present to operator:**
-   ```
-   ## Change detected: [topic]
    
-   **Source:** [primary source URL, date]
-   **What changed:** [specific change]
-   
-   ### Reference file updates
-   - [file]: [what changes]
-   
-   ### Affected skills
-   - [skill]: [how it's affected]
-   - [skill]: [how it's affected]
-   
-   ### Recommended action
-   [approve update / needs further verification / no action needed]
-   ```
 5. **Wait for approval** — Never auto-apply changes to reference files
 6. **Apply and log** — On approval, update the reference file(s), update the "Last
    reviewed" date, and log the change in `references/changelog/weekly-reviews.md` or
@@ -620,35 +521,7 @@ When asked to run a full freshness check:
 3. For files older than 180 days: attempt to verify critical facts against primary
    sources
 4. Present a report:
-   ```
-   ## Freshness audit — [date]
    
-   ### Current (reviewed within 90 days)
-   - [file]: last reviewed [date]
-   
-   ### Aging (90-180 days)
-   - [file]: last reviewed [date] — recommend review
-   
-   ### Stale (180+ days)
-   - [file]: last reviewed [date] — verification attempted:
-     [results of spot-check against primary source]
-   
-   ### Skills affected by stale references
-   - [skill]: depends on [stale file(s)]
-   ```
-
-##### Lite mode
-
-When lite mode is active, return only the status line per topic:
-
-```
-| Topic | Status | Last verified | Action needed |
-|---|---|---|---|
-| [topic] | Current / Changed / Stale / Unverified | [date] | [none / update X / check Y] |
-```
-
-Skip the full "Change detected" block. If the operator needs details on a
-specific change, they'll ask.
 
 ##### Execution rules
 - **Don't narrate the verification process.** Don't say "I'm now checking
@@ -763,37 +636,6 @@ opinions from SEO practitioners.
 
 Add an entry to `references/changelog/weekly-reviews.md` for each review:
 
-```
-##### [YYYY-MM-DD] Weekly review
-
-###### Findings
-1. **[Tier X] [headline]**
-   - Source: [URL, date]
-   - Summary: [one-line]
-   - Action: [none / flagged for review / proposed update to [file]]
-
-###### Changes applied
-- [file changed]: [what changed and why] (approved [date])
-
-###### No changes needed
-- [reason, e.g., "No Tier 1 or Tier 2 findings this week"]
-```
-
-##### Lite mode
-
-When lite mode is active:
-- Skip the full log format. Return a compact findings table:
-
-```
-| # | Finding | Tier | Source | Action |
-|---|---|---|---|---|
-| 1 | [headline] | T1 | [url] | Update [file] |
-| 2 | [headline] | T3 | [url] | Log only |
-```
-
-- Skip monthly/quarterly reminders unless the operator asked for them.
-- No "No changes needed" narrative — an empty table says it.
-
 ##### Execution rules
 - **Start with the findings.** Don't narrate your search process.
   First output = the findings table or "No Tier 1/2 findings this week."
@@ -866,9 +708,6 @@ For each claim that warrants a reference file update:
 ###### 6. Wait for approval
 Present all proposals. Do not modify any reference files until the operator approves.
 
-##### Output format
-
-```
 ##### Article analysis: [title or topic]
 Source: [URL or "pasted content"]
 Date: [publication date if available]
@@ -893,20 +732,6 @@ Date: [publication date if available]
 ###### Primary source verification
 [for each Tier 1/2 claim: verified ✓ / source not found ✗ / misrepresented ⚠]
 ```
-
-##### Lite mode
-
-When lite mode is active, return a compact table only:
-
-```
-| # | Claim | Tier | Verified | Action |
-|---|---|---|---|---|
-| 1 | [claim] | T1 | ✓ source matches | Update [file] |
-| 2 | [claim] | T3 | ✗ no primary source | None |
-```
-
-Skip the full output template. Propose updates inline in the table's
-Action column.
 
 ##### Execution rules
 - **Start with the claim table.** Don't narrate reading the article.
@@ -1012,31 +837,7 @@ reasoning adds real value.
 Extract each field from the **rendered DOM** (not source HTML). Fill
 every row — no skips, no "see above."
 
-```
-| # | Element | Rendered value | In source HTML? | Match? |
-|---|---|---|---|---|
-| 1 | Title | [verbatim] | [yes/no] | [same/differs] |
-| 2 | Meta description | [verbatim] | [yes/no] | [same/differs] |
-| 3 | Canonical URL | [verbatim] | [yes/no] | [same/differs] |
-| 4 | Robots directives | [verbatim or "none"] | [yes/no] | [same/differs] |
-| 5 | H1 | [verbatim] | [yes/no] | [same/differs] |
-| 6 | H2s | [count] "[first 3, truncated]" | [yes/no] | [same/differs] |
-| 7 | Hreflang | [tags or "none"] | [yes/no] | [same/differs] |
-```
-
 **Step 3. Fill the content counts checklist**
-
-```
-| Metric | Rendered | Source only | Delta |
-|---|---|---|---|
-| Word count | [n] | [n] | [n or 0] |
-| Images (total) | [n] | | |
-| Images with alt text | [n] | | |
-| Images lazy-loaded | [n] | | |
-| Internal links | [n] | | |
-| External links | [n] | | |
-| nofollow links | [n] | | |
-```
 
 **Step 4. Fill the structured data checklist**
 
@@ -1052,19 +853,6 @@ If no structured data found, write "None detected" — one line.
 
 Only report items that are true. Don't describe the page layout —
 just flag the SEO-relevant conditions.
-
-```
-| # | Check | Result | SEO impact |
-|---|---|---|---|
-| 1 | Content above the fold? | [yes / partial / no — ads push content down] | [High if no] |
-| 2 | Interstitial/popup blocks content? | [yes — type / no] | [Medium if yes] |
-| 3 | Mobile viewport renders correctly? | [yes / no — issue / not tested] | [High if no] |
-| 4 | Tap targets sized correctly? | [yes / no / not tested] | [Medium if no] |
-| 5 | Content in tabs/accordions? | [yes — in DOM / yes — JS-injected / no] | [Medium if JS] |
-| 6 | Infinite scroll? | [yes — has pagination links / yes — no links / no] | [High if no links] |
-| 7 | Empty JS containers visible? | [yes — count / no] | [High if yes] |
-| 8 | Layout shifts visible? | [yes / no / not tested] | [Medium if yes] |
-```
 
 That's the end of Part A. If the calling skill only needs data (most
 skill calls), stop here and return the checklists. Part B runs when:
@@ -1128,22 +916,6 @@ page and whether crawlers are getting what they need. This is the one
 place where narrative adds value — connecting the dots between the
 individual gaps.
 
-##### Lite mode
-
-When lite mode is active, run Part A only. Return the SEO elements
-checklist and content counts checklist. Skip the visual inspection
-checklist and all of Part B. Add a one-line rendering summary:
-
-```
-**Method:** [method] | **JS content:** [delta/total = %] | **Bot risk:** [L/M/H]
-```
-
-Bot risk rating (mechanical — no reasoning needed):
-- **Low:** Word count delta < 5% AND all SEO elements match
-- **Medium:** Word count delta 5-20% OR 1-2 SEO elements differ
-- **High:** Word count delta > 20% OR title/H1/canonical differs OR
-  schema is JS-injected
-
 ##### Execution rules
 - **Return data, not narrative.** The calling skill needs the SEO
   elements, not a story about the page. Fill the table, note the
@@ -1198,28 +970,7 @@ style guide or feedback specifically includes them.
 | leverage | use, apply, build on |
 | utilize | use |
 | delve | look at, examine, dig into |
-| facilitate | help, enable, support |
-| robust | strong, solid, reliable |
-| seamless | smooth, easy, clean |
-| comprehensive | full, complete, thorough |
-| cutting-edge | new, modern, latest |
-| harness | use, tap into |
-| pivotal | key, critical, important |
-| multifaceted | complex, varied |
-| synergy / synergize | (just describe the actual benefit) |
-| empower | help, enable, let |
-| streamline | simplify, speed up, clean up |
-| optimize (as filler) | improve, fix, adjust (use "optimize" only for actual SEO optimization) |
-| landscape (as "in today's X landscape") | (cut the whole phrase — get to the point) |
-| navigate (as "navigate the complexities") | deal with, handle, work through |
-| elevate | improve, raise, strengthen |
-| foster | build, encourage, support |
-| bolster | strengthen, support, back up |
-| underscore | show, highlight, prove |
-| testament | proof, sign, evidence |
-| realm | area, space, field |
-| nuance / nuanced | detail, specific, subtle |
-| paradigm | model, approach, shift |
+| ... | ... |
 
 ###### Phrases to never write
 These are dead giveaways. Cut them entirely or rewrite the sentence.
@@ -1342,29 +1093,6 @@ When feedback is captured:
 4. If no `style-feedback.md` exists yet, output a complete new file
 
 ###### File format
-```markdown
-# Writing Style Feedback
-
-Persistent record of writing corrections and preferences. Loaded every session.
-Every entry applies to all future output unless marked as client-specific.
-
-##### Word choice
-###### 2026-12-02 — word-choice
-**Rule:** Never use "synergy" — say what the actual combined benefit is.
-
-###### 2026-12-02 — word-choice
-**Rule:** Use "rankings" not "search visibility" when talking about position data.
-
-##### Tone
-###### 2026-12-02 — tone
-**Rule:** Monthly reports should sound consultative, not academic. Write like
-you're briefing a colleague, not submitting a paper.
-
-##### Client-specific
-###### 2026-12-02 — audience ([client name])
-**Rule:** This client calls their blog "Resource Center" — always match their
-terminology.
-```
 
 ##### Priority order for style rules
 When rules conflict, follow this order:
@@ -1525,51 +1253,6 @@ The rebuilt document. Ready to use. No tracked changes, no comments, no markup.
 Just the clean deliverable.
 
 ###### 2. Change summary + flags
-
-```
-##### What changed
-
-###### Removed ([X] items)
-- [brief description of each significant cut and why]
-
-###### Rewritten ([X] items)
-- [what was rewritten and why — "hedge-stacked recommendation → direct statement"]
-
-###### Restructured
-- [any sections merged, reordered, or collapsed, and why]
-
-###### Formatting cleaned
-- [formatting changes — "removed 23 unnecessary bold phrases", etc.]
-
----
-
-##### Flagged inaccuracies ([X] items)
-
-These need follow-up with the author. Each claim below is incorrect or unverifiable.
-
-###### 1. [short description]
-**Original claim:** "[exact quote]"
-**Problem:** [what's wrong]
-**Evidence:** [the actual fact]
-**Source:** [URL or reference, with date]
-
-###### 2. [short description]
-...
-```
-
-##### Lite mode
-
-When lite mode is active, skip the change summary. Deliver:
-1. Clean version only (no tracked-changes narrative)
-2. Flagged inaccuracies table (compact):
-
-```
-| # | Original claim | Problem | Correct fact |
-|---|---|---|---|
-| 1 | "[quote]" | [wrong because] | [actual fact + source] |
-```
-
-Inaccuracy flags are never skipped, even in lite mode.
 
 ##### Execution rules
 - **Start with the clean version.** Don't narrate what you're about to
@@ -1755,24 +1438,6 @@ Check the pattern for:
 Format the final pattern as a single copyable line. No extra whitespace, no wrapping
 quotes (GSC doesn't use them).
 
-##### Output format
-
-```
-**Goal:** [what the user wants to filter]
-**Filter on:** [Queries / Pages]
-**Filter type:** [Matches regex / Doesn't match regex]
-
-**Pattern:**
-[the regex pattern]
-
-**What it matches:** [plain English description]
-**Examples that match:** [3-5 concrete examples]
-**Examples that don't match:** [2-3 concrete examples]
-
-**Breakdown:**
-[piece-by-piece explanation if the pattern is non-trivial]
-```
-
 ##### Common patterns reference
 
 ###### Brand vs. non-brand queries
@@ -1874,9 +1539,6 @@ Always consult the registry before generating markup or advising on schema strat
 Return the JSON-LD and a one-line status note. Keep it concise — the calling skill
 handles the context.
 
-##### Output format
-
-```
 ##### Schema: [type] for [page/purpose]
 
 **Status:** [from registry — Active rich result / Deprecated rich result / Valid, no
@@ -1908,12 +1570,6 @@ rich result / Beta]
 - Rich Results Test: https://search.google.com/test/rich-results
 - Schema Markup Validator: https://validator.schema.org/
 ```
-
-##### Lite mode
-
-When lite mode is active, output the JSON-LD block only. No explanation
-of the types, no field descriptions, no implementation notes. Just valid
-JSON-LD ready to paste into the page.
 
 ##### Execution rules
 - **Output the JSON-LD first.** The code block is the deliverable. Notes
@@ -2013,52 +1669,6 @@ For each issue category:
 
 ###### 4. Produce the report
 
-```
-##### Crawl Analysis: [site URL or domain]
-
-**Source:** Screaming Frog export ([date if available])
-**URLs analyzed:** [count]
-**Issues found:** [count] across [count] categories
-
----
-
-###### Critical ([count] issues)
-
-#### [Issue type] — [count] URLs
-**Impact:** [why this matters]
-**Examples:**
-- [URL] — [specific issue]
-- [URL] — [specific issue]
-- [URL] — [specific issue]
-**Fix:** [specific action]
-
----
-
-###### High priority ([count] issues)
-...
-
-###### Medium priority ([count] issues)
-...
-
-###### Low priority ([count] issues)
-...
-
----
-
-###### Summary
-| Priority | Issues | URLs affected |
-|---|---|---|
-| Critical | [count] | [count] |
-| High | [count] | [count] |
-| Medium | [count] | [count] |
-| Low | [count] | [count] |
-
-###### Recommended next steps
-1. [most impactful fix first]
-2. [second]
-3. [third]
-```
-
 ###### 5. Offer deeper dives
 After the overview, offer:
 - "Want me to export the full list of [issue type] URLs?"
@@ -2072,18 +1682,6 @@ When the operator doesn't have Screaming Frog but needs a crawl:
 - Recommend Screaming Frog's free version (up to 500 URLs) with export steps
 - Or use Playwright to crawl a smaller site manually (flag: limited vs. full crawl)
 - Or accept a Firecrawl site map export as an alternative input
-
-##### Lite mode
-
-When lite mode is active, return a prioritized issues table only:
-
-```
-| # | Issue | Severity | Count | Example URL |
-|---|---|---|---|---|
-| 1 | [issue] | High | 47 | [url] |
-```
-
-No narrative. No "what this means." No deeper-dive offers.
 
 ##### Execution rules
 - **Start with the findings table.** Don't describe the export format
@@ -2159,10 +1757,7 @@ does not need to figure this out per-section.
 | SF crawl export | CSV/XLSX uploaded or pasted | Operator provided it |
 | SF MCP | Screaming Frog MCP tools present | Tool detection |
 | GSC access | GSC MCP tools or export provided | Tool detection or upload |
-| PSI API | API key in env or operator provides | Check env vars |
-| CrUX API | API key in env or operator provides | Check env vars |
-| Playwright | Bundled — always available | Tool detection |
-| page-reader | Always available (uses Playwright) | Skill is built-in |
+| ... | ... |
 
 **Step 2: Map data to sections**
 
@@ -2221,12 +1816,7 @@ robots.txt file, XML sitemap(s)
 | Robots.txt accessible | Fetch /robots.txt — 200 response | Critical |
 | Robots.txt not blocking important pages | Parse rules, cross-reference with sitemap | Critical |
 | XML sitemap exists and is valid | Fetch sitemap URL(s), validate format | High |
-| Sitemap URLs return 200 | Check status codes of sampled sitemap URLs | High |
-| Sitemap in robots.txt | Check robots.txt for Sitemap: directive | Medium |
-| No sitemap/robots conflicts | URLs in sitemap not blocked by robots.txt | Critical |
-| Crawl depth ≤ 3 clicks from home | SF export: check crawl depth distribution | Medium |
-| No orphan pages | Pages in sitemap but not found by crawling | Medium |
-| Crawl budget signals | Large sites: check for crawl traps, faceted nav, parameter URLs | Medium |
+| ... | ... |
 
 **Skills used:** `screaming-frog-reader` (crawl data), `page-reader`
 (live robots.txt/sitemap fetch when no SF export)
@@ -2246,11 +1836,7 @@ robots.txt file, XML sitemap(s)
 | Index coverage overview | GSC: indexed vs. excluded pages, error breakdown | High |
 | Noindex on important pages | SF export: pages with noindex that should be indexed | Critical |
 | Missing noindex on thin/utility pages | Pages like /thank-you, /cart, /search that shouldn't be indexed | Medium |
-| Canonical tag audit | SF export: self-referencing canonicals, cross-domain canonicals, missing canonicals | High |
-| Canonical conflicts | Pages where canonical points to a different URL — intentional or error? | High |
-| Duplicate content | SF export: duplicate titles, duplicate content (near-duplicate detection) | Medium |
-| URL parameter handling | Check for parameter-based duplicates (?sort=, ?page=, ?filter=) | Medium |
-| Index bloat | Total indexed pages (GSC) vs. expected page count — are junk pages indexed? | Medium |
+| ... | ... |
 
 **Skills used:** `screaming-frog-reader`, GSC connector or export
 
@@ -2270,12 +1856,7 @@ navigate it efficiently?
 | Click depth distribution | SF export: how many clicks from homepage to each page | Medium |
 | Pages > 3 clicks deep | List pages requiring 4+ clicks — these get less crawl priority | Medium |
 | Internal link distribution | Identify pages with very few inbound internal links | Medium |
-| Orphan pages | Pages with zero internal links (found only via sitemap or direct URL) | High |
-| Broken internal links | SF export: internal links returning 4xx/5xx | High |
-| Redirect chains in internal links | Internal links pointing to redirects instead of final URLs | Medium |
-| Navigation structure | Is the main nav crawlable? JS-rendered nav issues? | High |
-| Breadcrumb implementation | Present, correct hierarchy, schema markup | Low |
-| Pagination | rel=next/prev (deprecated but still used), load-more patterns, infinite scroll | Low |
+| ... | ... |
 
 **Skills used:** `screaming-frog-reader`, `page-reader` (nav and
 breadcrumb visual check)
@@ -2296,12 +1877,7 @@ thresholds?
 | LCP (Largest Contentful Paint) | Field data (CrUX) or lab data (PSI). Target: ≤ 2.5s | High |
 | INP (Interaction to Next Paint) | Field data (CrUX) or lab data (PSI). Target: ≤ 200ms | High |
 | CLS (Cumulative Layout Shift) | Field data (CrUX) or lab data (PSI). Target: ≤ 0.1 | High |
-| Performance score | PSI Lighthouse score for mobile and desktop | Medium |
-| Top opportunities | PSI: largest savings opportunities (images, JS, CSS) | Medium |
-| Mobile vs. desktop gap | Compare CWV between mobile and desktop — mobile is what Google uses | Medium |
-| Page weight | Total page size — flag pages over 3 MB | Medium |
-| Image optimization | Oversized images, missing modern formats (WebP/AVIF), missing dimensions | Medium |
-| Render-blocking resources | CSS/JS that blocks initial render | Medium |
+| ... | ... |
 
 **Skills used:** `psi-fetch.py` and `crux-fetch.py` (when available),
 `page-reader` (visual load inspection), `screaming-frog-reader` (page
@@ -2328,10 +1904,7 @@ Usability report
 | Viewport meta tag | Check for `<meta name="viewport">` with correct settings | Critical |
 | Responsive design | Playwright: render at 375px width, check for horizontal scroll | High |
 | Tap target sizing | Elements too small or too close together on mobile | Medium |
-| Font sizing | Text too small to read without zooming on mobile | Medium |
-| Content parity | Same content served on mobile and desktop (or acceptable differences) | High |
-| Mobile-first indexing | Google uses mobile version — is mobile content complete? | High |
-| Intrusive interstitials | Popups or overlays that block mobile content | Medium |
+| ... | ... |
 
 **Skills used:** `page-reader` (mobile viewport rendering), PSI mobile
 results
@@ -2352,9 +1925,7 @@ certificate issues?
 | HTTPS everywhere | All pages served over HTTPS | Critical |
 | HTTP → HTTPS redirects | HTTP versions redirect to HTTPS with 301 | High |
 | Mixed content | HTTPS pages loading HTTP resources (images, scripts, CSS) | High |
-| Certificate validity | SSL cert valid, not expired, correct domain | Critical |
-| HSTS header | Strict-Transport-Security header present | Low |
-| Security headers | X-Content-Type-Options, X-Frame-Options (note: SEO-adjacent, not core) | Low |
+| ... | ... |
 
 **Skills used:** `screaming-frog-reader` (protocol and mixed content
 from crawl), `page-reader` (live certificate and header checks)
@@ -2375,14 +1946,7 @@ elements properly implemented?
 | Missing title tags | Pages with no title tag | High |
 | Title length | Titles over 60 characters (truncation risk) | Medium |
 | Duplicate titles | Multiple pages with the same title | High |
-| Missing meta descriptions | Pages with no meta description | Medium |
-| Meta description length | Over 155 characters | Low |
-| Duplicate meta descriptions | Multiple pages with the same description | Medium |
-| Missing H1 | Pages with no H1 tag | Medium |
-| Multiple H1s | Pages with more than one H1 | Low |
-| Duplicate H1s | Different pages with the same H1 | Medium |
-| Image alt text | Images missing alt attributes | Medium |
-| Heading hierarchy | H2s without H1, skipped levels (H1 → H3) | Low |
+| ... | ... |
 
 **Skills used:** `screaming-frog-reader` (all of this comes from the
 crawl export), `title-meta-optimizer` (for fixing what's found)
@@ -2407,10 +1971,7 @@ opportunities being captured?
 | Schema present | Does the page have any JSON-LD or microdata? | Medium |
 | Schema valid | Does the markup validate against schema.org? | High |
 | Required fields present | Google's required fields for rich result eligibility | High |
-| Recommended fields present | Google's recommended fields (not required but improve display) | Low |
-| Schema matches page content | Does the markup describe what's actually on the page? | High |
-| Rich result eligibility | Based on schema-registry.md: which types are eligible? | Medium |
-| Deprecated types | Schema types that no longer produce rich results (e.g., FAQ — deprecated May 2026, but schema still valid) | Low |
+| ... | ... |
 
 **Skills used:** `schema-generator` (audit mode), `page-reader` (live
 schema extraction), `references/google/schema-registry.md`
@@ -2433,11 +1994,7 @@ schema extraction), `references/google/schema-registry.md`
 | Redirect chains | Chains of 2+ redirects (A → B → C) | High |
 | Redirect loops | Infinite redirect cycles | Critical |
 | 302s that should be 301s | Temporary redirects on permanent moves | Medium |
-| Redirect to non-200 | Redirects landing on 4xx or 5xx | High |
-| Internal links to redirects | Links within the site pointing to URLs that redirect | Medium |
-| HTTP → HTTPS redirect method | Should be 301, not 302 | High |
-| www/non-www consistency | One version redirects to the other consistently | Medium |
-| Trailing slash consistency | /page and /page/ — one should redirect to the other | Low |
+| ... | ... |
 
 **Skills used:** `screaming-frog-reader` (redirect data from crawl)
 
@@ -2464,79 +2021,12 @@ language/region site."
 | Hreflang tags present | Pages serving multiple languages have hreflang | High |
 | Self-referencing hreflang | Each page includes a hreflang pointing to itself | High |
 | Return tags | If page A hreflangs to page B, page B hreflangs back to A | High |
-| x-default tag | A default/fallback version is specified | Medium |
-| Language codes valid | ISO 639-1 language codes, optionally with ISO 3166-1 region | Medium |
-| Hreflang in sitemap vs. on-page | Consistent between both methods if both are used | Medium |
-| Content matches language tag | The page content actually matches the declared language | High |
-| Canonical + hreflang conflicts | Canonical pointing to a different language version (breaks hreflang) | Critical |
+| ... | ... |
 
 **Skills used:** `screaming-frog-reader` (hreflang data from crawl),
 `page-reader` (live hreflang tag extraction)
 
 ---
-
-##### Output format
-
-Deliver the audit using the team's blueprint if one exists (check
-`blueprint-technical-audit.md` or `blueprint-audit.md` in project
-knowledge). If no blueprint exists, ask: "Do you have a technical audit
-template I can learn from?" Only fall back to the built-in format below
-if there is no existing template.
-
-###### Built-in format (fallback)
-
-**Deliverable:** Excel workbook (.xlsx) via Microsoft connector, with
-a companion summary document.
-
-**Workbook tabs:**
-
-| Tab | Content |
-|---|---|
-| Summary | Executive summary: total issues by severity, top 5 priorities, overall health score |
-| Crawlability | All crawlability findings |
-| Indexation | All indexation findings |
-| Architecture | Site structure and internal linking findings |
-| Page Speed | CWV data and speed findings |
-| Mobile | Mobile usability findings |
-| Security | HTTPS and security findings |
-| On-Page | Title, meta, H1, alt text findings |
-| Structured Data | Schema markup findings |
-| Redirects | Redirect findings |
-| International | Hreflang findings (if applicable) |
-| All Issues | Master list: every finding, all tabs combined, sortable |
-
-**Columns on each tab:**
-
-| Column | Content |
-|---|---|
-| Issue | What's wrong (specific, not generic) |
-| Severity | Critical / High / Medium / Low |
-| URL(s) Affected | Specific URLs or "site-wide" |
-| Count | Number of affected URLs |
-| Current State | What it is now (verbatim — exact title, exact status code, exact value) |
-| Recommendation | What to do, specifically |
-| Impact | Expected benefit of fixing (ranking, crawl efficiency, UX, rich results) |
-| Notes | Additional context, caveats, related issues |
-
-**All Issues tab:** Every finding from every section in one flat list,
-sorted by severity (Critical first), then by count of affected URLs.
-This is the working checklist the team uses to track fixes.
-
-**Summary tab includes:**
-- Health score breakdown by section (simple: issues found / checks run)
-- Issue count by severity: Critical, High, Medium, Low
-- Top 5 priority fixes with expected impact
-- Data sources used and any sections not assessed
-- Date of audit and site URL
-
-###### Companion summary
-
-A short text summary (1-2 pages) covering:
-- Overall site health assessment (1 paragraph)
-- Top 3-5 priority items with why they matter
-- Quick wins (easy fixes with meaningful impact)
-- What's working well (don't just report problems)
-- Recommended next steps in priority order
 
 ##### Severity definitions
 
@@ -2545,7 +2035,7 @@ A short text summary (1-2 pages) covering:
 | Critical | Prevents indexing or causes major ranking/UX damage. Fix immediately. | Robots.txt blocking site, redirect loops, noindex on key pages, no HTTPS |
 | High | Significant negative impact on rankings, crawl efficiency, or UX. Fix within 1-2 weeks. | Missing titles on key pages, broken internal links, redirect chains, CWV failures |
 | Medium | Moderate impact. Fix within the current work cycle. | Duplicate metas, thin content signals, 302s that should be 301s, missing alt text |
-| Low | Minor or best-practice items. Fix when convenient. | Heading hierarchy issues, missing HSTS, breadcrumb improvements |
+| ... | ... |
 
 ##### Walkthrough mode
 
@@ -2564,15 +2054,6 @@ to run it end-to-end), Monarch acts as a guide:
 
 This mode makes the audit educational — the operator learns what to
 look for, not just what Monarch found.
-
-##### Lite mode
-
-When lite mode is active:
-- Skip the companion summary document
-- Skip section explanations ("What" and "Why it matters")
-- Deliver the Excel workbook only: All Issues tab + Summary tab
-- Each finding is one row: Issue | Severity | URL(s) | Count | Recommendation
-- No walkthrough mode — data in, findings out
 
 ##### Execution rules
 - **Don't explain the audit process.** The operator didn't ask how audits
@@ -2691,7 +2172,7 @@ Three matching methods, in priority order:
 | [url] | [url] | Explicit | High |
 | [url] | [url] | Pattern: /blog/ → /resources/ | High |
 | [url] | [url] | Title match | Medium — verify |
-| [url] | — | No match | — |
+| ... | ... |
 ```
 
 **A4. Identify unmapped URLs**
@@ -2747,32 +2228,7 @@ Loops found: [count]
 
 **B3. Destination validation**
 
-```
-For each redirect:
-  → Does the new URL return 200?
-  → Is the new URL indexable (no noindex, canonical points to self)?
-  → If not: flag. Redirecting to a non-indexable URL wastes the
-    redirect's value.
-
-Invalid destinations: [count]
-| Old URL | New URL | Issue |
-|---|---|---|
-| [url] | [url] | [returns 404 / noindexed / canonical to other URL] |
-```
-
 **B4. Intent mismatch detection**
-
-```
-For each mapping:
-  → Does the old page's topic/intent match the new page?
-  → A product page redirecting to a blog post = intent mismatch
-  → A service page redirecting to the homepage = value loss
-
-Mismatches: [count]
-| Old URL | Old type | New URL | New type | Issue |
-|---|---|---|---|---|
-| [url] | [product page] | [url] | [blog post] | Intent mismatch |
-```
 
 **B5. Duplicate destination detection**
 
@@ -2810,16 +2266,11 @@ Pages where a broken or wrong redirect costs the most:
 | Pattern-based (regex) | [n] | [pattern rule] |
 | Individual 301s | [n] | Individual rules |
 | Consolidations (many → one) | [n] | Individual rules |
-| Let 404 | [n] | No action |
+| ... | ... |
 ```
 
 ---
 
-##### Output format
-
-**Full mode:**
-
-```
 ##### Redirect Map: [old site/structure] → [new site/structure]
 
 **Total old URLs:** [n]
@@ -2860,25 +2311,6 @@ RedirectMatch 301 ^/blog/(.*)$ /resources/articles/$1
 - [recommended testing process]
 - [rollback plan]
 ```
-
-**Lite mode:**
-
-```
-**Mapped:** [n]/[total] | **Patterns:** [n] | **Issues:** [n]
-
-**Patterns:**
-- [pattern] → [replacement] ([n] URLs)
-
-**Issues:**
-| Type | Count | Action |
-|---|---|---|
-| Chains | [n] | Fixed in map |
-| Mismatches | [n] | Review needed |
-
-**High priority:** [n] redirects flagged — [brief reason]
-```
-
-Full map available on request.
 
 ##### Execution rules
 - **Build the map before validating.** Don't check for chains until
@@ -3067,14 +2499,7 @@ characters.
 | A: URL | Full URL |
 | B: Keywords | All assigned keywords in a single cell, one per line, each formatted as `keyword - X,XXX MSV` (monthly search volume unless otherwise indicated). Use in-cell line breaks (Alt+Enter in Excel). Primary keyword first. |
 | C: Original Meta Title | Current title tag, verbatim |
-| D: Recommended Meta Title | Rewritten title |
-| E: Recommended Meta Title Characters | `=LEN(D2)` formula — not a hardcoded number |
-| F: Original Meta Description | Current meta description, verbatim |
-| G: Recommended Meta Description | Rewritten description |
-| H: Recommended Meta Description Characters | `=LEN(G2)` formula |
-| I: Original H1 | Current H1 tag, verbatim |
-| J: Recommended H1 | Rewritten H1 |
-| K: Notes | Brief explanation of changes (1-2 sentences): what changed and why |
+| ... | ... |
 
 ###### Formula requirements
 
@@ -3115,12 +2540,6 @@ this in the workbook, but verify counts before delivery — do not deliver
 a workbook where any recommended title exceeds 60 or description exceeds
 155 characters. If a rewrite lands at exactly 60 or 155, note "at limit"
 in the Notes column.
-
-##### Lite mode
-
-When lite mode is active, skip the Summary tab and Notes column.
-Deliver the workbook with columns A-J only (no Notes). Group all
-URLs on one tab unless there are 3+ distinct page types.
 
 ##### Execution rules
 - **Go straight to reading pages.** Don't narrate the plan. First output
@@ -3197,24 +2616,6 @@ For each target keyword, catalog what appears on the results page.
 Use rank tracking tool data if available; otherwise use page-reader
 on the live SERP via search.
 
-```
-| Feature | Present? | Owner (URL) | Position on page |
-|---|---|---|---|
-| Ads (top) | [yes/no] | — | [above all organic] |
-| Featured snippet | [yes/no] | [url] | [above organic #1] |
-| People Also Ask | [yes/no] | — | [position relative to organic] |
-| Knowledge panel | [yes/no] | [entity] | [right rail] |
-| Local pack | [yes/no] | — | [position] |
-| Image carousel | [yes/no] | — | [position] |
-| Video results | [yes/no] | [urls] | [position] |
-| Shopping results | [yes/no] | — | [position] |
-| News/Top stories | [yes/no] | [urls] | [position] |
-| Site links | [yes/no] | [url] | [with which result] |
-| FAQ rich results | [yes/no] | [urls] | [with which results] |
-| How-to rich results | [yes/no] | [url] | [with which result] |
-| Ads (bottom) | [yes/no] | — | [below organic] |
-```
-
 **A2. Map organic positions with context**
 
 ```
@@ -3232,18 +2633,6 @@ below the fold on desktop and definitely below on mobile.
 
 Based on features present, estimate where clicks go:
 
-```
-Click distribution estimate:
-- Ads: [low/medium/high — based on ad presence and commercial intent]
-- Featured snippet: [captures ~8-12% of clicks when present]
-- Organic #1: [~28% without snippet, ~15-20% with snippet above]
-- Organic #2-3: [~15% and ~11% typical, lower with features]
-- People Also Ask: [siphons informational clicks]
-- Zero-click: [% — searcher gets answer from SERP without clicking]
-
-Realistic organic click opportunity: [assessment]
-```
-
 Don't present these percentages as exact measurements. They're
 directional estimates based on published CTR studies. Label them
 as estimates.
@@ -3256,27 +2645,6 @@ as estimates.
 
 For each SERP feature present, assess whether your content could
 capture it:
-
-```
-**Featured snippet:**
-- Current owner: [url]
-- Format: [paragraph / list / table]
-- Your eligibility: [yes — your content answers this / no — wrong
-  format / possible — needs restructuring]
-- Action: [specific — "add a definition paragraph under the H2
-  'What is X'" or "reformat the comparison as a table"]
-
-**People Also Ask:**
-- Questions shown: [list the PAA questions]
-- Your coverage: [which questions your content already answers]
-- Action: [add FAQ schema for covered questions / create content
-  for uncovered ones]
-
-**FAQ rich results:**
-- Current owners: [urls with FAQ schema]
-- Your eligibility: [have FAQ content? have schema?]
-- Action: [add FAQ schema / create FAQ section]
-```
 
 **B2. Content format requirements**
 
@@ -3306,11 +2674,6 @@ Based on what's ranking and what features are present:
 
 ---
 
-##### Output format
-
-**Full mode:**
-
-```
 ##### SERP Analysis: [keyword]
 
 **Search volume:** [MSV if available]
@@ -3340,21 +2703,6 @@ Based on what's ranking and what features are present:
 1. [prioritized action]
 2. [prioritized action]
 3. [prioritized action]
-```
-
-**Lite mode:**
-
-```
-**Keyword:** [kw] | **Intent:** [type] | **Complexity:** [L/M/H]
-
-**Features:** [list present features]
-**Your position:** [rank or "not ranking"]
-**Best opportunity:** [one-line]
-**Biggest obstacle:** [one-line]
-
-| Action | Target feature | Effort |
-|---|---|---|
-| [action] | [feature] | [L/M/H] |
 ```
 
 ##### Execution rules
@@ -3511,18 +2859,6 @@ Assemble the research into a writer-ready document.
 
 **B1. Brief header**
 
-```
-##### Content Brief: [descriptive title for the piece]
-
-**Target keyword:** [keyword]
-**Search volume:** [MSV, or "not provided" — never invented]
-**Intent:** [what the searcher wants to accomplish]
-**Content type:** [blog post / guide / comparison / how-to / etc.]
-**Target word count:** [range based on competitor average, e.g.
-  "1,800-2,200 words"]
-**Audience:** [who is reading this and what do they know]
-```
-
 **B2. What this piece needs to accomplish**
 
 2-3 sentences: what the reader should know, believe, or do after
@@ -3538,21 +2874,6 @@ this goal.
 **B3. Outline with section guidance**
 
 The core deliverable. Each section gets:
-
-```
-###### [H2: Section title]
-
-**Purpose:** [what this section does for the reader — one sentence]
-**Cover:**
-- [specific point to include]
-- [specific point to include]
-- [specific point to include]
-**Don't cover:** [scope boundary — what belongs in a different
-  section or page]
-**Approx. length:** [word count range for this section]
-**Notes:** [any writer guidance — tone shift, data to include,
-  example type to use]
-```
 
 Build the outline from:
 1. Common sections from competitor analysis (the table stakes —
@@ -3576,23 +2897,6 @@ This is the reason to publish. If there's no differentiator, say
 so — the operator may decide the piece isn't worth writing.
 
 **B5. SEO requirements**
-
-```
-**SEO requirements:**
-- **Title tag:** [suggested title, under 60 chars]
-- **Meta description:** [suggested, under 155 chars]
-- **H1:** [suggested, can differ from title tag]
-- **Primary keyword placement:** title, H1, first 100 words, one H2
-- **Secondary keywords:** [3-5 related terms to include naturally —
-  not a density target, just "mention these where relevant"]
-- **Internal links (required):**
-  - "[anchor text]" → [URL]
-  - "[anchor text]" → [URL]
-- **Schema recommendation:** [Article / HowTo / FAQ / none —
-  with reason]
-- **Images:** [n] minimum, [specific suggestions if applicable —
-  "comparison table as image", "process diagram", "screenshot of X"]
-```
 
 **B6. What NOT to write**
 
@@ -3618,29 +2922,6 @@ Links or notes for the writer:
 ```
 
 ---
-
-##### Output format
-
-**Full mode:** The complete brief as structured above (B1-B7). This
-is the deliverable — ready to hand to a writer.
-
-**Lite mode:**
-
-```
-**Brief:** [title] | **Keyword:** [kw] | **Type:** [content type] | **Words:** [target]
-
-**Outline:**
-1. [H2] — [one-line purpose] ([word count])
-2. [H2] — [one-line purpose] ([word count])
-3. [H2] — [one-line purpose] ([word count])
-
-**Differentiator:** [one sentence]
-**Internal links:** [n] required
-**Schema:** [type]
-**Out of scope:** [list]
-```
-
-No section-level guidance, no references. Expand on request.
 
 ##### Execution rules
 - **Start with the competitor analysis.** Don't outline the brief
@@ -3769,7 +3050,7 @@ For each topic group, classify the dominant search intent:
 | Informational | how, what, why, guide, tutorial | "how to do a technical seo audit" |
 | Commercial investigation | best, vs, review, comparison, top | "best seo audit tools" |
 | Transactional | buy, pricing, hire, service, near me | "seo audit services" |
-| Navigational | brand + product, specific tool name | "screaming frog seo spider" |
+| ... | ... |
 ```
 
 Navigational intent for someone else's brand = not actionable. Flag
@@ -3850,54 +3131,8 @@ compare:
 
 For each topic group, classify the gap and write the recommendation:
 
-```
-**Gap type: New page needed**
-When: No existing page covers this topic.
-Recommendation: Create [content type] targeting [keywords].
-  Include: [subtopics the competitors cover]
-  Differentiate with: [angle or depth not in competitor content]
-  Estimated effort: [Low — short post / Medium — full guide /
-  High — research piece or tool]
-
-**Gap type: Existing page — content depth**
-When: Your page exists but is thinner than competitors.
-Recommendation: Expand [URL] to cover [missing subtopics].
-  Add: [specific sections/content the competitors have]
-  Current word count: [n] → Target: [n] (based on competitor avg)
-  Estimated effort: [Low/Medium/High]
-
-**Gap type: Existing page — intent mismatch**
-When: Your page exists but serves a different intent than the query.
-Recommendation: Either rewrite [URL] to match [intent], or create
-  a new [content type] for the [intent] and keep [URL] for its
-  current purpose.
-  Competitor serves: [intent] with [content type]
-  Your page serves: [intent] with [content type]
-  Estimated effort: [Medium/High]
-
-**Gap type: Existing page — structural disadvantage**
-When: Content depth is comparable but competitors have advantages
-in schema, internal linking, media, or interactive elements.
-Recommendation: Add [specific structural elements] to [URL].
-  Competitor has: [elements]
-  Your page has: [elements]
-  Estimated effort: [Low/Medium]
-
-**Gap type: Not worth pursuing**
-When: The gap exists but the opportunity cost isn't justified.
-Reasons: too low volume, too competitive (top 3 are massive
-authority sites), outside your topical authority, requires content
-type you can't produce (original research, proprietary data).
-Recommendation: Skip. Revisit in [timeframe] if [condition].
-```
-
 ---
 
-##### Output format
-
-**Full mode:**
-
-```
 ##### Content Gap Analysis: [your site] vs [competitors]
 
 **Data source:** [tool] export ([date])
@@ -3944,19 +3179,6 @@ top 5 tools with pricing, which their page has in section 3"]
 |---|---|---|
 | [topic] | [n] | [reason] |
 ```
-
-**Lite mode:**
-
-```
-**Source:** [tool] ([date]) | **Gaps:** [n] actionable | **MSV:** [total]
-
-| # | Topic | MSV | Gap type | Your page | Action | Effort |
-|---|---|---|---|---|---|---|
-| 1 | [topic] | [n] | New page | — | Create [type] | Med |
-| 2 | [topic] | [n] | Thin content | [url] | Expand: [what] | Low |
-```
-
-No competitor analysis detail. Expand on request.
 
 ##### Execution rules
 - **Start with Part A.** Don't read competitor pages until you know
@@ -4137,47 +3359,9 @@ page in the destination catalog. A linkable phrase is:
 
 For each linkable phrase, check:
 
-```
-1. Does the phrase appear naturally in the existing sentence?
-   → YES: use it as-is for anchor text
-   → NO: can a minor copy edit make it natural?
-     → YES: draft the edit
-     → NO: skip — don't force it
-
-2. Does the destination page actually cover what the anchor implies?
-   → YES: proceed
-   → NO: skip — a misleading internal link is worse than none
-
-3. Does this link already exist on the page?
-   → YES: skip
-   → NO: proceed
-
-4. Is the anchor text descriptive (not generic)?
-   → YES: proceed
-   → NO: can the sentence be lightly edited to make it descriptive?
-     → YES: draft the edit
-     → NO: skip
-
-5. Is this link contextually relevant to the surrounding paragraph?
-   → YES: proceed
-   → NO: skip — links should serve the reader, not just SEO
-```
-
 **B4. Draft the placements**
 
 For each approved link, produce:
-
-```
-**Link [n]**
-Page: [target page URL]
-Location: [section heading or paragraph identifier]
-Original text: "[the sentence as it currently reads]"
-Linked text: "[the sentence with anchor text marked: **anchor text** → destination URL]"
-Copy edit: [none / minor — describe what changed and why]
-Anchor text: [the linked phrase]
-Destination: [URL]
-Why: [one sentence — why this link is relevant here]
-```
 
 If a copy edit is needed, keep it minimal:
 - Reword to introduce a natural keyword/topic mention
@@ -4187,11 +3371,6 @@ If a copy edit is needed, keep it minimal:
 
 ---
 
-##### Output format
-
-**Full mode:**
-
-```
 ##### Internal Linking Opportunities: [page/group]
 
 **Pages analyzed:** [count]
@@ -4233,16 +3412,6 @@ If a copy edit is needed, keep it minimal:
 Pages in the same topic cluster with zero links between them:
 - [url A] ↔ [url B] — [shared topic, no connection]
 ```
-
-**Lite mode:**
-
-```
-| Page | Section | Anchor text | Destination | Edit needed? |
-|---|---|---|---|---|
-| [url] | [heading] | [phrase] | [url] | [no / yes: brief] |
-```
-
-No original/linked text comparison. No "why." Just the placements.
 
 ##### Execution rules
 - **Build the destination catalog first.** Don't start reading pages
@@ -4378,19 +3547,6 @@ For each URL:
 
 From crawl data or page-reader extraction:
 
-```
-For each pair of pages in the same site section:
-  → Do the titles share 3+ non-stopword terms?
-  → Do the H1s share 3+ non-stopword terms?
-  → Are the titles or H1s near-identical (>70% word overlap)?
-  → Flag matches as candidate cluster
-
-Output:
-| URL A | URL B | Title overlap | H1 overlap | Shared terms |
-|---|---|---|---|---|
-| [url] | [url] | [%] | [%] | [list] |
-```
-
 **A4. URL pattern detection**
 
 ```
@@ -4481,8 +3637,7 @@ For each pair of pages in the cluster:
 | High | High | Full duplicate | Consolidate or redirect |
 | High | Low | Keyword overlap, different intent | Differentiate targeting |
 | Low | High | Hidden cannibalization | Consolidate or differentiate messaging |
-| Low | Low | False positive — not cannibalizing | Remove from report |
-| Medium | Medium | Partial cannibalization | Evaluate which page serves the intent better |
+| ... | ... |
 ```
 
 **B4. Determine the winner**
@@ -4503,11 +3658,6 @@ and let them decide.
 
 ---
 
-##### Output format
-
-**Full mode:**
-
-```
 ##### Cannibalization Audit: [site/section]
 
 **Data sources:** [list with date ranges]
@@ -4561,19 +3711,6 @@ phrases or describe the shared message.]
 2. [next]
 3. [next]
 ```
-
-**Lite mode:**
-
-```
-**Clusters:** [count] | **Pages involved:** [count] | **Sources:** [list]
-
-| # | Cluster | Type | Pages | Winner | Action | Priority |
-|---|---|---|---|---|---|---|
-| 1 | [name] | Hidden cannibal. | [urls] | [url] | Consolidate | High |
-| 2 | [name] | Keyword overlap | [urls] | [url] | Differentiate | Medium |
-```
-
-Expand details only on request.
 
 ##### Execution rules
 - **Start with Part A.** Don't explain what cannibalization is. Run
@@ -4771,21 +3908,6 @@ Present the draft and ask for feedback:
 - Apply revisions as upgrades — each draft stronger than the last
 - Track what version you're on if multiple rounds of edits
 
-##### Output format
-Match the blueprint's template structure exactly. If the original report was slides, format
-for slides (concise, one idea per slide, visual-ready). If it was a document, format as a
-document.
-
-Output as plain text unless the user asks for a specific format. The user builds the final
-slides/document.
-
-##### Lite mode
-
-When lite mode is active:
-- Skip narrative analysis sections — data tables and deltas only
-- One-sentence "key takeaway" per section instead of full commentary
-- Skip the summary/executive overview — the data is the story
-
 ##### Execution rules
 - **Don't explain the report-building process.** Start with confirming
   the reporting period, then move straight to data acquisition.
@@ -4849,8 +3971,7 @@ All inputs are optional. The skill runs with zero arguments and sensible default
 | Target month | Previous calendar month | Computed at runtime from today's date. Never from memory. Run on Dec 3 means November. |
 | Item count | 5 to 7 | Fewer than 5 means the month was thin; say so rather than padding. |
 | Exclusions | None | Topics or headlines the operator already covered. Skip them. |
-| Client focus | None | Optional vertical (B2B, ecommerce, higher ed, healthcare) to tilt Next Steps wording. Never narrows sourcing. |
-| Output mode | PowerPoint | Set to "text" for plain text output. |
+| ... | ... |
 
 **Required tool access:** Web search and page fetch. The skill must refuse to run from
 memory alone. A news brief built from training data is wrong by definition.
@@ -4917,22 +4038,6 @@ Run before delivering. Any failed check means fix it, not caveat it.
 - [ ] Closing note flags any item sourced only to a press statement or social post
 - [ ] No quote longer than 15 words, and no more than one quote per source
 
-##### Lite mode
-
-When lite mode is active:
-- Deliver as plain text only (skip PowerPoint build)
-- Skip the closing note
-- Compact item format:
-
-```
-**[n]. [Headline]** (Tier [n])
-Source: [primary URL] ([date])
-Impact: [one sentence]
-Action: [one sentence starting with a verb]
-```
-
-No Summary/Impact/Next Steps sections — just the compact format above.
-
 ##### Execution rules
 - **Don't narrate Pass 1-4.** The operator sees the finished brief,
   not a play-by-play of your research process.
@@ -4992,12 +4097,7 @@ the monthly blueprint, it's a one-off, or no blueprint exists yet.
 | Organic traffic (sessions/users) | Traffic narrative | GA4 |
 | Keyword rankings + position changes | Rankings narrative | GSC, SEMrush, Ahrefs |
 | Click/impression/CTR/position | Search performance | GSC |
-| Conversions/goals from organic | Business impact | GA4 |
-| Backlink data | Authority narrative | Ahrefs, SEMrush, Majestic |
-| Core Web Vitals | Technical health | PSI, CrUX, GSC |
-| Competitor rankings | Competitive context | SEMrush, Ahrefs |
-| Content published/updated | Activity context | CMS, operator |
-| Technical changes made | Activity context | Operator |
+| ... | ... |
 
 The operator provides whatever they have. The skill works with
 incomplete data — it just notes what's missing.
@@ -5040,54 +4140,6 @@ Before writing, check:
 
 **Structure (built-in — blueprint overrides this):**
 
-```
-##### [Report title — descriptive, not generic]
-
-**Period:** [date range]
-**Data sources:** [list each source and date range]
-
-###### Executive summary
-[2-3 sentences: what happened, what it means, what's next.
- Lead with the biggest finding. No fluff.]
-
-###### Performance overview
-[The core metrics in a comparison table:]
-
-| Metric | Current period | Prior period | Change | Direction |
-|---|---|---|---|---|
-| [metric] | [value] | [value] | [+/- value or %] | [↑ improved / ↓ declined / → flat] |
-
-###### [Section per data theme — name after the content, not "Section 1"]
-
-[For each theme: what the data shows → why it matters → what to do.
- Each theme gets one section. Typical themes:]
-- Rankings & visibility
-- Traffic & engagement
-- Conversions & business impact
-- Technical health
-- Competitive landscape
-- Content performance
-
-[Only include sections where data was provided. Don't create empty
- sections or sections that say "no data available."]
-
-###### Key wins
-[Bullet list: what went well, with numbers. Keep to 3-5.]
-
-###### Concerns
-[Bullet list: what declined or needs attention, with numbers.
- Don't soften. "Rankings dropped on 12 target terms" not
- "some keywords experienced slight fluctuations."]
-
-###### Recommendations
-[Numbered list: specific actions, prioritized by impact.
- Each recommendation ties to a finding above.]
-
-###### Data limitations
-[One line per limitation: what's missing, what can't be
- assessed, what caveats apply to the data.]
-```
-
 ###### 5. Apply the right framing
 
 **For positive periods:** Lead with the wins. Quantify the impact.
@@ -5114,38 +4166,6 @@ When building period-over-period comparisons:
   reflect seasonality rather than performance.
 - **Account for calendar differences.** November has 30 days, October
   has 31. A 3% traffic drop may be a calendar artifact. Flag it.
-
-##### Output format
-
-**Default:** Plain text, structured with headers, ready to paste into
-slides or a document. The operator builds the final deliverable.
-
-**If the operator asks for a specific format:**
-- Excel workbook → data tables + summary tab
-- Slides/deck → concise points, one theme per slide, visual-ready
-- Document → full narrative with headers
-
-##### Lite mode
-
-When lite mode is active:
-- Skip the executive summary and recommendations sections
-- Performance overview table + one-line key finding per theme
-- Concerns as a flat list with numbers only
-
-```
-**Period:** [dates] | **Sources:** [list]
-
-| Metric | Current | Prior | Change |
-|---|---|---|---|
-| [metric] | [value] | [value] | [delta] |
-
-**Key findings:**
-- [theme]: [one-line finding with number]
-- [theme]: [one-line finding with number]
-
-**Concerns:**
-- [issue] — [number]
-```
 
 ##### Execution rules
 - **Start with the performance table.** Don't narrate your analysis
@@ -5278,31 +4298,6 @@ patterns" rather than speculating.
 **B. Your site / client impact**
 
 If traffic and ranking data is provided:
-```
-**Traffic impact:**
-| Metric | Pre-update ([dates]) | Post-update ([dates]) | Change |
-|---|---|---|---|
-| Organic sessions | [n] | [n] | [+/- %] |
-| Organic users | [n] | [n] | [+/- %] |
-| [key landing page group] | [n] | [n] | [+/- %] |
-
-**Comparison window:** [dates] — [why this window was chosen,
-  e.g. "2 weeks before vs. 2 weeks after rollout start"]
-
-**Ranking impact:**
-| Keyword group | Avg position before | Avg position after | Change |
-|---|---|---|---|
-| [group] | [n] | [n] | [+/- n] |
-
-**Pages most affected:**
-| URL | Traffic before | Traffic after | Change | Likely reason |
-|---|---|---|---|---|
-| [url] | [n] | [n] | [%] | [Tier 4 — reason] |
-
-**Correlation with update:** [strong — timing matches exactly /
-  moderate — timing overlaps but other factors present /
-  weak — changes may be unrelated. Explain.]
-```
 
 If no traffic data provided: skip this section entirely. Don't
 estimate impact without data.
@@ -5329,24 +4324,6 @@ need reassurance backed by data, not just "you're fine."
 - Measurable traffic or ranking losses correlated with update timing
 - Site characteristics match observed penalty patterns
 
-```
-**Assessment:** Action recommended.
-**Affected areas:** [specific pages, sections, or content types]
-**Root cause hypothesis:** [Tier 4 — based on which evidence]
-
-**Recommended actions:**
-1. [action] — [what specifically to do, which pages, expected impact]
-   Priority: [High/Medium/Low]
-   Timeline: [immediate / this week / this month / monitor first]
-2. [action] — [details]
-3. [action] — [details]
-
-**What NOT to do:**
-- [common overreaction to avoid — e.g. "don't mass-delete content
-  without evaluating it individually"]
-- [knee-jerk response that could make things worse]
-```
-
 **C. Wait and monitor when:**
 - Update still rolling out
 - Insufficient data to assess
@@ -5363,48 +4340,6 @@ need reassurance backed by data, not just "you're fine."
 ```
 
 ###### 5. Future reference section
-
-```
-**What this update targeted (summary):**
-[2-3 sentences — what the update rewarded or penalized, based on
- all available evidence with tier tags]
-
-**Comparison to previous updates:**
-- [Previous update name]: [how this one differs or continues the
-  pattern]
-
-**Lessons for content strategy:**
-- [takeaway that applies beyond this specific update]
-
-**Next expected update of this type:** [if a pattern exists —
-  e.g. "core updates have been roughly quarterly in 2026"]
-```
-
-##### Output format
-
-**Full mode:** The complete analysis document as structured above
-(sections 1-5). This is a reference document — built to be shared,
-re-read, and compared against future updates.
-
-**Lite mode:**
-
-```
-**Update:** [name] | **Type:** [type] | **Dates:** [start-end]
-**Status:** [rolling out / complete]
-
-**Confirmed (Tier 1):**
-- [fact] — [source]
-
-**Observed (Tier 2):**
-- [observation] — [source]
-
-**Your impact:** [one-line summary with key metric]
-**Assessment:** [no action / action needed / monitor]
-**Top action:** [one-line, or "none — monitoring"]
-```
-
-No industry analysis, no comparison to previous updates, no
-detailed action plan. Expand on request.
 
 ##### Execution rules
 - **Start with the timeline.** Establish what update, when, and
@@ -5675,65 +4610,6 @@ This becomes the data acquisition checklist that the producing skill follows.
 
 Output a blueprint file in this format:
 
-```markdown
-# Blueprint: [deliverable name]
-
-**Type:** [monthly report / content brief / audit / deck / etc.]
-**Produces:** [what format — text, PPTX, DOCX, MD]
-**Frequency:** [monthly / per-project / one-time / as-needed]
-**Audience:** [client / internal / stakeholders]
-**Skill(s):** [which Monarch skills use this blueprint]
-**Learned from:** [description of source — "November 2026 monthly report for [client]"]
-
-##### Document structure
-
-###### Section 1: [exact section name]
-- **Position:** [1st section after cover]
-- **Required:** [always / conditional — when?]
-- **Length:** [1 paragraph / half page / full page / varies]
-- **Content type:** [narrative / table / chart / mixed]
-- **Description:** [what this section contains and its purpose]
-- **Data sources:** [what data feeds this section]
-- **Example opening:** [verbatim or paraphrased opening line pattern]
-
-###### Section 2: [exact section name]
-...
-
-##### Data contract
-| Data point | Source | Acquisition | Format |
-|---|---|---|---|
-| [metric] | [tool] | [MCP/API/manual export/calculated] | [how it appears] |
-
-##### Style rules
-- **Voice:** [description]
-- **Tense:** [pattern]
-- **Numbers:** [formatting rules]
-- **Dates:** [format]
-- **Changes:** [how increases/decreases are expressed]
-- **Recommendations:** [how they're framed]
-- **Emphasis:** [bold/italic patterns]
-
-##### Visual rules (if applicable)
-- **Colors:** [usage patterns]
-- **Tables:** [style description]
-- **Charts:** [types and when each is used]
-- **Callouts:** [how key findings are highlighted]
-
-##### Fixed elements
-- **Header:** [content]
-- **Footer:** [content]
-- **Cover:** [format description]
-- **Boilerplate:** [any standard text that appears every time]
-
-##### Quality checklist
-Before delivery, verify:
-- [ ] All sections present in correct order
-- [ ] All data points populated (no placeholders left)
-- [ ] Number formatting consistent throughout
-- [ ] Voice and tense consistent
-- [ ] [deliverable-specific checks]
-```
-
 ###### 5. Present for review
 Show the blueprint to the operator before saving. Ask:
 - "Does this capture your format accurately?"
@@ -5825,19 +4701,6 @@ improvements based on observed evidence.
 ###### How it proposes changes
 
 Each improvement is presented as:
-
-```
-##### Proposed improvement: [short name]
-
-**What:** [specific change to the blueprint]
-**Evidence:** [what was observed — be specific: "In the last 3 monthly
-reports, the operator removed the 'Methodology' section every time"]
-**Why it helps:** [expected benefit — time saved, better audience fit,
-fewer post-delivery edits]
-**Risk:** [what could go wrong if this change is wrong]
-
-Apply? [yes / no / modify]
-```
 
 ###### Rules for improvements
 
