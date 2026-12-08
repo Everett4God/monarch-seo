@@ -14,7 +14,7 @@ The trade press mostly restates platform announcements. This skill traces every 
 its primary source and adds original analysis.
 
 ## Connectors used
-- **Playwright** (bundled) - for fetching primary source pages during the trace-back step
+- **Playwright** (default browser, one-time setup) - for fetching primary source pages during the trace-back step
 - **Firecrawl** (optional) - backup for content extraction from source articles
 
 See `CONNECTORS.md` for setup.

@@ -282,7 +282,7 @@ language using the guide below.
 - **Tool setup** - Say "set up tools" and Monarch walks you through connecting your SEO
   tools. Recommended connectors: Google Search Console, GA4, SEMrush or Ahrefs,
   Screaming Frog, PageSpeed Insights, and optionally DataForSEO or Firecrawl. Playwright
-  is bundled as the default browser for page rendering. Monarch finds the best connection
+  is the default browser for page rendering (a one-time setup, see CONNECTORS.md). Monarch finds the best connection
   method for each tool (MCP → API → browser → manual export) and gives you exact steps.
 - **Template learn** - The first thing to do when setting up. Upload any existing
   deliverable and say "learn this template." Monarch analyzes the format and builds a

@@ -151,7 +151,8 @@ export steps, and which skills use their data.
 ## Connectors
 See `CONNECTORS.md` for the full list of recommended MCP connectors and tools.
 
-**Bundled:** Playwright (headless browser - default for page rendering and crawling).
+**Default browser:** Playwright (headless browser for page rendering and crawling). One-time
+setup through Microsoft's `@playwright/mcp`; see `CONNECTORS.md`.
 
 **Recommended:** Google Search Console, Google Analytics 4, SEMrush or Ahrefs (use
 whichever the team subscribes to), Screaming Frog (official MCP in v24), PageSpeed

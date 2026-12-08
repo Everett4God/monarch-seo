@@ -65,7 +65,7 @@ does not need to figure this out per-section.
 | GSC access | GSC MCP tools or export provided | Tool detection or upload |
 | PSI API | API key in env or operator provides | Check env vars |
 | CrUX API | API key in env or operator provides | Check env vars |
-| Playwright | Bundled - always available | Tool detection |
+| Playwright | Default browser once set up (see CONNECTORS.md) | Tool detection |
 | page-reader | Always available (uses Playwright) | Skill is built-in |
 
 **Step 2: Map data to sections**
@@ -80,7 +80,7 @@ SF crawl/MCP            | ✓   | ✓   | ✓   |     |     | ✓   | ✓   |   
 GSC access/export       |     | ✓   |     |     |     |     |     |     |     |     |
 PSI API                 |     |     |     | ✓   |     |     |     |     |     |     |
 CrUX API                |     |     |     | ✓   |     |     |     |     |     |     |
-Playwright (bundled)    | ✓*  |     |     | ✓*  | ✓   | ✓   |     | ✓   |     |     |
+Playwright (browser)    | ✓*  |     |     | ✓*  | ✓   | ✓   |     | ✓   |     |     |
 page-reader             |     |     | ✓*  |     | ✓   |     |     | ✓   |     | ✓*  |
 ```
 
@@ -222,7 +222,7 @@ one page per template type.
 
 **What:** Does the site work correctly on mobile devices?
 
-**Data needed:** Playwright (bundled), PSI mobile results, GSC Mobile
+**Data needed:** Playwright, PSI mobile results, GSC Mobile
 Usability report
 
 **Checks:**

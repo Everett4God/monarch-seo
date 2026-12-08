@@ -18,6 +18,9 @@ Versions follow [Semantic Versioning](https://semver.org/).
   (`analytics-mcp`, read-only); the GA4 entry now describes it. Search Console
   still has community options only.
 - README said 31 skills in two places; there are 33.
+- CLAUDE.md, SETUP.md, references/tools/README.md and six skills called
+  Playwright "bundled." It isn't installed with Monarch; they now call it the
+  default browser and a one-time setup. SETUP-projects.md regenerated.
 
 ### Added
 

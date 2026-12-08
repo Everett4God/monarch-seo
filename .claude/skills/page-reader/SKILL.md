@@ -25,7 +25,7 @@ description: Visual page analysis - renders pages in a real browser to see what 
 - "Is there JS-rendered content on this page?"
 
 ## Inputs
-- **Playwright** (bundled) - default for headless rendering, screenshots, DOM reading
+- **Playwright** (default browser, one-time setup) - default for headless rendering, screenshots, DOM reading
 - **Built-in browser** (Claude Desktop) - preferred for interactive visual inspection
 - **Firecrawl** (optional) - backup for content extraction when other methods fail
 - **PageSpeed Insights API** (optional) - for CWV and performance data alongside
@@ -38,7 +38,7 @@ back to the next available method.
 
 Page-reader uses whatever rendering tools are available, in this order:
 
-1. **Playwright** (bundled) - default for batch work. Headless Chromium, renders JS,
+1. **Playwright** (one-time setup) - default for batch work. Headless Chromium, renders JS,
    takes screenshots, reads full DOM. Look for Playwright MCP tools.
 2. **Built-in browser** (Claude Desktop) - preferred for interactive inspection.
    Renders JS, takes screenshots, reads rendered DOM. Look for

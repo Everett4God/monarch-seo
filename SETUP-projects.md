@@ -1222,7 +1222,8 @@ Pull the latest version of Monarch from GitHub.
 2. Report what changed:
    - If there were updates: list the commit messages since the last version
    - If already up to date: say so
-3. If SETUP-projects.md was updated, remind the user to re-paste it into their Claude Desktop project if they use Projects
+3. Show the current version from the **Version** line in CLAUDE.md
+4. If SETUP-projects.md was updated, remind the user to re-paste it into their Claude Desktop project if they use Projects
 
 ##### Rules
 - Run `git pull` immediately - don't explain what you're about to do
@@ -1375,7 +1376,7 @@ quotes (GSC doesn't use them).
 - A question about which schema types apply to a specific use case
 
 ##### Connectors used
-- **Playwright** (bundled) - for auditing live pages' existing structured data
+- **Playwright** (default browser, one-time setup) - for auditing live pages' existing structured data
 - **page-reader** - called when a URL is provided for schema audit
 
 See `CONNECTORS.md` for setup.
@@ -1716,7 +1717,7 @@ one page per template type.
 
 **What:** Does the site work correctly on mobile devices?
 
-**Data needed:** Playwright (bundled), PSI mobile results, GSC Mobile
+**Data needed:** Playwright, PSI mobile results, GSC Mobile
 Usability report
 
 **Checks:**
@@ -4205,7 +4206,7 @@ The trade press mostly restates platform announcements. This skill traces every 
 its primary source and adds original analysis.
 
 ##### Connectors used
-- **Playwright** (bundled) - for fetching primary source pages during the trace-back step
+- **Playwright** (default browser, one-time setup) - for fetching primary source pages during the trace-back step
 - **Firecrawl** (optional) - backup for content extraction from source articles
 
 See `CONNECTORS.md` for setup.

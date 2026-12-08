@@ -132,7 +132,7 @@ Before building the workbook, group URLs by page type:
 
 Before reading pages, check for available tools:
 
-- **Playwright** (bundled): render pages and extract content
+- **Playwright** (default browser, one-time setup): render pages and extract content
 - **page-reader skill**: full visual page analysis
 - **Screaming Frog MCP** (v24): batch pull current titles and descriptions
 

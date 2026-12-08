@@ -18,7 +18,7 @@ description: Generate valid JSON-LD structured data markup for any page type. Tr
 - A question about which schema types apply to a specific use case
 
 ## Connectors used
-- **Playwright** (bundled) - for auditing live pages' existing structured data
+- **Playwright** (default browser, one-time setup) - for auditing live pages' existing structured data
 - **page-reader** - called when a URL is provided for schema audit
 
 See `CONNECTORS.md` for setup.

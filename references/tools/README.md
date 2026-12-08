@@ -58,9 +58,9 @@ Each tool gets its own file documenting:
 ### Crawl & fetch
 - `firecrawl.md` - Web scraping API with JS rendering, clean markdown extraction
 
-### Browser (bundled)
-- Playwright - Headless browser for rendering, screenshots, DOM reading. Bundled
-  with Monarch, no separate reference file needed. See `CONNECTORS.md`.
+### Browser (default)
+- Playwright - Headless browser for rendering, screenshots, DOM reading. Set up once
+  with Microsoft's `@playwright/mcp` (Node 20+). No separate reference file needed. See `CONNECTORS.md`.
 
 See `CONNECTORS.md` in the repo root for the full setup guide with MCP configuration
 steps for each tool.

@@ -23,7 +23,7 @@ description: Freshness and accuracy middleware - verifies recency-sensitive info
 - "Run a freshness check"
 
 ## Inputs
-- **Playwright** (bundled) - for fetching and rendering primary source pages
+- **Playwright** (default browser, one-time setup) - for fetching and rendering primary source pages
 - **Firecrawl** (optional) - backup for content extraction from source pages
 
 See `CONNECTORS.md` for setup.
