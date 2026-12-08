@@ -125,16 +125,11 @@ Type **"monarch help"** in any conversation for the full guide.
 
 ## Updating
 
-Once you've cloned it, pull the latest whenever you want updates:
+Just tell Monarch **"pull the latest updates"** and it'll run `git pull` for you. Or type `! git pull` in the input box to run it yourself. New skills and improvements load on the next conversation.
 
-```bash
-cd monarch-seo
-git pull
-```
+Your client directories and style feedback aren't in the repo, so updates never touch your local work.
 
-That's it. New skills, fixes, and improvements come down automatically. Your client directories and style feedback aren't in the repo, so a pull never touches your local work.
-
-If you're using Claude Desktop Projects, re-run the generator after pulling and re-paste the output:
+If you're using Claude Desktop Projects, also re-run the generator after pulling and re-paste the output:
 
 ```bash
 python3 build/generate-projects-setup.py
