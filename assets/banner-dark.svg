@@ -1,0 +1,28 @@
+<svg width="800" height="140" viewBox="0 0 800 140" xmlns="http://www.w3.org/2000/svg">
+  <!-- Monarch SEO - GitHub README banner (dark mode) -->
+  <rect width="800" height="140" rx="8" fill="#1a1a2e"/>
+  <g transform="translate(60, 70)">
+    <circle cx="0" cy="0" r="40" fill="none" stroke="#3D4F5F" stroke-width="3"/>
+    <path d="M-35,-20 A40,40 0 0,1 35,-20" fill="none" stroke="#DFE6E9" stroke-width="2" stroke-linecap="round"/>
+    <path d="M-35,20 A40,40 0 0,0 35,20" fill="none" stroke="#DFE6E9" stroke-width="2" stroke-linecap="round"/>
+    <ellipse cx="0" cy="0" rx="26" ry="17" fill="none" stroke="#3D4F5F" stroke-width="2"/>
+    <circle cx="0" cy="0" r="13" fill="#2D3436" stroke="#3D4F5F" stroke-width="1.5"/>
+    <circle cx="0" cy="0" r="10" fill="none" stroke="#00B4D8" stroke-width="1" opacity="0.4"/>
+    <circle cx="0" cy="0" r="7" fill="none" stroke="#00B4D8" stroke-width="1.5" opacity="0.6"/>
+    <circle cx="0" cy="0" r="5" fill="#00B4D8" opacity="0.3"/>
+    <circle cx="0" cy="0" r="3" fill="#00B4D8"/>
+    <circle cx="0" cy="0" r="1.2" fill="#48CAE4"/>
+    <line x1="-38" y1="-38" x2="-27" y2="-38" stroke="#3D4F5F" stroke-width="1.5"/>
+    <line x1="-38" y1="-38" x2="-38" y2="-27" stroke="#3D4F5F" stroke-width="1.5"/>
+    <line x1="38" y1="-38" x2="27" y2="-38" stroke="#3D4F5F" stroke-width="1.5"/>
+    <line x1="38" y1="-38" x2="38" y2="-27" stroke="#3D4F5F" stroke-width="1.5"/>
+    <line x1="-38" y1="38" x2="-27" y2="38" stroke="#3D4F5F" stroke-width="1.5"/>
+    <line x1="-38" y1="38" x2="-38" y2="27" stroke="#3D4F5F" stroke-width="1.5"/>
+    <line x1="38" y1="38" x2="27" y2="38" stroke="#3D4F5F" stroke-width="1.5"/>
+    <line x1="38" y1="38" x2="38" y2="27" stroke="#3D4F5F" stroke-width="1.5"/>
+  </g>
+  <text x="120" y="60" font-family="'Barlow Condensed', 'Arial Narrow', Helvetica, sans-serif" font-size="42" font-weight="700" letter-spacing="0.08em" fill="#FFFFFF">MONARCH</text>
+  <text x="120" y="85" font-family="'Barlow Condensed', 'Arial Narrow', Helvetica, sans-serif" font-size="18" font-weight="600" letter-spacing="0.2em" fill="#00B4D8">SEO</text>
+  <line x1="120" y1="92" x2="168" y2="92" stroke="#00B4D8" stroke-width="2"/>
+  <text x="120" y="115" font-family="'Segoe UI', Helvetica, sans-serif" font-size="14" fill="#8892a0">Your SEO co-pilot. 31 skills. Works in Claude Code and Claude Desktop.</text>
+</svg>
