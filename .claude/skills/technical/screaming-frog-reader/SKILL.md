@@ -25,6 +25,36 @@ See `CONNECTORS.md` for setup.
 - Multiple files from the same crawl (merge by URL)
 - Pasted CSV data
 
+## Helper script (run this first)
+
+For CSV exports, run the bundled parser before reading the file yourself:
+
+```
+python3 -I <this skill's folder>/scripts/parse-sf-export.py <export.csv> [more.csv ...]
+```
+
+(`python -I` on Windows. From a client folder the path is
+`../../.claude/skills/technical/screaming-frog-reader/scripts/parse-sf-export.py`.)
+
+It merges the tabs by Address, runs every check in Step 2 that the columns allow,
+and returns issue counts, severity totals and 5 example rows per issue. Every
+affected row is saved in `full_data_path`. Use its output for Steps 2 to 4:
+
+- `checks_not_run` lists what the export could not support. Put it in the report
+  as the "what's missing" note.
+- `source_limits` goes in the report as written (for example, a 500-URL export
+  that looks capped by the free license).
+- "noindex on 200 pages" comes back as **Review**: the script can't know which
+  pages should be indexed, so confirm with the operator before calling any of
+  them Critical.
+- Thin content uses a 200-word line by default (`--thin-words` changes it).
+- Pasted CSV: save it to the client's `data/` folder first, then run the script.
+  Excel files: export the tab as CSV.
+- If this session can't run scripts (a Claude Desktop Project) or the script
+  returns an `error`, read the CSV directly as before.
+
+See `docs/helper-scripts.md` for the output format.
+
 ## Process
 
 ### 1. Identify the export type

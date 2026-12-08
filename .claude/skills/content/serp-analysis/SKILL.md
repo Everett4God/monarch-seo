@@ -27,7 +27,9 @@ Position 1 means nothing if it's below the fold.
 - Target keyword(s)
 
 **Strongly recommended:**
-- GSC data for the keyword (your current position, impressions, CTR)
+- GSC data for the keyword (your current position, impressions, CTR). For a
+  GSC export, run monthly-report's `gsc-export-parser.py` on it first (see
+  `docs/helper-scripts.md`)
 - Rank tracking data with SERP feature tracking (SEMrush/Ahrefs -
   shows feature presence over time, not just a snapshot)
 

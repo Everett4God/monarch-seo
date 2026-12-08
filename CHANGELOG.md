@@ -6,6 +6,36 @@ Versions follow [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [Unreleased]
+
+### Added
+
+- Helper scripts that move heavy data work out of the conversation (Phase 1 of
+  docs/token-reduction-plan.md). Each saves the complete data to a file and
+  hands Claude a short JSON summary with exact values and any source limits:
+  - page-reader: `fetch-page.py` (source vs. rendered page extraction),
+    `psi-fetch.py` (PageSpeed Insights), `crux-fetch.py` (Chrome UX Report),
+    `wayback-fetch.py` (Wayback Machine capture history).
+  - screaming-frog-reader: `parse-sf-export.py` (crawl issue detection across
+    merged CSV tabs).
+  - monthly-report: `gsc-export-parser.py` (Search Console Performance
+    exports) and `ga4-export-parser.py` (GA4 report exports).
+- docs/helper-scripts.md: setup, usage and output format.
+- requirements.txt (Playwright only, for rendering in fetch-page.py).
+
+### Changed
+
+- page-reader, screaming-frog-reader, monthly-report, technical-audit,
+  schema-generator, unslopify, feed-update, serp-analysis, content-gap and
+  cannibalization-audit now call the helper scripts when the session can run
+  them, and fall back to the old method when it can't.
+- README Python prerequisite mentions the helper scripts.
+- .gitignore ignores `script-output/`.
+- token-reduction-plan.md marks Phase 1 built, records the decisions, and
+  fixes the PageSpeed Insights endpoint.
+
+---
+
 ## [1.1.1] - 2026-12-08
 
 ### Added

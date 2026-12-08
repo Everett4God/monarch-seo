@@ -43,6 +43,10 @@ For each verified claim:
 - Does it add new information not currently covered?
 - Does it confirm something we already have documented?
 - Is it about a platform we track (Google, Bing, AI search platforms)?
+- When the claim is that a platform doc changed, page-reader's
+  `wayback-fetch.py <doc url>` shows when the page was captured and how many
+  times its content changed. It is supporting evidence only; the live doc
+  is the primary source.
 
 ### 5. Propose changes
 For each claim that warrants a reference file update:

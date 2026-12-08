@@ -54,6 +54,25 @@ For every data point that can't be fetched automatically:
 Do not rush the user. Wait for each data set before moving to the next. If the user
 wants to skip a section or data point, note it and move on.
 
+#### Helper scripts
+
+This skill's `scripts/` folder has two parsers. Run them on the files instead of
+reading raw CSVs (`python3 -I`, or `python -I` on Windows; from a client folder
+the path starts `../../.claude/skills/reporting/monthly-report/scripts/`):
+- `gsc-export-parser.py <export.zip | folder | Queries.csv ...>` for a Search
+  Console Performance export: exact totals, top rows, position buckets, CTR by
+  band, striking distance, movers for compare exports, the daily trend.
+- `ga4-export-parser.py <export.csv>` for a GA4 report export: exact totals for
+  additive metrics, top rows, period changes when the export has a date
+  comparison. Users, rates and averages are never summed; use GA4's own totals.
+- For the Core Web Vitals section, run page-reader's `psi-fetch.py` and
+  `crux-fetch.py` (see that skill).
+
+Each prints a short summary and saves every row in `full_data_path`. Every
+`source_limits` note (for example, the 1,000-row Search Console export cap) goes
+into the report next to the data it affects. If this session can't run scripts
+(a Claude Desktop Project) or a parser returns an `error`, read the file directly.
+
 ### 4. Validate the data
 Before drafting, check the data for:
 - **Completeness** - Is every section's data accounted for? Flag gaps.

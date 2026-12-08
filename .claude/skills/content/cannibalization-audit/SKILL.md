@@ -27,7 +27,8 @@ both the obvious (same keywords) and the hidden (same message).
 - Screaming Frog crawl export (best - gives titles, H1s, word count,
   URL structure, internal links for the whole site)
 - GSC export (queries + pages - shows which pages Google ranks for
-  which queries)
+  which queries). Run monthly-report's `gsc-export-parser.py` on it
+  first (see `docs/helper-scripts.md`)
 - List of URLs to compare (minimum viable input)
 
 **Strongly recommended:**

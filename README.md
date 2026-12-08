@@ -17,7 +17,7 @@ It works with your team's existing templates and gets better the more you use it
 ## Prerequisites
 
 - **Git** -- [git-scm.com/downloads](https://git-scm.com/downloads)
-- **Python 3.10+** -- needed for the Projects setup generator and for Python-based MCP servers such as Google's GA4 MCP
+- **Python 3.10+** -- needed for the helper scripts that cut token use (see [docs/helper-scripts.md](docs/helper-scripts.md)), the Projects setup generator, and Python-based MCP servers such as Google's GA4 MCP
 - **Claude Code** (Option A) or **Claude Desktop** (Option B)
 
 ### Installing Python

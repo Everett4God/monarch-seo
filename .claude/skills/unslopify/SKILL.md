@@ -22,6 +22,9 @@ Anything with words in it:
 - Report draft
 - Strategy document
 - Brief, proposal, or recommendation
+- A live page's copy: run page-reader's `fetch-page.py <url>` and work from
+  the page text in its `full_data_path` file (`rendered.extraction.text`, or
+  `source.extraction.text` when there was no render)
 
 ## Process
 

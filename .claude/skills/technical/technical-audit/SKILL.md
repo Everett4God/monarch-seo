@@ -60,11 +60,11 @@ does not need to figure this out per-section.
 
 | Source | Check for | How to detect |
 |---|---|---|
-| SF crawl export | CSV/XLSX uploaded or pasted | Operator provided it |
+| SF crawl export | CSV/XLSX uploaded or pasted | Operator provided it. Run `parse-sf-export.py` (screaming-frog-reader) on CSVs |
 | SF MCP | Screaming Frog MCP tools present | Tool detection |
 | GSC access | GSC MCP tools or export provided | Tool detection or upload |
-| PSI API | API key in env or operator provides | Check env vars |
-| CrUX API | API key in env or operator provides | Check env vars |
+| PSI API | `psi-fetch.py` runs without a key on a shared quota; `MONARCH_GOOGLE_KEY` makes it reliable | Run the script; an HTTP 429 error means the shared quota is used up |
+| CrUX API | `MONARCH_GOOGLE_KEY` in env | Check env vars |
 | Playwright | Default browser once set up (see CONNECTORS.md) | Tool detection |
 | page-reader | Always available (uses Playwright) | Skill is built-in |
 
@@ -207,7 +207,8 @@ thresholds?
 | Image optimization | Oversized images, missing modern formats (WebP/AVIF), missing dimensions | Medium |
 | Render-blocking resources | CSS/JS that blocks initial render | Medium |
 
-**Skills used:** `psi-fetch.py` and `crux-fetch.py` (when available),
+**Skills used:** page-reader's `psi-fetch.py` and `crux-fetch.py`
+(`.claude/skills/page-reader/scripts/`),
 `page-reader` (visual load inspection), `screaming-frog-reader` (page
 size and image data from crawl)
 

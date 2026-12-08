@@ -187,6 +187,11 @@ small token budgets. Skills do the thinking so the model doesn't have to.
   echo it back in narrative form. Reference it in the output where the format requires.
 - **Short notes, not paragraphs.** The Notes column gets 1-2 sentences. The change
   summary gets bullets. The recommendation gets one clear action. No padding.
+- **Let the helper scripts read the data.** When a skill names a helper script
+  (`scripts/` inside the skill's folder), run it and work from its JSON summary
+  instead of reading raw HTML, CSVs or API responses into the conversation. Open
+  the `full_data_path` file only for the exact rows you need. Carry every
+  `source_limits` note into the deliverable. See `docs/helper-scripts.md`.
 
 **Lite mode:**
 Say "lite mode" or "brief" at any point to activate token-saving output. Any skill

@@ -1,7 +1,9 @@
 # Token Reduction Plan
 
-**Status:** Draft - planning only, no build yet
-**Date:** 2026-12-07
+**Status:** Phase 1 built (2026-12-08). Phase 2 not started.
+**Date:** 2026-12-07, updated 2026-12-08
+
+For setup and usage of the built scripts, see `docs/helper-scripts.md`.
 
 Cut Claude token consumption by moving heavy data work (page fetching, HTML
 parsing, CSV processing, API calls) into Python scripts that run locally and
@@ -11,8 +13,11 @@ hand Claude compact JSON summaries instead of raw data.
 
 ## Phase 1: Bundled scripts inside skills
 
-Each script lives next to its skill in `.claude/skills/<skill>/`. Claude
-calls the script, gets back a small JSON summary, and works from that.
+Each script lives in a `scripts/` folder inside its skill:
+`.claude/skills/<skill>/scripts/`. Claude calls the script, gets back a small
+JSON summary, and works from that. Skills that share a script call it in the
+owning skill's folder (page-reader owns the page, PSI, CrUX and Wayback
+scripts; monthly-report owns the GSC and GA4 parsers).
 
 ### Scripts to build
 
@@ -36,25 +41,18 @@ calls the script, gets back a small JSON summary, and works from that.
 
 ### Shared utilities
 
-A `scripts/lib/` directory at repo root holds shared code:
-
-- `scripts/lib/html_summary.py` - HTML → structured summary (BeautifulSoup-based)
-- `scripts/lib/csv_summary.py` - CSV → stats + top-N rows
-- `scripts/lib/api_helpers.py` - Retry logic, timeout handling, JSON response trimming
-
-Skills import from here: `from scripts.lib.html_summary import summarize`.
+Built without a shared `scripts/lib/`. Each script carries its own small
+output helper, so every skill folder works on its own and scripts run under
+`python3 -I` (isolated mode, which ignores the script's folder on the import
+path). HTML parsing uses Python's built-in `html.parser`, and API calls use
+`urllib`.
 
 ### Dependencies
 
-Add a `requirements.txt` at repo root:
-```
-playwright>=1.40
-beautifulsoup4>=4.12
-requests>=2.31
-lxml>=5.0
-```
-
-Playwright also needs `playwright install chromium` after pip install.
+Standard library only, except Playwright for rendering in `fetch-page.py`.
+`requirements.txt` at the repo root lists just `playwright`; run
+`python3 -m playwright install chromium` after installing it. Without it,
+`fetch-page.py` falls back to source HTML and says so.
 
 ---
 
@@ -62,7 +60,7 @@ Playwright also needs `playwright install chromium` after pip install.
 
 ### PageSpeed Insights API v5
 
-- **Endpoint:** `https://www.googleapis.com/pagespeedonline/v5/runPagespeedtest`
+- **Endpoint:** `https://www.googleapis.com/pagespeedonline/v5/runPagespeed`
 - **Free quota:** 25,000 queries/day, 400 per 100 seconds (per Google Cloud project). *Verify: the official get-started page did not state the quota inline as of 2026-12-07; check the Cloud Console quotas page.*
 - **API key:** Required (free Google Cloud API key).
 - **Returns:** Lighthouse performance score, Core Web Vitals (LCP, INP, CLS), lab data, field data (from CrUX), optimization opportunities.
@@ -232,6 +230,6 @@ If no limit applies, `source_limits` is `null`.
 
 - [ ] Confirm PSI API free quota (25K/day) in Cloud Console
 - [ ] Confirm Wayback Machine rate limits from current docs
-- [ ] Decide: should scripts live in `scripts/` at repo root or inside each skill's directory?
-- [ ] Decide: `requirements.txt` at root, or per-script with minimal deps?
+- [x] Decide: should scripts live in `scripts/` at repo root or inside each skill's directory? Inside each skill's directory (decided 2026-12-08).
+- [x] Decide: `requirements.txt` at root, or per-script with minimal deps? Root, Playwright only; everything else is standard library.
 - [ ] Phase 2: which Swarm node gets the container?

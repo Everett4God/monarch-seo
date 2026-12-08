@@ -58,6 +58,31 @@ Page-reader uses whatever rendering tools are available, in this order:
 Always state which method was used. Never claim visual verification when only source
 HTML or markdown extraction was available.
 
+### Helper scripts (run these first)
+
+This skill's `scripts/` folder holds four Python helpers. Each prints a short JSON
+summary and saves the complete data to a file named in `full_data_path`. Work from the
+summary. Open the file only to cite exact rows or dig deeper. See
+`docs/helper-scripts.md` for setup and the output format.
+
+Run them with `python3 -I` (`python -I` on Windows). From a client folder the Monarch
+root is `../..`, so the path is `../../.claude/skills/page-reader/scripts/<script>`.
+
+| Script | Use it for | Needs |
+|---|---|---|
+| `fetch-page.py <url> [--mobile]` | Part A Steps 2 to 4: source vs. rendered title, description, canonical, robots, H1/H2, hreflang, word counts, images, links, schema, framework markers, bot risk | Playwright for the render. Without it the script reads source HTML only and says so |
+| `psi-fetch.py <url> [--strategy both]` | Performance score, lab metrics, CrUX field data, top opportunities with exact savings | Nothing. `MONARCH_GOOGLE_KEY` avoids the shared keyless quota |
+| `crux-fetch.py <url-or-origin> [--origin]` | Real-user p75 LCP, INP, CLS with good / needs improvement / poor shares | `MONARCH_GOOGLE_KEY` |
+| `wayback-fetch.py <url>` | Capture history: first and latest capture, how often the content changed | Nothing |
+
+- `fetch-page.py` is the first choice for Part A Steps 2 to 4 and for lite mode. Its
+  `bot_risk` follows the lite mode rules below. It takes no screenshots, so Step 5
+  (visual inspection) still needs a browser tool from the list above.
+- Use its `method` as the method line, word for word. "Source HTML only" means
+  rendering was not verified.
+- If this session can't run scripts (a Claude Desktop Project) or a script returns
+  an `error`, say so in one line and fall back to the browser tools above.
+
 ## Process
 
 The process is split into two parts: a **mechanical extraction** (data

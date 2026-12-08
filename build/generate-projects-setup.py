@@ -93,6 +93,38 @@ def strip_frontmatter(text: str) -> str:
     return text
 
 
+def strip_helper_scripts(text: str) -> str:
+    """Drop helper-script sections and references (docs/helper-scripts.md).
+
+    Claude Desktop Projects can't run local scripts, so the skills' fallback
+    behavior is what Projects users get.
+    """
+    # Whole "Helper script(s)" sections, at any heading level from ## to ####
+    text = re.sub(
+        r"^(#{2,4}) Helper scripts?\b.*?(?=^#{2,4} |^---|\Z)",
+        "",
+        text,
+        flags=re.DOTALL | re.MULTILINE,
+    )
+    # Inline pointers such as "Run monthly-report's `gsc-export-parser.py` on it first"
+    text = re.sub(
+        r"[.;]?\s*(?:For a\s+GSC export, r|R)un monthly-report's\s+`gsc-export-parser\.py`"
+        r"\s+on\s+it\s+first\s+\(see\s+`docs/helper-scripts\.md`\)",
+        "",
+        text,
+    )
+    # List items and sentences that only point at a helper script
+    text = re.sub(r"\. Its\s+`fetch-page\.py` helper.*?schema_blocks` when there was no render\)", "",
+                  text, flags=re.DOTALL)
+    def _drop_item(m):
+        return "" if re.search(r"(?:fetch-page|wayback-fetch)\.py", m.group(0)) else m.group(0)
+    text = re.sub(r"^- [^\n]*(?:\n {2,}[^\n]*)*\n?", _drop_item, text, flags=re.MULTILINE)
+    text = re.sub(r"\. Run `parse-sf-export\.py` \(screaming-frog-reader\) on CSVs", "", text)
+    text = re.sub(r"page-reader's `psi-fetch\.py` and `crux-fetch\.py`\s*\n\(`\.claude/skills/page-reader/scripts/`\),",
+                  "PageSpeed Insights and CrUX data,", text)
+    return text
+
+
 def condense_skill(text: str, compact: bool = False) -> str:
     """Condense a SKILL.md for inline inclusion.
 
@@ -118,6 +150,9 @@ def condense_skill(text: str, compact: bool = False) -> str:
         text,
         flags=re.DOTALL,
     )
+
+    # Remove helper-script instructions: Projects can't run local scripts
+    text = strip_helper_scripts(text)
 
     # Remove standalone "## Connectors" sections
     text = re.sub(

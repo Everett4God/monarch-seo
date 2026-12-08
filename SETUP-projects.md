@@ -1830,7 +1830,7 @@ thresholds?
 | CLS (Cumulative Layout Shift) | Field data (CrUX) or lab data (PSI). Target: ≤ 0.1 | High |
 | ... | ... |
 
-**Skills used:** `psi-fetch.py` and `crux-fetch.py` (when available),
+**Skills used:** PageSpeed Insights and CrUX data,
 `page-reader` (visual load inspection), `screaming-frog-reader` (page
 size and image data from crawl)
 

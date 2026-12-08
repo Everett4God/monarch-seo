@@ -1,0 +1,4 @@
+# Optional: only fetch-page.py needs this, to render pages in headless Chromium.
+# After installing, run: python3 -m playwright install chromium
+# Every other helper script uses the Python standard library only.
+playwright>=1.40

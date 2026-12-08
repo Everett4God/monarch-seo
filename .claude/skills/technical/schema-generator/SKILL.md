@@ -19,7 +19,11 @@ description: Generate valid JSON-LD structured data markup for any page type. Tr
 
 ## Connectors used
 - **Playwright** (default browser, one-time setup) - for auditing live pages' existing structured data
-- **page-reader** - called when a URL is provided for schema audit
+- **page-reader** - called when a URL is provided for schema audit. Its
+  `fetch-page.py` helper lists every schema type found and whether it is in the
+  source HTML or injected by JavaScript. The full JSON-LD blocks, verbatim, are in
+  its `full_data_path` file (`rendered.extraction.schema_blocks`, or
+  `source.extraction.schema_blocks` when there was no render)
 
 See `CONNECTORS.md` for setup.
 

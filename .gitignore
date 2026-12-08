@@ -23,3 +23,6 @@ node_modules/
 __pycache__/
 *.pyc
 .venv/
+
+# Helper script output (may contain client data)
+script-output/

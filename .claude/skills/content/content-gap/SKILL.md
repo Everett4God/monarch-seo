@@ -31,7 +31,8 @@ prescribes the fix.
 - Screaming Frog crawl export or sitemap of your site - needed to
   match gaps against existing pages
 - GSC export - shows what your pages actually rank for vs. what the
-  tool reports
+  tool reports. Run monthly-report's `gsc-export-parser.py` on it
+  first (see `docs/helper-scripts.md`)
 
 **Optional:**
 - Keyword mapping (which keywords → which URLs on your site)
