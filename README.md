@@ -6,7 +6,9 @@
 
 # Monarch SEO
 
-An AI SEO agent that actually knows what it's doing. Keyword research, content strategy, technical audits, reporting - 33 skills that handle real SEO work, not just generic advice. Tell it what you need in plain English and it picks the right workflow.
+<!-- site:intro -->
+An AI SEO agent that runs in Claude Code or Claude Desktop Projects. Ask for the work in plain English and it picks the right one of its 33 skills: keyword research, content strategy, technical audits and reporting.
+<!-- /site:intro -->
 
 **[everett4god.com/monarch-seo](https://everett4god.com/monarch-seo/)** - learn more about Monarch SEO.
 
@@ -19,6 +21,10 @@ It works with your team's existing templates and gets better the more you use it
 Or follow the instructions below. Monarch runs in **Claude Code** (CLI, desktop, IDE) or **Claude Desktop Projects** (chat only). Pick whichever fits your team.
 
 ### Option A: Claude Code (recommended)
+
+<!-- site:option-a -->
+CLI, desktop app or IDE extension. Clone the repo, create a client project, run `claude`, and all 33 skills load.
+<!-- /site:option-a -->
 
 ```bash
 git clone https://github.com/Everett4God/monarch-seo.git
@@ -45,6 +51,10 @@ Each client gets an isolated directory:
 
 ### Option B: Claude Desktop Projects (no CLI)
 
+<!-- site:option-b -->
+Chat only, no terminal. Paste `SETUP-projects.md` into a project's instructions and fill in the client section.
+<!-- /site:option-b -->
+
 1. Open `SETUP-projects.md` in a text editor and copy everything
 2. Create a new project in Claude Desktop, name it after your client
 3. Paste into the project instructions
@@ -58,7 +68,11 @@ If the repo updates, re-run `python3 build/generate-projects-setup.py` and re-pa
 
 **Teach it your templates.** This is the big one. Upload a completed deliverable - a monthly report, a content brief, whatever your team produces - and say **"learn this template."** Monarch will match your format exactly from then on. Do this before producing anything.
 
-**Connect your tools.** Say **"set up tools"** and Monarch walks you through it. Supports Google Search Console, GA4, SEMrush/Ahrefs, Screaming Frog, PageSpeed Insights, and more. No tools? No problem - Monarch will tell you exactly how to pull the export it needs, step by step.
+<!-- site:connect-tools -->
+**Connect your tools.** Say **"set up tools"** and Monarch walks you through connecting Google Search Console, GA4, SEMrush/Ahrefs, Screaming Frog, and anything else you use.
+
+No tools connected yet? That's fine. Monarch gives you exact click-by-click export steps for whatever data it needs. Connect tools whenever you're ready.
+<!-- /site:connect-tools -->
 
 ## What it can do
 
@@ -99,21 +113,35 @@ Just ask for what you need. Monarch picks the right skill automatically, or you 
 
 Every skill works with whatever you have:
 
-1. **Live connectors** (MCP servers) - pulls data automatically
-2. **API access** - when you've got keys set up
-3. **Manual exports** - Monarch gives you exact click-by-click steps
+<!-- site:data-sources -->
+1. **Live connectors**: MCP servers pull the data automatically.
+2. **API access**: Used when you have keys set up.
+3. **Manual exports**: Monarch gives you click-by-click steps to pull the export it needs.
+<!-- /site:data-sources -->
 
-You don't need everything connected on day one. Monarch adapts.
+<!-- site:data -->
+You don't need every tool connected on day one. Say "set up tools" and Monarch walks you through Google Search Console, GA4, SEMrush or Ahrefs, Screaming Frog, PageSpeed Insights and more.
+<!-- /site:data -->
 
 ## Making it yours
 
-**Persona.** Monarch ships with a default voice - confident and strategic. Edit `PERSONA.md` to change it. Keep the five sections (Identity / Voice / Habits / Never / Override).
+<!-- site:persona -->
+**Persona.** Monarch ships with a default voice: confident, composed and precise, with every recommendation framed as an objective and a payoff. Edit `PERSONA.md` to change it, keeping its five sections.
 
-**Templates.** The first time you say "learn this template" with a completed deliverable, Monarch builds a blueprint. Every future run matches that format. Your team's style, not a default.
+The persona is commentary, never content. When voice and accuracy pull apart, the answer wins.
+<!-- /site:persona -->
 
-**Style feedback.** When you correct Monarch's writing, it saves the correction to `style-feedback.md` and never makes the same mistake again. Persistent across sessions.
+<!-- site:templates -->
+**Templates.** Upload a finished deliverable, like a monthly report or a content brief, and Monarch builds a blueprint of its format. Every later run of that deliverable follows the blueprint.
+<!-- /site:templates -->
 
-**One client per project.** Always. Never mix client data across projects or directories.
+<!-- site:corrections -->
+**Style feedback.** When you correct its wording, Monarch saves the fix to `style-feedback.md` in that client's project, so the correction carries into future sessions.
+<!-- /site:corrections -->
+
+<!-- site:one-client -->
+**One client per project.** Each client gets an isolated folder with its own client info, blueprints, style feedback and data, so client work never mixes.
+<!-- /site:one-client -->
 
 ## The skills (all 33)
 
@@ -129,11 +157,15 @@ Type `/monarch` for the full skill menu, or just describe what you need.
 
 ## Updating
 
-Just tell Monarch **"pull the latest updates"** and it'll run `git pull` for you. Or type `! git pull` in the input box to run it yourself. New skills and improvements load on the next conversation.
+Just tell Monarch **"pull the latest updates"** and it'll run `git pull` for you. Or type `! git pull` in the input box to run it yourself.
 
-Your client directories and style feedback aren't in the repo, so updates never touch your local work.
+<!-- site:update-notes -->
+New skills load on the next conversation. Client folders and style feedback aren't in the repo, so updates never touch them.
 
-If you're using Claude Desktop Projects, also re-run the generator after pulling and re-paste the output:
+On Claude Desktop Projects, re-copy the latest `SETUP-projects.md` and paste it into the project instructions again. Your blueprints are kept separately.
+<!-- /site:update-notes -->
+
+If you work from a clone, you can also rebuild `SETUP-projects.md` yourself after pulling:
 
 ```bash
 python3 build/generate-projects-setup.py

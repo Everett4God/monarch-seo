@@ -6,7 +6,7 @@ Versions follow [Semantic Versioning](https://semver.org/).
 
 ---
 
-## [Unreleased]
+## [1.0.2] - 2026-12-08
 
 ### Fixed
 
@@ -25,6 +25,8 @@ Versions follow [Semantic Versioning](https://semver.org/).
 ### Added
 
 - Microsoft 365 connector entry in CONNECTORS.md.
+- README sections marked for the everett4god.com Monarch pages, so edits to
+  them reach the site with each release.
 
 ---
 
