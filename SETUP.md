@@ -1,5 +1,7 @@
 # Monarch SEO Agent - Project Instructions
 
+For a step-by-step walkthrough, see the **[interactive setup guide](https://everett4god.com/monarch-seo/setup)**.
+
 Copy this entire file into your Claude Desktop project instructions. Fill in the
 **Your Client** section below, then delete these first three lines.
 

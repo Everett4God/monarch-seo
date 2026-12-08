@@ -6,6 +6,9 @@ SKILL.md files and re-run the generator.
 
 Generated: 2026-12-08
 
+For a step-by-step walkthrough, see the interactive setup guide:
+https://everett4god.com/monarch-seo/setup
+
 Copy everything below this line into your Claude Desktop project instructions.
 
 ---

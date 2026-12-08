@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Monarch SEO</title>
+<meta name="description" content="Monarch SEO is an open source AI SEO agent for Claude Code and Claude Desktop Projects: 33 skills for keyword research, content strategy, technical audits and reporting. In development.">
+<meta property="og:title" content="Monarch SEO">
+<meta property="og:description" content="33 SEO skills for Claude Code and Claude Desktop Projects. Open source, in development.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* VOICE everyday tool page for SEO practitioners, confident and plain
+   IDEA an equipment spec plate: the agent's loadout bolted to a gunmetal panel
+   PICTURE the 33 skills drawn as lit module slots in four banks around the Monarch eye
+   COLOUR gunmetal ground, slate plates, white text, teal-blue and ice readouts, green/amber signals
+   TYPE Barlow Condensed display, Barlow text, JetBrains Mono for paths and commands
+   LAYOUT title and actions across the top, loadout panel full width beneath; stacks on phones */
+:root{color-scheme:dark;--hull:#2D3436;--deep:#1f2527;--plate:#3D4F5F;--plate2:#34444f;--line:#4a5d6c;--ink:#FFFFFF;--soft:#DFE6E9;--mute:#a9b6bd;--teal:#00B4D8;--ice:#48CAE4;--green:#00E676;--amber:#FFD600;--red:#FF1744}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--hull);color:var(--soft);font:17px/1.6 Barlow,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:var(--ice)}
+a:focus-visible,button:focus-visible{outline:2px solid var(--ice);outline-offset:3px}
+code,pre,.mono{font-family:"JetBrains Mono",ui-monospace,monospace}
+code{font-size:.88em;color:var(--ice);overflow-wrap:anywhere}
+.wrap{max-width:1180px;margin:0 auto;padding:0 max(5vw,16px)}
+.band{padding:clamp(36px,5vw,72px) 0}
+.nav{background:var(--deep);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:10}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:58px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none;font:700 21px/1 "Barlow Condensed",sans-serif;letter-spacing:.06em}
+.brand small{color:var(--teal);font-size:13px;letter-spacing:.2em}
+.nav nav{display:flex;gap:18px;flex-wrap:wrap}
+.nav nav a{color:var(--soft);text-decoration:none;font-size:15px}
+.nav nav a:hover{color:var(--ice)}
+h1,h2,h3{font-family:"Barlow Condensed","Arial Narrow",sans-serif;color:var(--ink);line-height:1.05;letter-spacing:-.01em;margin:0}
+h1{font-size:clamp(46px,7vw,76px);font-weight:700}
+h2{font-size:clamp(30px,4vw,42px);font-weight:700;text-wrap:balance}
+h3{font-size:23px;font-weight:600}
+.top{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:end}
+.lede{font-size:clamp(18px,2vw,21px);color:var(--soft);max-width:34em;margin:18px 0 0}
+.status{display:inline-flex;align-items:center;gap:8px;font:600 14px/1 "JetBrains Mono",monospace;color:var(--amber);border:1px solid color-mix(in srgb,var(--amber) 55%,transparent);background:color-mix(in srgb,var(--amber) 9%,transparent);padding:8px 12px;border-radius:3px;margin-bottom:20px}
+.status i{width:8px;height:8px;border-radius:50%;background:var(--amber);animation:blink 2.4s ease-in-out infinite}
+@keyframes blink{50%{opacity:.25}}
+@media(prefers-reduced-motion:reduce){.status i{animation:none}}
+.acts{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 22px;border-radius:4px;font:600 19px/1 "Barlow Condensed",sans-serif;letter-spacing:.04em;text-decoration:none;border:1px solid var(--teal)}
+.btn.go{background:var(--teal);color:#0b1c22}
+.btn.go:hover{background:var(--ice);border-color:var(--ice)}
+.btn.alt{color:var(--ink);background:transparent;border-color:var(--line)}
+.btn.alt:hover{border-color:var(--ice);color:var(--ice)}
+.btn svg{width:18px;height:18px;fill:currentColor}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:4px;overflow:hidden;margin-top:26px}
+.facts div{background:var(--deep);padding:14px 16px}
+.facts b{display:block;font:700 32px/1 "Barlow Condensed",sans-serif;color:var(--ink)}
+.facts span{font-size:14px;color:var(--mute)}
+.win{background:var(--deep);border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.bar{display:flex;align-items:center;justify-content:space-between;background:var(--plate);padding:8px 14px;font:13px/1 "JetBrains Mono",monospace;color:var(--soft);border-bottom:1px solid var(--line)}
+.bar em{font-style:normal;color:var(--mute);letter-spacing:.2em}
+.rig{margin-top:clamp(28px,4vw,48px)}
+.bay{display:grid;grid-template-columns:minmax(0,1fr) 200px minmax(0,1fr);gap:16px;padding:18px}
+.col{display:grid;gap:16px;align-content:start}
+.bank{background:var(--plate2);border:1px solid var(--line);border-radius:4px;padding:12px 12px 14px;position:relative}
+.bank::before,.bank::after{content:"";position:absolute;top:8px;width:6px;height:6px;border-radius:50%;background:var(--line)}
+.bank::before{left:8px}.bank::after{right:8px}
+.bank h3{font-size:18px;display:flex;justify-content:space-between;align-items:baseline;padding:0 10px 8px}
+.bank h3 span{font:600 13px/1 "JetBrains Mono",monospace;color:var(--teal)}
+.slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px}
+.slot{display:flex;align-items:center;gap:8px;background:var(--deep);border:1px solid #2b3a44;border-radius:3px;padding:7px 9px;font:13px/1.2 "JetBrains Mono",monospace;color:var(--soft)}
+.slot::before{content:"";flex:none;width:7px;height:7px;border-radius:1px;background:var(--teal);box-shadow:0 0 6px var(--teal)}
+.core .slot::before{background:var(--green);box-shadow:0 0 6px var(--green)}
+.eye{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;border:1px dashed var(--line);border-radius:4px;padding:16px}
+.eye svg{width:100%;max-width:170px;height:auto}
+.eye p{margin:0;font:13px/1.4 "JetBrains Mono",monospace;color:var(--mute)}
+.eye p b{color:var(--ice);font-weight:600}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:28px}
+.card{background:var(--deep);border:1px solid var(--line);border-radius:6px;overflow:hidden;display:flex;flex-direction:column}
+.card .in{padding:18px 20px 20px}
+.card p{margin:10px 0 0}
+.card pre{margin:14px 0 0;background:#151b1d;border:1px solid #2b3a44;border-radius:3px;padding:10px 12px;font-size:13.5px;color:var(--ice);white-space:pre-wrap}
+.split{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);align-items:start}
+.ladder{list-style:none;margin:24px 0 0;padding:0;display:grid;gap:10px}
+.ladder li{display:grid;grid-template-columns:42px minmax(0,1fr);gap:14px;align-items:start;background:var(--deep);border:1px solid var(--line);border-radius:4px;padding:14px 16px}
+.ladder li b{font:700 26px/1 "Barlow Condensed",sans-serif;color:var(--teal)}
+.ladder li strong{color:var(--ink);font-weight:600}
+.ladder li span{display:block;font-size:15.5px;color:var(--mute)}
+.paths{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:28px}
+.tag{font:600 12px/1 "JetBrains Mono",monospace;color:var(--green);border:1px solid color-mix(in srgb,var(--green) 50%,transparent);padding:4px 7px;border-radius:3px;margin-left:8px;vertical-align:middle}
+.checks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:28px}
+.verdicts{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.verdicts span{font:600 12.5px/1 "JetBrains Mono",monospace;padding:6px 9px;border-radius:3px;border:1px solid}
+.v1{color:var(--green);border-color:var(--green)}.v2{color:var(--amber);border-color:var(--amber)}.v3{color:var(--red);border-color:var(--red)}
+.rules{margin:16px 0 0;padding-left:20px}
+.rules li{margin:6px 0}
+.cta{background:var(--plate);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.cta .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px}
+.cta p{margin:8px 0 0;color:var(--soft)}
+footer{background:var(--deep);padding:28px 0 36px;font-size:15px;color:var(--mute)}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
+footer a{color:var(--soft)}
+@media(max-width:900px){.top,.split{grid-template-columns:minmax(0,1fr)}.bay{grid-template-columns:minmax(0,1fr)}.eye{order:-1;flex-direction:row;justify-content:flex-start;text-align:left}.eye svg{max-width:84px}.grid3{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:640px){.paths,.checks{grid-template-columns:minmax(0,1fr)}.facts b{font-size:26px}.nav nav{gap:14px}.slots{grid-template-columns:repeat(auto-fill,minmax(132px,1fr))}}
+</style>
+</head>
+<body>
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="/monarch-seo/">MONARCH <small>SEO</small></a>
+    <nav aria-label="Monarch SEO">
+      <a href="/projects.html">All projects</a>
+      <a href="#how">How it works</a>
+      <a href="#skills">Skills</a>
+      <a href="/monarch-seo/setup">Setup guide</a>
+      <a href="https://github.com/Everett4God/monarch-seo">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<section class="band">
+  <div class="wrap">
+    <div class="top">
+      <div>
+        <div class="status"><i></i>status: in development</div>
+        <h1>Monarch SEO</h1>
+        <p class="lede">An AI SEO agent that runs in Claude Code or Claude Desktop Projects. Ask for the work in plain English and it picks the right one of its 33 skills: keyword research, content strategy, technical audits and reporting.</p>
+      </div>
+      <div>
+        <div class="acts">
+          <a class="btn go" href="/monarch-seo/setup">Open the setup guide</a>
+          <a class="btn alt" href="https://github.com/Everett4God/monarch-seo"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>View the repo</a>
+        </div>
+        <div class="facts">
+          <div><b>33</b><span>skills</span></div>
+          <div><b>2</b><span>ways to run</span></div>
+          <div><b>MIT</b><span>open source</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="win rig" role="img" aria-label="Monarch's 33 skills grouped into four banks: content, technical, reporting, and core and setup">
+      <div class="bar"><span>~/monarch-seo/.claude/skills</span><em>LOADOUT</em></div>
+      <div class="bay">
+        <div class="col" id="left"></div>
+        <div class="eye">
+          <svg viewBox="0 0 200 200" aria-hidden="true"><g transform="translate(100 100)"><circle r="80" fill="none" stroke="#3D4F5F" stroke-width="4"/><path d="M-70,-40 A80,80 0 0,1 70,-40" fill="none" stroke="#DFE6E9" stroke-width="3" stroke-linecap="round"/><path d="M-70,40 A80,80 0 0,0 70,40" fill="none" stroke="#DFE6E9" stroke-width="3" stroke-linecap="round"/><ellipse rx="52" ry="34" fill="none" stroke="#3D4F5F" stroke-width="3"/><circle r="26" fill="#1f2527" stroke="#3D4F5F" stroke-width="2"/><circle r="18" fill="none" stroke="#00B4D8" stroke-width="1.5" opacity=".4"/><circle r="14" fill="none" stroke="#00B4D8" stroke-width="2" opacity=".5"/><circle r="7" fill="#00B4D8" opacity=".85"/><circle r="3" fill="#48CAE4"/><circle r="1.5" fill="#fff"/><path d="M-75,-55V-75H-55M75,-55V-75H55M-75,55V75H-55M75,55V75H55" fill="none" stroke="#3D4F5F" stroke-width="2"/></g></svg>
+          <p>Describe the task.<br>Monarch routes it to <b>the right skill</b>.<br>Or type <b>/monarch</b> for the menu.</p>
+        </div>
+        <div class="col" id="right"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="how" style="background:var(--deep)">
+  <div class="wrap">
+    <h2>Built to work the way your team already works</h2>
+    <div class="grid3">
+      <div class="card"><div class="bar"><span>~/template-learn</span></div><div class="in">
+        <h3>It learns your templates</h3>
+        <p>Upload a finished deliverable, like a monthly report or a content brief, and Monarch builds a blueprint of its format. Every later run of that deliverable follows the blueprint.</p>
+        <pre>"Learn this template"</pre>
+      </div></div>
+      <div class="card"><div class="bar"><span>~/writing-style</span></div><div class="in">
+        <h3>It keeps your corrections</h3>
+        <p>When you correct its wording, Monarch saves the fix to <code>style-feedback.md</code> in that client's project, so the correction carries into future sessions.</p>
+        <pre>"We say customers, not users"</pre>
+      </div></div>
+      <div class="card"><div class="bar"><span>~/bin/init-client</span></div><div class="in">
+        <h3>One client per project</h3>
+        <p>Each client gets an isolated folder with its own client info, blueprints, style feedback and data, so client work never mixes.</p>
+        <pre>bin/init-client acme-corp ~/clients</pre>
+      </div></div>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap split">
+    <div>
+      <h2>It works with whatever data you have</h2>
+      <p class="lede">You don't need every tool connected on day one. Say "set up tools" and Monarch walks you through Google Search Console, GA4, SEMrush or Ahrefs, Screaming Frog, PageSpeed Insights and more.</p>
+    </div>
+    <ol class="ladder">
+      <li><b>1</b><div><strong>Live connectors</strong><span>MCP servers pull the data automatically.</span></div></li>
+      <li><b>2</b><div><strong>API access</strong><span>Used when you have keys set up.</span></div></li>
+      <li><b>3</b><div><strong>Manual exports</strong><span>Monarch gives you click-by-click steps to pull the export it needs.</span></div></li>
+    </ol>
+  </div>
+</section>
+
+<section class="band" style="background:var(--deep)">
+  <div class="wrap">
+    <h2>Checks built for client work</h2>
+    <div class="checks">
+      <div class="card"><div class="bar"><span>~/bulletproof</span></div><div class="in">
+        <h3>Bulletproof</h3>
+        <p>Attacks every claim in a draft for truth, accuracy, logic and outdated information, and gives each one a verdict.</p>
+        <div class="verdicts"><span class="v1">PASSED</span><span class="v2">CONDITIONAL</span><span class="v3">SHOT DOWN</span></div>
+      </div></div>
+      <div class="card"><div class="bar"><span>~/sourcing-standards</span></div><div class="in">
+        <h3>Sourcing rules it follows</h3>
+        <ul class="rules">
+          <li>Names the platform behind every best practice: Google, Bing or a specific AI search engine.</li>
+          <li>Prefers official sources and labels confirmed changes apart from speculation.</li>
+          <li>Never invents metrics, rankings or traffic numbers.</li>
+        </ul>
+      </div></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="run">
+  <div class="wrap">
+    <h2>Two ways to run it</h2>
+    <div class="paths">
+      <div class="card"><div class="bar"><span>~/option-a</span></div><div class="in">
+        <h3>Claude Code<span class="tag">RECOMMENDED</span></h3>
+        <p>CLI, desktop app or IDE extension. Clone the repo, create a client project, run <code>claude</code>, and all 33 skills load.</p>
+      </div></div>
+      <div class="card"><div class="bar"><span>~/option-b</span></div><div class="in">
+        <h3>Claude Desktop Projects</h3>
+        <p>Chat only, no terminal. Paste <code>SETUP-projects.md</code> into a project's instructions and fill in the client section.</p>
+      </div></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="skills" style="background:var(--deep)">
+  <div class="wrap">
+    <h2>All 33 skills</h2>
+    <p class="lede">Call one by name, or just describe the work.</p>
+    <div class="grid3" id="list" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr))"></div>
+  </div>
+</section>
+
+<section class="band cta">
+  <div class="wrap">
+    <div>
+      <h2>Get it running</h2>
+      <p>The setup guide is a step-by-step checklist for both paths.</p>
+    </div>
+    <div class="acts">
+      <a class="btn go" href="/monarch-seo/setup">Open the setup guide</a>
+      <a class="btn alt" href="https://github.com/Everett4God/monarch-seo">View the repo</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Monarch SEO is open source under the MIT license. Built by <a href="/about.html">Everett4God</a>.</span>
+    <span><a href="/projects.html">Back to projects</a></span>
+  </div>
+</footer>
+
+<script>
+{
+  const banks=[
+    {name:'Content',side:'left',skills:['keyword-research','serp-analysis','competitor-analysis','content-brief','title-meta-optimizer','content-gap','internal-linking','cannibalization-audit','local-seo']},
+    {name:'Reporting',side:'left',skills:['monthly-report','seo-report','seo-news-brief','algorithm-update']},
+    {name:'Technical',side:'right',skills:['technical-audit','gsc-regex','schema-generator','redirect-mapper','screaming-frog-reader','backlink-analysis','log-file-analysis','hreflang']},
+    {name:'Core and setup',side:'right',core:true,skills:['bulletproof','unslopify','writing-style','page-reader','search-status','feed-update','monarch-tasks','monarch','monarch-help','monarch-update','tool-setup','template-learn']}
+  ];
+  const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const bank=b=>`<div class="bank${b.core?' core':''}"><h3>${esc(b.name)}<span>${b.skills.length}</span></h3><div class="slots">${b.skills.map(s=>`<div class="slot">${esc(s)}</div>`).join('')}</div></div>`;
+  for(const side of ['left','right']){
+    const el=document.getElementById(side);
+    if(el) el.innerHTML=banks.filter(b=>b.side===side).map(bank).join('');
+  }
+  const list=document.getElementById('list');
+  if(list) list.innerHTML=banks.map(b=>`<div class="card"><div class="bar"><span>${esc(b.name.toLowerCase())}</span><em>${b.skills.length}</em></div><div class="in"><ul class="rules mono" style="font-size:14px;margin-top:0">${b.skills.map(s=>`<li>${esc(s)}</li>`).join('')}</ul></div></div>`).join('');
+}
+</script>
+</body>
+</html>

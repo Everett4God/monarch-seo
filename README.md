@@ -8,6 +8,8 @@
 
 An AI SEO agent that actually knows what it's doing. Keyword research, content strategy, technical audits, reporting - 33 skills that handle real SEO work, not just generic advice. Tell it what you need in plain English and it picks the right workflow.
 
+**[everett4god.com/monarch-seo](https://everett4god.com/monarch-seo/)** - learn more about Monarch SEO.
+
 It works with your team's existing templates and gets better the more you use it.
 
 ## Quick start
@@ -19,7 +21,7 @@ Or follow the instructions below. Monarch runs in **Claude Code** (CLI, desktop,
 ### Option A: Claude Code (recommended)
 
 ```bash
-git clone <repo-url> monarch-seo
+git clone https://github.com/Everett4God/monarch-seo.git
 cd monarch-seo
 
 # Set up a client project
