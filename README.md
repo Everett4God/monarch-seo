@@ -12,7 +12,9 @@ It works with your team's existing templates and gets better the more you use it
 
 ## Quick start
 
-Monarch runs in **Claude Code** (CLI, desktop, IDE) or **Claude Desktop Projects** (chat only). Pick whichever fits your team.
+**[Interactive setup guide](https://everett4god.com/monarch-seo/setup)** - walks you through it step by step.
+
+Or follow the instructions below. Monarch runs in **Claude Code** (CLI, desktop, IDE) or **Claude Desktop Projects** (chat only). Pick whichever fits your team.
 
 ### Option A: Claude Code (recommended)
 

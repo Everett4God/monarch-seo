@@ -1,0 +1,853 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Monarch SEO - Setup Guide</title>
+  <meta name="description" content="Get Monarch SEO running in Claude Code or Claude Desktop Projects in about 5 minutes.">
+  <meta property="og:title" content="Monarch SEO - Setup Guide">
+  <meta property="og:description" content="AI SEO agent with 33 skills. Set it up in 5 minutes.">
+  <meta property="og:type" content="website">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700&family=Inter:wght@400;500;600&display=swap">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #0f1117;
+      --bg-surface: #161820;
+      --bg-card: #1c1e28;
+      --bg-card-hover: #22242f;
+      --fg: #e4e6eb;
+      --fg-muted: #8892a0;
+      --fg-dim: #5a6072;
+      --accent: #00b4d8;
+      --accent-glow: rgba(0, 180, 216, 0.15);
+      --accent-soft: #0a2a35;
+      --success: #4ade80;
+      --success-soft: #0f2a1a;
+      --border: #2a2d38;
+      --border-light: #353845;
+      --code-bg: #12141c;
+      --display: 'Barlow Condensed', 'Arial Narrow', sans-serif;
+      --body: 'Inter', system-ui, -apple-system, sans-serif;
+      --mono: 'SF Mono', 'Fira Code', 'Cascadia Code', monospace;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--fg);
+      font-family: var(--body);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ---- HEADER ---- */
+    .header {
+      background: var(--bg-surface);
+      border-bottom: 1px solid var(--border);
+      padding: 0 1.5rem;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .header-inner {
+      max-width: 720px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 56px;
+    }
+
+    .logo {
+      font-family: var(--display);
+      font-weight: 700;
+      font-size: 1.25rem;
+      letter-spacing: 0.08em;
+      color: var(--fg);
+      text-decoration: none;
+      display: flex;
+      align-items: baseline;
+      gap: 0.5rem;
+    }
+
+    .logo-seo {
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      color: var(--accent);
+    }
+
+    .gh-link {
+      color: var(--fg-muted);
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      transition: color 0.15s;
+    }
+
+    .gh-link:hover { color: var(--fg); }
+
+    .gh-link svg { width: 18px; height: 18px; fill: currentColor; }
+
+    /* ---- HERO ---- */
+    .hero {
+      padding: 4rem 1.5rem 3rem;
+      text-align: center;
+      background: linear-gradient(180deg, var(--bg-surface) 0%, var(--bg) 100%);
+    }
+
+    .hero-icon {
+      width: 72px;
+      height: 72px;
+      margin: 0 auto 1.5rem;
+    }
+
+    .hero h1 {
+      font-family: var(--display);
+      font-weight: 700;
+      font-size: 2.25rem;
+      letter-spacing: 0.04em;
+      margin-bottom: 0.75rem;
+    }
+
+    .hero p {
+      color: var(--fg-muted);
+      font-size: 1.05rem;
+      max-width: 440px;
+      margin: 0 auto;
+    }
+
+    /* ---- MAIN ---- */
+    .main {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 0 1.5rem 5rem;
+    }
+
+    /* ---- PATH TOGGLE ---- */
+    .section-label {
+      font-family: var(--display);
+      font-weight: 600;
+      font-size: 0.85rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--fg-dim);
+      margin: 2.5rem 0 1rem;
+    }
+
+    .path-toggle {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.75rem;
+      margin-bottom: 2rem;
+    }
+
+    .path-btn {
+      padding: 1.25rem;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--bg-card);
+      color: var(--fg);
+      cursor: pointer;
+      font-family: var(--body);
+      text-align: left;
+      transition: all 0.2s;
+    }
+
+    .path-btn:hover {
+      background: var(--bg-card-hover);
+      border-color: var(--border-light);
+    }
+
+    .path-btn.active {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      box-shadow: 0 0 0 1px var(--accent), 0 0 20px var(--accent-glow);
+    }
+
+    .path-btn strong {
+      display: block;
+      font-size: 1rem;
+      margin-bottom: 0.3rem;
+    }
+
+    .path-btn small {
+      color: var(--fg-muted);
+      font-size: 0.8rem;
+      line-height: 1.4;
+    }
+
+    .path-btn.active small { color: var(--accent); }
+
+    .path-tag {
+      display: inline-block;
+      font-size: 0.65rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      padding: 0.15em 0.5em;
+      border-radius: 3px;
+      margin-left: 0.5rem;
+      vertical-align: middle;
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    /* ---- PROGRESS ---- */
+    .progress-bar {
+      background: var(--border);
+      height: 4px;
+      border-radius: 2px;
+      margin-bottom: 2rem;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      background: linear-gradient(90deg, var(--accent), #48cae4);
+      height: 100%;
+      border-radius: 2px;
+      transition: width 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      width: 0%;
+    }
+
+    /* ---- STEPS ---- */
+    .step {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--bg-card);
+      margin-bottom: 0.5rem;
+      overflow: hidden;
+      transition: border-color 0.2s;
+    }
+
+    .step:hover { border-color: var(--border-light); }
+
+    .step.done {
+      border-color: rgba(74, 222, 128, 0.2);
+      background: linear-gradient(135deg, var(--bg-card) 95%, var(--success-soft) 100%);
+    }
+
+    .step-header {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 1rem 1.25rem;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .step-num {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 600;
+      font-size: 0.8rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: all 0.2s;
+    }
+
+    .step.done .step-num {
+      background: var(--success-soft);
+      color: var(--success);
+    }
+
+    .step-title {
+      font-weight: 600;
+      font-size: 0.95rem;
+      flex: 1;
+    }
+
+    .step.done .step-title { color: var(--fg-muted); }
+
+    .step-chevron {
+      width: 20px;
+      height: 20px;
+      color: var(--fg-dim);
+      transition: transform 0.2s;
+      flex-shrink: 0;
+    }
+
+    .step.open .step-chevron { transform: rotate(180deg); }
+
+    .step-check {
+      width: 22px;
+      height: 22px;
+      border: 2px solid var(--border-light);
+      border-radius: 5px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: all 0.2s;
+      font-size: 0.75rem;
+    }
+
+    .step-check:hover { border-color: var(--accent); }
+
+    .step.done .step-check {
+      background: var(--success);
+      border-color: var(--success);
+      color: var(--bg);
+    }
+
+    .step-body {
+      display: none;
+      padding: 0 1.25rem 1.25rem 3.75rem;
+      font-size: 0.9rem;
+      color: var(--fg-muted);
+      line-height: 1.7;
+    }
+
+    .step.open .step-body { display: block; }
+
+    .step-body p { margin-bottom: 0.75rem; }
+
+    .step-body ol {
+      margin: 0.5rem 0 0.75rem;
+      padding-left: 1.25rem;
+    }
+
+    .step-body ol li { margin-bottom: 0.3rem; }
+
+    .step-body strong { color: var(--fg); }
+
+    /* ---- CODE ---- */
+    code {
+      background: var(--code-bg);
+      padding: 0.15em 0.4em;
+      border-radius: 4px;
+      font-size: 0.85em;
+      font-family: var(--mono);
+      color: var(--accent);
+    }
+
+    .code-block {
+      background: var(--code-bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      margin: 0.75rem 0;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .code-block pre {
+      padding: 0.85rem 1rem;
+      overflow-x: auto;
+      font-size: 0.85rem;
+      line-height: 1.6;
+      font-family: var(--mono);
+      color: var(--fg);
+    }
+
+    .copy-btn {
+      position: absolute;
+      top: 0.5rem;
+      right: 0.5rem;
+      background: var(--border);
+      color: var(--fg-muted);
+      border: none;
+      padding: 0.3rem 0.6rem;
+      border-radius: 4px;
+      font-size: 0.75rem;
+      font-family: var(--body);
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .copy-btn:hover { background: var(--border-light); color: var(--fg); }
+    .copy-btn.copied { background: var(--success-soft); color: var(--success); }
+
+    /* ---- NOTE ---- */
+    .note {
+      font-size: 0.85rem;
+      color: var(--accent);
+      padding: 0.65rem 0.85rem;
+      background: var(--accent-soft);
+      border-left: 3px solid var(--accent);
+      border-radius: 0 6px 6px 0;
+      margin: 0.75rem 0;
+    }
+
+    /* ---- DONE ---- */
+    .done-banner {
+      display: none;
+      background: var(--success-soft);
+      border: 1px solid rgba(74, 222, 128, 0.2);
+      border-radius: 10px;
+      padding: 1.5rem;
+      text-align: center;
+      margin-top: 1.5rem;
+    }
+
+    .done-banner.visible { display: block; }
+
+    .done-banner h3 {
+      font-family: var(--display);
+      font-weight: 700;
+      font-size: 1.3rem;
+      color: var(--success);
+      letter-spacing: 0.04em;
+      margin-bottom: 0.5rem;
+    }
+
+    .done-banner p {
+      color: var(--fg-muted);
+      font-size: 0.9rem;
+    }
+
+    /* ---- SKILLS PREVIEW ---- */
+    .skills-section {
+      margin-top: 3rem;
+      padding-top: 2rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .skill-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.5rem;
+      margin-top: 1rem;
+    }
+
+    .skill-cat {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1rem;
+    }
+
+    .skill-cat h4 {
+      font-family: var(--display);
+      font-weight: 600;
+      font-size: 0.8rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 0.5rem;
+    }
+
+    .skill-cat ul {
+      list-style: none;
+      font-size: 0.8rem;
+      color: var(--fg-muted);
+      line-height: 1.8;
+    }
+
+    /* ---- FOOTER ---- */
+    .footer {
+      border-top: 1px solid var(--border);
+      padding: 2rem 1.5rem;
+      text-align: center;
+      font-size: 0.8rem;
+      color: var(--fg-dim);
+    }
+
+    .footer a { color: var(--fg-muted); text-decoration: none; }
+    .footer a:hover { color: var(--accent); }
+
+    /* ---- RESPONSIVE ---- */
+    @media (max-width: 600px) {
+      .hero h1 { font-size: 1.75rem; }
+      .path-toggle { grid-template-columns: 1fr; }
+      .step-body { padding-left: 1.25rem; }
+      .skill-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="header">
+    <div class="header-inner">
+      <a href="#" class="logo">MONARCH <span class="logo-seo">SEO</span></a>
+      <a href="https://github.com/Everett4God/monarch-seo" target="_blank" rel="noopener" class="gh-link">
+        <svg viewBox="0 0 16 16"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+        View on GitHub
+      </a>
+    </div>
+  </header>
+
+  <section class="hero">
+    <svg class="hero-icon" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+      <g transform="translate(100, 100)">
+        <circle cx="0" cy="0" r="80" fill="none" stroke="#3D4F5F" stroke-width="4"/>
+        <path d="M-70,-40 A80,80 0 0,1 70,-40" fill="none" stroke="#DFE6E9" stroke-width="3" stroke-linecap="round"/>
+        <path d="M-70,40 A80,80 0 0,0 70,40" fill="none" stroke="#DFE6E9" stroke-width="3" stroke-linecap="round"/>
+        <ellipse cx="0" cy="0" rx="52" ry="34" fill="none" stroke="#3D4F5F" stroke-width="3"/>
+        <circle cx="0" cy="0" r="26" fill="#2D3436" stroke="#3D4F5F" stroke-width="2"/>
+        <circle cx="0" cy="0" r="18" fill="none" stroke="#00B4D8" stroke-width="1.5" opacity="0.4"/>
+        <circle cx="0" cy="0" r="14" fill="none" stroke="#00B4D8" stroke-width="2" opacity="0.5"/>
+        <circle cx="0" cy="0" r="7" fill="#00B4D8" opacity="0.8"/>
+        <circle cx="0" cy="0" r="3" fill="#48CAE4"/>
+        <circle cx="0" cy="0" r="1.5" fill="#FFFFFF"/>
+        <line x1="-75" y1="-75" x2="-55" y2="-75" stroke="#3D4F5F" stroke-width="2"/>
+        <line x1="-75" y1="-75" x2="-75" y2="-55" stroke="#3D4F5F" stroke-width="2"/>
+        <line x1="75" y1="-75" x2="55" y2="-75" stroke="#3D4F5F" stroke-width="2"/>
+        <line x1="75" y1="-75" x2="75" y2="-55" stroke="#3D4F5F" stroke-width="2"/>
+        <line x1="-75" y1="75" x2="-55" y2="75" stroke="#3D4F5F" stroke-width="2"/>
+        <line x1="-75" y1="75" x2="-75" y2="55" stroke="#3D4F5F" stroke-width="2"/>
+        <line x1="75" y1="75" x2="55" y2="75" stroke="#3D4F5F" stroke-width="2"/>
+        <line x1="75" y1="75" x2="75" y2="55" stroke="#3D4F5F" stroke-width="2"/>
+      </g>
+    </svg>
+    <h1>Get Monarch Running</h1>
+    <p>33 SEO skills, ready in about 5 minutes. Pick your setup path and check off each step.</p>
+  </section>
+
+  <main class="main">
+    <p class="section-label">Choose your setup</p>
+
+    <div class="path-toggle">
+      <button class="path-btn active" onclick="setPath('code')" id="btnCode">
+        <strong>Claude Code <span class="path-tag">Recommended</span></strong>
+        <small>Desktop app, CLI, or IDE extensions. Full power - file access, tools, slash commands.</small>
+      </button>
+      <button class="path-btn" onclick="setPath('projects')" id="btnProjects">
+        <strong>Claude Desktop Projects</strong>
+        <small>Chat-only interface. No CLI, no terminal. All skills built into project instructions.</small>
+      </button>
+    </div>
+
+    <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+
+    <!-- CLAUDE CODE STEPS -->
+    <div id="code-steps">
+      <div class="step open" data-step="1">
+        <div class="step-header" onclick="toggleStep(this)">
+          <div class="step-num">1</div>
+          <div class="step-title">Clone the repo</div>
+          <svg class="step-chevron" viewBox="0 0 20 20" fill="currentColor"><path d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z"/></svg>
+          <div class="step-check" onclick="event.stopPropagation(); checkStep(this)"></div>
+        </div>
+        <div class="step-body">
+          <p>Open a terminal and run:</p>
+          <div class="code-block">
+            <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+            <pre>git clone https://github.com/Everett4God/monarch-seo.git
+cd monarch-seo</pre>
+          </div>
+          <p>Or if you already have Claude Code open, just ask it to clone the repo for you.</p>
+        </div>
+      </div>
+
+      <div class="step" data-step="2">
+        <div class="step-header" onclick="toggleStep(this)">
+          <div class="step-num">2</div>
+          <div class="step-title">Open it in Claude Code</div>
+          <svg class="step-chevron" viewBox="0 0 20 20" fill="currentColor"><path d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z"/></svg>
+          <div class="step-check" onclick="event.stopPropagation(); checkStep(this)"></div>
+        </div>
+        <div class="step-body">
+          <p>Open the <code>monarch-seo</code> folder in the Claude Code desktop app. Or from the terminal:</p>
+          <div class="code-block">
+            <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+            <pre>claude</pre>
+          </div>
+          <p>All 33 skills load automatically. Type <code>/monarch</code> to see the full menu.</p>
+        </div>
+      </div>
+
+      <div class="step" data-step="3">
+        <div class="step-header" onclick="toggleStep(this)">
+          <div class="step-num">3</div>
+          <div class="step-title">Create a client project</div>
+          <svg class="step-chevron" viewBox="0 0 20 20" fill="currentColor"><path d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z"/></svg>
+          <div class="step-check" onclick="event.stopPropagation(); checkStep(this)"></div>
+        </div>
+        <div class="step-body">
+          <p>Each client gets their own isolated directory. Tell Monarch to run:</p>
+          <div class="code-block">
+            <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+            <pre>bin/init-client your-client-name ~/clients</pre>
+          </div>
+          <p>This creates a full project directory with client info, style feedback, blueprints, and data folders. Fill in <code>client-info.md</code> with the basics about the client.</p>
+          <div class="note">One client per project directory. Never mix client data across directories.</div>
+        </div>
+      </div>
+
+      <div class="step" data-step="4">
+        <div class="step-header" onclick="toggleStep(this)">
+          <div class="step-num">4</div>
+          <div class="step-title">Teach it your templates</div>
+          <svg class="step-chevron" viewBox="0 0 20 20" fill="currentColor"><path d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z"/></svg>
+          <div class="step-check" onclick="event.stopPropagation(); checkStep(this)"></div>
+        </div>
+        <div class="step-body">
+          <p>This is the most important step. Upload a completed deliverable - monthly report, content brief, audit, whatever your team produces - and say:</p>
+          <div class="code-block">
+            <pre>"Learn this template"</pre>
+          </div>
+          <p>Monarch analyzes the format and builds a blueprint. Every future run matches your exact format, voice, and data presentation. Do this before producing any deliverables.</p>
+        </div>
+      </div>
+
+      <div class="step" data-step="5">
+        <div class="step-header" onclick="toggleStep(this)">
+          <div class="step-num">5</div>
+          <div class="step-title">Connect your tools</div>
+          <svg class="step-chevron" viewBox="0 0 20 20" fill="currentColor"><path d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z"/></svg>
+          <div class="step-check" onclick="event.stopPropagation(); checkStep(this)"></div>
+        </div>
+        <div class="step-body">
+          <p>Say <strong>"set up tools"</strong> and Monarch walks you through connecting Google Search Console, GA4, SEMrush/Ahrefs, Screaming Frog, and anything else you use.</p>
+          <p>No tools connected yet? That's fine. Monarch gives you exact click-by-click export steps for whatever data it needs. Connect tools whenever you're ready.</p>
+        </div>
+      </div>
+
+      <div class="step" data-step="6">
+        <div class="step-header" onclick="toggleStep(this)">
+          <div class="step-num">6</div>
+          <div class="step-title">Start working</div>
+          <svg class="step-chevron" viewBox="0 0 20 20" fill="currentColor"><path d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z"/></svg>
+          <div class="step-check" onclick="event.stopPropagation(); checkStep(this)"></div>
+        </div>
+        <div class="step-body">
+          <p>You're set. Just describe what you need in plain English. Try one of these:</p>
+          <div class="code-block">
+            <pre>"Analyze the search results for [any keyword]"
+"Run a technical audit on [any site]"
+"Build a keyword map for [site or section]"
+"Write a content brief for [topic]"</pre>
+          </div>
+          <p>Type <code>/monarch</code> for the full skill menu. To update later, say <strong>"pull the latest updates"</strong> or type <code>/monarch-update</code>.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- PROJECTS STEPS -->
+    <div id="projects-steps" style="display:none;">
+      <div class="step open" data-step="1">
+        <div class="step-header" onclick="toggleStep(this)">
+          <div class="step-num">1</div>
+          <div class="step-title">Get the setup file</div>
+          <svg class="step-chevron" viewBox="0 0 20 20" fill="currentColor"><path d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z"/></svg>
+          <div class="step-check" onclick="event.stopPropagation(); checkStep(this)"></div>
+        </div>
+        <div class="step-body">
+          <p>Go to the GitHub repo:</p>
+          <div class="code-block">
+            <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+            <pre>https://github.com/Everett4God/monarch-seo</pre>
+          </div>
+          <p>Open <code>SETUP-projects.md</code>, click <strong>Raw</strong>, then select all (<strong>Ctrl+A</strong> / <strong>Cmd+A</strong>) and copy.</p>
+        </div>
+      </div>
+
+      <div class="step" data-step="2">
+        <div class="step-header" onclick="toggleStep(this)">
+          <div class="step-num">2</div>
+          <div class="step-title">Create a project in Claude Desktop</div>
+          <svg class="step-chevron" viewBox="0 0 20 20" fill="currentColor"><path d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z"/></svg>
+          <div class="step-check" onclick="event.stopPropagation(); checkStep(this)"></div>
+        </div>
+        <div class="step-body">
+          <p>In the Claude Desktop app:</p>
+          <ol>
+            <li>Click <strong>Projects</strong> in the sidebar</li>
+            <li>Click <strong>Create Project</strong></li>
+            <li>Name it after your client (e.g. "Acme Corp SEO")</li>
+          </ol>
+          <div class="note">One project per client. Always keep client data separate.</div>
+        </div>
+      </div>
+
+      <div class="step" data-step="3">
+        <div class="step-header" onclick="toggleStep(this)">
+          <div class="step-num">3</div>
+          <div class="step-title">Paste the instructions</div>
+          <svg class="step-chevron" viewBox="0 0 20 20" fill="currentColor"><path d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z"/></svg>
+          <div class="step-check" onclick="event.stopPropagation(); checkStep(this)"></div>
+        </div>
+        <div class="step-body">
+          <ol>
+            <li>In your new project, click <strong>Set project instructions</strong></li>
+            <li>Paste everything you copied from SETUP-projects.md</li>
+            <li>Find the <strong>Your Client</strong> section at the top and fill in the blanks</li>
+            <li>Save</li>
+          </ol>
+          <p>That's it. All 33 skills are baked into the project instructions.</p>
+        </div>
+      </div>
+
+      <div class="step" data-step="4">
+        <div class="step-header" onclick="toggleStep(this)">
+          <div class="step-num">4</div>
+          <div class="step-title">Teach it your templates</div>
+          <svg class="step-chevron" viewBox="0 0 20 20" fill="currentColor"><path d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z"/></svg>
+          <div class="step-check" onclick="event.stopPropagation(); checkStep(this)"></div>
+        </div>
+        <div class="step-body">
+          <p>Upload a completed deliverable and say:</p>
+          <div class="code-block">
+            <pre>"Learn this template"</pre>
+          </div>
+          <p>Monarch builds a blueprint from your format. Save the blueprint file back to the project so every future session uses it.</p>
+        </div>
+      </div>
+
+      <div class="step" data-step="5">
+        <div class="step-header" onclick="toggleStep(this)">
+          <div class="step-num">5</div>
+          <div class="step-title">Start working</div>
+          <svg class="step-chevron" viewBox="0 0 20 20" fill="currentColor"><path d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z"/></svg>
+          <div class="step-check" onclick="event.stopPropagation(); checkStep(this)"></div>
+        </div>
+        <div class="step-body">
+          <p>Start a conversation in the project. Just describe what you need:</p>
+          <div class="code-block">
+            <pre>"Analyze the search results for [any keyword]"
+"Run a technical audit on [any site]"
+"What can you do?"</pre>
+          </div>
+          <p>Monarch picks the right skill automatically. Say <strong>"monarch help"</strong> for the full guide.</p>
+          <p>To update: re-copy the latest SETUP-projects.md from GitHub and re-paste it into the project instructions. Your client info and blueprints are separate and won't be lost.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="done-banner" id="doneMsg">
+      <h3>You're all set.</h3>
+      <p>Type /monarch for the full skill menu, or just describe what you need.</p>
+    </div>
+
+    <!-- SKILLS PREVIEW -->
+    <div class="skills-section">
+      <p class="section-label">What's included</p>
+      <div class="skill-grid">
+        <div class="skill-cat">
+          <h4>Content (9)</h4>
+          <ul>
+            <li>Keyword research</li>
+            <li>SERP analysis</li>
+            <li>Competitor analysis</li>
+            <li>Content briefs</li>
+            <li>Title & meta optimization</li>
+            <li>Content gap analysis</li>
+            <li>Internal linking</li>
+            <li>Cannibalization audit</li>
+            <li>Local SEO</li>
+          </ul>
+        </div>
+        <div class="skill-cat">
+          <h4>Technical (8)</h4>
+          <ul>
+            <li>Technical audit</li>
+            <li>GSC regex builder</li>
+            <li>Schema markup</li>
+            <li>Redirect mapper</li>
+            <li>Screaming Frog reader</li>
+            <li>Backlink analysis</li>
+            <li>Log file analysis</li>
+            <li>Hreflang / intl SEO</li>
+          </ul>
+        </div>
+        <div class="skill-cat">
+          <h4>Reporting (4)</h4>
+          <ul>
+            <li>Monthly reports</li>
+            <li>Ad-hoc SEO reports</li>
+            <li>SEO news briefs</li>
+            <li>Algorithm update analysis</li>
+          </ul>
+        </div>
+        <div class="skill-cat">
+          <h4>Quality & Setup (12)</h4>
+          <ul>
+            <li>Bulletproof (claim verification)</li>
+            <li>Unslopify (cleanup)</li>
+            <li>Writing style (always on)</li>
+            <li>Template learning</li>
+            <li>Tool setup</li>
+            <li>Page reader</li>
+            <li>Search freshness checks</li>
+            <li>Weekly task scheduler</li>
+            <li>Article evaluation</li>
+            <li>Skill launcher</li>
+            <li>Auto-updater</li>
+            <li>Help guide</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <p>Monarch SEO is open source. <a href="https://github.com/Everett4God/monarch-seo" target="_blank" rel="noopener">View on GitHub</a></p>
+  </footer>
+
+  <script>
+    let currentPath = 'code';
+
+    function setPath(path) {
+      currentPath = path;
+      document.getElementById('code-steps').style.display = path === 'code' ? '' : 'none';
+      document.getElementById('projects-steps').style.display = path === 'projects' ? '' : 'none';
+      document.getElementById('btnCode').classList.toggle('active', path === 'code');
+      document.getElementById('btnProjects').classList.toggle('active', path === 'projects');
+      updateProgress();
+    }
+
+    function toggleStep(header) {
+      const step = header.closest('.step');
+      step.classList.toggle('open');
+    }
+
+    function checkStep(check) {
+      const step = check.closest('.step');
+      const wasDone = step.classList.contains('done');
+      step.classList.toggle('done');
+      check.innerHTML = step.classList.contains('done') ? '&#10003;' : '';
+
+      if (!wasDone) {
+        step.classList.remove('open');
+        const next = step.nextElementSibling;
+        if (next && next.classList.contains('step') && !next.classList.contains('done')) {
+          next.classList.add('open');
+        }
+      }
+      updateProgress();
+    }
+
+    function updateProgress() {
+      const container = document.getElementById(currentPath + '-steps');
+      const steps = container.querySelectorAll('.step');
+      const done = container.querySelectorAll('.step.done').length;
+      const pct = (done / steps.length) * 100;
+      document.getElementById('progressFill').style.width = pct + '%';
+      document.getElementById('doneMsg').classList.toggle('visible', done === steps.length);
+    }
+
+    function copyCode(btn) {
+      const pre = btn.closest('.code-block').querySelector('pre');
+      const text = pre.textContent;
+      try {
+        navigator.clipboard.writeText(text);
+        btn.textContent = 'Copied!';
+        btn.classList.add('copied');
+        setTimeout(() => {
+          btn.textContent = 'Copy';
+          btn.classList.remove('copied');
+        }, 2000);
+      } catch(e) {
+        const range = document.createRange();
+        range.selectNodeContents(pre);
+        window.getSelection().removeAllRanges();
+        window.getSelection().addRange(range);
+      }
+    }
+  </script>
+
+</body>
+</html>
