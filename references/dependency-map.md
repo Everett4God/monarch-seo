@@ -99,6 +99,14 @@ and flags them.
 - reporting:algorithm-update (report styling)
 - aggregation:template-learn (baseline to compare against learned formats)
 
+### references/evidence-tiers.md
+- monarch-tasks (classify weekly findings)
+- feed-update (classify article claims)
+- reporting:algorithm-update (tag every assertion)
+- reporting:seo-news-brief (source each news item)
+- bulletproof (evaluate claim evidence quality)
+- search-status (verify against tier-appropriate sources)
+
 ### references/tools/*.md
 - aggregation:tool-setup
 - reporting:report-setup
@@ -116,6 +124,10 @@ and flags them.
 - content:title-meta-optimizer (see current rendering of titles/descriptions)
 - content:cannibalization-audit (compare page content visually)
 - content:internal-linking (verify link context on live pages)
+- content:content-gap (read competitor pages in Part B)
+- content:competitor-analysis (live page analysis)
+- content:local-seo (local landing page inspection)
+- technical:hreflang (verify existing implementation)
 - reporting:monthly-report (view dashboards, pull visual context)
 
 ### search-status (called by)
@@ -125,6 +137,7 @@ and flags them.
 
 ### schema-generator (called by)
 - content:content-brief (schema recommendations)
+- content:local-seo (LocalBusiness schema)
 - technical:technical-audit (schema audit section)
 - content:serp-analysis (SERP feature eligibility)
 
@@ -132,12 +145,49 @@ and flags them.
 - technical:technical-audit (crawl data for most audit sections)
 - content:cannibalization-audit (titles, H1s, word counts, URL structure, internal links)
 - content:internal-linking (site content inventory, existing internal link data)
+- content:content-gap (existing page matching from crawl data)
+- content:keyword-research (URL inventory for keyword mapping)
+- content:competitor-analysis (site structure from crawl data)
+- technical:redirect-mapper (old/new URL cataloging)
 
 ### title-meta-optimizer (called by)
 - technical:technical-audit (handoff: fix on-page issues found in audit)
 
 ### redirect-mapper (called by)
 - technical:technical-audit (handoff: build redirect map when cleanup needed)
+- content:cannibalization-audit (handoff: build redirect map for consolidation)
+
+### content-gap (called by)
+- content:content-brief (gap-driven briefs)
+
+### serp-analysis (called by)
+- content:content-brief (SERP research as input)
+
+### cannibalization-audit (called by)
+- content:content-brief (A3 cannibalization risk check)
+- content:keyword-research (flag keyword/URL conflicts)
+
+### keyword-research (feeds into)
+- content:content-brief (keyword targets)
+- content:content-gap (keyword mapping for matching)
+- content:title-meta-optimizer (keyword data per URL)
+- content:internal-linking (keyword → URL for anchor text)
+- content:cannibalization-audit (keyword mapping for overlap detection)
+
+### bulletproof (quality gate for)
+- reporting:monthly-report (verify claims before delivery)
+- reporting:seo-report (verify claims before delivery)
+- reporting:algorithm-update (verify tier classifications)
+
+### unslopify (quality gate for)
+- reporting:monthly-report (clean narrative before delivery)
+- reporting:seo-report (clean narrative before delivery)
+
+### writing-style (applied by)
+- unslopify (anti-AI enforcement)
+- content:title-meta-optimizer (title/description writing)
+- technical:technical-audit (audit narratives)
+- All skills producing human-readable text
 
 ### template-learn (blueprints consumed by)
 - reporting:monthly-report

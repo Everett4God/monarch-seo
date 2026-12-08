@@ -1,3 +1,8 @@
+---
+name: technical-audit
+description: Structured walkthrough of a site's technical SEO health — 10 sections with data-availability gate. Orchestrates crawl data, GSC, PSI, and page-reader into a single prioritized deliverable.
+---
+
 # Technical SEO Audit
 
 Structured walkthrough of a site's technical SEO health. The audit
@@ -492,6 +497,9 @@ When lite mode is active:
 All narrative text follows the `writing-style` skill rules. Findings
 are written straight — no filler, no vague language. "17 pages are
 missing title tags" not "some pages may benefit from title optimization."
+
+**Check style-feedback.md.** The operator's saved writing preferences
+apply to all audit narratives and the executive summary.
 
 ## Source limits
 

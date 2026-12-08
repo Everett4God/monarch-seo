@@ -44,15 +44,21 @@ SKILL_MAP = [
         ("technical/screaming-frog-reader", "Screaming Frog Export Reader"),
         ("technical/technical-audit", "Technical SEO Audit"),
         ("technical/redirect-mapper", "Redirect Mapper"),
+        ("technical/backlink-analysis", "Backlink Analysis"),
+        ("technical/log-file-analysis", "Log File Analysis"),
+        ("technical/hreflang", "International SEO / Hreflang"),
     ]),
     # Content
     ("content", "Content Skills", [
-        ("content/title-meta-optimizer", "Title & Meta Description Optimizer"),
+        ("content/keyword-research", "Keyword Research & Mapping"),
         ("content/serp-analysis", "SERP Analysis"),
+        ("content/competitor-analysis", "Competitor Analysis"),
         ("content/content-brief", "Content Brief"),
         ("content/content-gap", "Content Gap Analysis"),
+        ("content/title-meta-optimizer", "Title & Meta Description Optimizer"),
         ("content/internal-linking", "Internal Linking"),
         ("content/cannibalization-audit", "Cannibalization Audit"),
+        ("content/local-seo", "Local SEO"),
     ]),
     # Reporting
     ("reporting", "Reporting Skills", [

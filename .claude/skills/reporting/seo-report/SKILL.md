@@ -226,3 +226,5 @@ When lite mode is active:
   apply to report narratives.
 - **Blueprint wins.** If a blueprint exists for this report type,
   follow it instead of the built-in structure.
+- **Offer quality gates.** After drafting, offer to run `bulletproof`
+  on claims and `unslopify` on the narrative before delivery.

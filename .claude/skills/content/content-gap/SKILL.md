@@ -295,6 +295,9 @@ No competitor analysis detail. Expand on request.
   differentiates it.
 - **One recommendation per gap.** Not "you could do A or B." Make
   the call.
+- **Offer to build the brief.** For every "new page needed" gap,
+  offer to hand off to `content-brief` to build the writer-ready
+  brief from the research you just did.
 
 ## Rules
 - **Never invent search volume.** Every MSV comes from the tool

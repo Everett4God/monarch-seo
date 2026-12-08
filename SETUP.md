@@ -226,17 +226,25 @@ language using the guide below.
   updates only for what's verified.
 
 ### Content skills
+- **Keyword research** — Build keyword maps from tool exports: cluster keywords, classify
+  intent, assign to URLs, prioritize by volume × feasibility × business value. This feeds
+  content briefs, gap analysis, title optimization, and cannibalization audits.
 - **SERP analysis** — Analyze search results for keywords: classify intent, map SERP
   features, recommend content angles and formats.
+- **Competitor analysis** — Full competitive SEO profile: content pillars, technical health,
+  ranking trajectory, strengths, weaknesses, and where they're vulnerable.
 - **Content briefs** — Build structured briefs for writers: outline, keywords, entities
   to cover, internal links, competitor notes.
 - **Title & meta optimization** — Rewrite page titles and meta descriptions for
   click-through rate, within character limits.
 - **Content gap analysis** — Compare topic coverage against competitors and find
   opportunities.
-- **Internal linking** — Map topical clusters and recommend specific link placements.
-- **Cannibalization audit** — Find pages competing for the same keywords and recommend
-  consolidation.
+- **Internal linking** — Analyze content and find natural insertion points for internal
+  links with specific anchor text and copy edits.
+- **Cannibalization audit** — Find pages competing for the same keywords or delivering
+  the same message, and recommend consolidation.
+- **Local SEO** — Google Business Profile audit, NAP consistency, local landing page
+  analysis, local pack positioning, review strategy.
 
 ### Technical skills
 - **GSC regex builder** — Build regex patterns for filtering in Google Search Console.
@@ -247,6 +255,12 @@ language using the guide below.
 - **Redirect mapping** — Build redirect maps for site migrations from old URLs to new.
 - **Technical audit** — Walk through a structured technical SEO checklist: indexation,
   Core Web Vitals, crawl budget, hreflang, and more.
+- **Backlink analysis** — Analyze link profiles from Ahrefs/SEMrush exports: profile
+  health, link assets, toxic link flags, opportunity identification.
+- **Log file analysis** — Server log analysis for crawl behavior: bot frequency, crawl
+  budget, status codes, crawl waste identification.
+- **Hreflang / International SEO** — Generate, validate, and audit hreflang tags for
+  multilingual/multi-regional sites. Implementation method recommendations.
 
 ### Reporting skills
 - **Report setup** — Give Monarch an existing monthly report and it learns the structure,

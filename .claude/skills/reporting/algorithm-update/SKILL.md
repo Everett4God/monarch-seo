@@ -264,3 +264,5 @@ detailed action plan. Expand on request.
   via template-learn, follow it instead of the built-in structure.
 - **Check style-feedback.md.** Writing preferences apply to all
   narrative sections.
+- **Offer quality gates.** After drafting, offer to run `bulletproof`
+  on the tier classifications and `unslopify` on the narrative.

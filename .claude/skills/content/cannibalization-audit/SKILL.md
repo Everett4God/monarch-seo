@@ -318,7 +318,9 @@ Expand details only on request.
   links competing with it is likely an oversight.
 - **Redirects are permanent decisions.** When recommending a 301,
   flag the permanence: "This redirect should be permanent. The
-  redirected URL loses its individual ranking permanently."
+  redirected URL loses its individual ranking permanently." Hand off
+  to `redirect-mapper` to build the actual redirect map when
+  multiple redirects are recommended.
 - **Template pages are a special case.** Location pages, product
   pages, and service pages built from templates often trigger
   cannibalization signals because the template text is identical.

@@ -106,16 +106,22 @@ will select the right one. Skills are organized by category.
 | `technical:redirect-mapper` | Build redirect maps for migrations |
 | `technical:technical-audit` | Structured technical SEO walkthrough |
 | `technical:screaming-frog-reader` | Ingest SF crawl exports, return prioritized fixes |
+| `technical:backlink-analysis` | Analyze link profiles, identify opportunities and toxic links |
+| `technical:log-file-analysis` | Server log analysis for crawl behavior and budget |
+| `technical:hreflang` | International SEO — hreflang generation, validation, implementation |
 
 ### Content
 | Skill | What it does |
 |---|---|
+| `content:keyword-research` | Build keyword maps — keyword → URL assignment with prioritization |
 | `content:serp-analysis` | Classify intent, map SERP features, recommend content angles |
+| `content:competitor-analysis` | Full competitive SEO profile — content, technical, rankings |
 | `content:content-brief` | Structured brief for writers from a target keyword |
 | `content:title-meta-optimizer` | Batch rewrite titles and meta descriptions |
 | `content:content-gap` | Identify topic gaps vs. competitors |
-| `content:internal-linking` | Topical cluster mapping with link recommendations |
+| `content:internal-linking` | Natural internal link placements in existing content |
 | `content:cannibalization-audit` | Find and resolve keyword overlap between pages |
+| `content:local-seo` | Local SEO audit — GBP, citations, NAP, local pack |
 
 ### Reporting
 | Skill | What it does |

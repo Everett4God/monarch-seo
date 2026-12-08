@@ -169,15 +169,23 @@ separately in the project and won't be lost.
 Type **"monarch help"** in any conversation for the full guide. Quick examples:
 
 ### Content
+- "Build a keyword map for [site/section]"
 - "Analyze the search results for [keyword]"
+- "Tell me everything about [competitor]'s SEO strategy"
 - "Write a content brief for a blog post about [topic]"
 - "Optimize these page titles and meta descriptions: [list]"
 - "What content gaps do we have compared to [competitor]?"
+- "Find internal linking opportunities on these pages"
+- "Check for cannibalization on [keyword group]"
+- "Run a local SEO audit for [business]"
 
 ### Technical
 - "Run a technical audit on [site]"
 - "Generate schema markup for our [page type] page"
 - "Build a redirect map — here are the old URLs and new URLs"
+- "Analyze our backlink profile — here's the Ahrefs export"
+- "Analyze our server logs for crawl behavior"
+- "Generate hreflang tags for our international pages"
 
 ### Reporting
 - "Write this month's SEO report — here are the numbers"

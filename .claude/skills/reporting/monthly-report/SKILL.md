@@ -116,3 +116,7 @@ When lite mode is active:
 - **Attribute changes correctly.** Explain the driver if data supports it.
   If not, say the cause is unclear.
 - **No spin.** A bad month is a bad month. Frame honestly.
+- **Check style-feedback.md.** The operator's saved writing preferences
+  apply to all report narratives. This is the highest-priority style source.
+- **Offer quality gates.** After drafting, offer to run `bulletproof`
+  on claims and `unslopify` on the narrative before delivery.

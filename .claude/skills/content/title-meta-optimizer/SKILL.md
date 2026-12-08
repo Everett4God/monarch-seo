@@ -1,3 +1,8 @@
+---
+name: title-meta-optimizer
+description: Batch rewrite title tags, meta descriptions, and H1s for a set of URLs — grounded in actual page content and keyword research. Outputs an implementation-ready table with before/after and character counts.
+---
+
 # Title & Meta Description Optimizer
 
 Batch rewrite title tags, meta descriptions, and H1s for a set of URLs.

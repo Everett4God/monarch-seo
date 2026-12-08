@@ -218,6 +218,9 @@ Based on what's ranking and what features are present:
 - **Focus on actionable features.** Knowledge panels are interesting
   but rarely actionable. Featured snippets and FAQ rich results are
   actionable. Prioritize accordingly.
+- **Hand off to content-brief.** When the analysis identifies what
+  content format is needed to compete, offer to build the brief via
+  `content-brief` with the SERP research as input.
 
 ## Rules
 - **Never invent ranking data.** Positions come from tool data or
