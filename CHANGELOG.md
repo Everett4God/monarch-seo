@@ -6,6 +6,16 @@ Versions follow [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [1.0.1] - 2026-12-08
+
+### Fixed
+
+- CONNECTORS.md incorrectly claimed Google has first-party MCP servers for
+  Search Console and GA4. Updated to state no official Google MCP exists for
+  either and point to community options.
+
+---
+
 ## [1.0.0] - 2026-12-08
 
 First public release.
@@ -42,4 +52,5 @@ writing-style, unslopify, monarch-help, monarch, monarch-update
 - Monarch house style (gunmetal/teal industrial branding)
 - Website: landing page, setup guide, help page at everett4god.com/monarch-seo/
 
+[1.0.1]: https://github.com/Everett4God/monarch-seo/releases/tag/v1.0.1
 [1.0.0]: https://github.com/Everett4God/monarch-seo/releases/tag/v1.0.0
