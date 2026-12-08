@@ -127,8 +127,6 @@ def condense_skill(text: str, compact: bool = False) -> str:
 
     if compact:
         # Strip "## Output format" sections — these are examples, not rules.
-        # The model follows the process steps; output format is guidance, not
-        # mandatory structure, and accounts for ~30-40% of skill char count.
         text = re.sub(
             r"## Output format\n.*?(?=\n## |\Z)",
             "",
@@ -144,13 +142,28 @@ def condense_skill(text: str, compact: bool = False) -> str:
             flags=re.DOTALL,
         )
 
-        # Strip template code blocks longer than 8 lines (output scaffolds)
-        def _strip_long_blocks(m):
-            lines = m.group(0).split("\n")
-            if len(lines) > 10:
-                return ""
-            return m.group(0)
-        text = re.sub(r"```[\s\S]*?```", _strip_long_blocks, text)
+        # Strip "## Trigger" / "## When to use" — the model can infer from
+        # the skill description in the heading
+        text = re.sub(
+            r"## (?:Trigger|When to use)\n.*?(?=\n## |\Z)",
+            "",
+            text,
+            flags=re.DOTALL,
+        )
+
+        # Strip "## Inputs" sections — the model adapts to whatever data
+        # format the user provides; listing accepted formats is guidance
+        # that takes ~1-2K per skill
+        text = re.sub(
+            r"## Inputs\n.*?(?=\n## |\Z)",
+            "",
+            text,
+            flags=re.DOTALL,
+        )
+
+        # Strip ALL code blocks — in compact mode, the process descriptions
+        # and rules carry the behavior; code-block templates are examples
+        text = re.sub(r"```[\s\S]*?```", "", text)
 
         # Strip repeated table rows — keep header + separator + first 2 data rows
         def _truncate_table(m):
