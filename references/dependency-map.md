@@ -128,6 +128,15 @@ and flags them.
 - technical:technical-audit (schema audit section)
 - content:serp-analysis (SERP feature eligibility)
 
+### screaming-frog-reader (called by)
+- technical:technical-audit (crawl data for most audit sections)
+
+### title-meta-optimizer (called by)
+- technical:technical-audit (handoff: fix on-page issues found in audit)
+
+### redirect-mapper (called by)
+- technical:technical-audit (handoff: build redirect map when cleanup needed)
+
 ### template-learn (blueprints consumed by)
 - reporting:monthly-report
 - reporting:seo-news-brief
