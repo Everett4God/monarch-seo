@@ -1,4 +1,4 @@
-# Dependency Map — References → Skills
+# Dependency Map - References → Skills
 
 This file maps which reference files feed which skills. When search-status updates a
 reference file, it reads this map to identify which skills are affected by the change
@@ -7,7 +7,7 @@ and flags them.
 ## How to use
 - When a reference file is updated, check this map for affected skills
 - Flag each affected skill to the operator: "[skill] uses [reference] which was just
-  updated — the skill's output may differ from previous runs"
+  updated - the skill's output may differ from previous runs"
 - When adding a new skill, add its dependencies here
 - When adding a new reference file, add it here with its consumers
 
@@ -114,7 +114,7 @@ and flags them.
 
 ---
 
-## Reverse map — skills that call other skills
+## Reverse map - skills that call other skills
 
 ### page-reader (called by)
 - technical:schema-generator (audit existing schema on live pages)

@@ -39,7 +39,7 @@ self-assessment questions from Google:
 
 ## E-E-A-T (Experience, Expertise, Authoritativeness, Trustworthiness)
 - E-E-A-T is NOT a direct ranking factor or score
-- It comes from Google's Quality Rater Guidelines — used by human evaluators to assess
+- It comes from Google's Quality Rater Guidelines - used by human evaluators to assess
   search quality, which informs algorithm development
 - It describes qualities that correlate with content that ranks well
 - Google does not assign an E-E-A-T score to pages

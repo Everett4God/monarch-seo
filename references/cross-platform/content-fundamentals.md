@@ -6,8 +6,8 @@ documentation. Each citation names the platform and source.
 
 ## Original, high-quality content
 All platforms prefer original content over republished or aggregated material.
-- **Google:** "Create helpful, reliable, people-first content" — Google Search Essentials
-- **Bing:** Originality is a named quality signal; first-hand reporting preferred — Bing
+- **Google:** "Create helpful, reliable, people-first content" - Google Search Essentials
+- **Bing:** Originality is a named quality signal; first-hand reporting preferred - Bing
   Webmaster Guidelines
 - **Note:** "Quality" means different things to different platforms. Google emphasizes
   helpfulness and E-E-A-T concepts. Bing emphasizes authority, completeness, and
@@ -15,9 +15,9 @@ All platforms prefer original content over republished or aggregated material.
 
 ## Accurate, non-deceptive content
 All platforms penalize or demote deceptive content.
-- **Google:** Spam policies cover cloaking, doorway pages, and deceptive content —
+- **Google:** Spam policies cover cloaking, doorway pages, and deceptive content -
   https://developers.google.com/search/docs/essentials/spam-policies
-- **Bing:** Cloaking and misleading content listed under "things to avoid" — Bing
+- **Bing:** Cloaking and misleading content listed under "things to avoid" - Bing
   Webmaster Guidelines
 
 ## Clear authorship and attribution

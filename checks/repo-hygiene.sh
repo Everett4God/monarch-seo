@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# repo-hygiene.sh — scan the monarch-seo repo for client names, agency branding,
+# repo-hygiene.sh - scan the monarch-seo repo for client names, agency branding,
 # and personal data that should not appear in a public release.
 #
 # Run before every push: ./checks/repo-hygiene.sh
@@ -19,7 +19,7 @@ BLOCKED_PATTERNS=(
   "merkle"
   "dentsu"
   "cardinal Path"
-  # Game IP — design is inspired-by only, no direct references
+  # Game IP - design is inspired-by only, no direct references
   "titanfall"
   "respawn"
   "respawn entertainment"
@@ -52,7 +52,7 @@ EMAIL_MATCHES=$(cd "$REPO_ROOT" && echo "$FILES" | xargs grep -ilE '[a-zA-Z0-9._
 if [ -n "$EMAIL_MATCHES" ]; then
   echo "WARN: Possible email addresses found in:"
   echo "$EMAIL_MATCHES" | sed 's/^/  /'
-  echo "  (Review these — example emails like user@example.com are fine)"
+  echo "  (Review these - example emails like user@example.com are fine)"
   echo ""
 fi
 

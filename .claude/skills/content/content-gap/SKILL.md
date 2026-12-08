@@ -14,7 +14,7 @@ prescribes the fix.
 
 ## Trigger
 
-- "Here's a content gap export — what should we do?"
+- "Here's a content gap export - what should we do?"
 - "What content are we missing compared to [competitor]?"
 - "Content gap analysis for [site] vs [competitors]"
 - "Where are the keyword opportunities we're not covering?"
@@ -28,9 +28,9 @@ prescribes the fix.
   if not ranking).
 
 **Strongly recommended:**
-- Screaming Frog crawl export or sitemap of your site — needed to
+- Screaming Frog crawl export or sitemap of your site - needed to
   match gaps against existing pages
-- GSC export — shows what your pages actually rank for vs. what the
+- GSC export - shows what your pages actually rank for vs. what the
   tool reports
 
 **Optional:**
@@ -47,13 +47,13 @@ prescribes the fix.
 
 Tool exports are noisy. Before analysis:
 - Remove keywords with zero or very low search volume (operator sets
-  the threshold — default: exclude <10 MSV unless high commercial
+  the threshold - default: exclude <10 MSV unless high commercial
   intent)
 - Remove branded competitor terms (you can't rank for their brand)
 - Remove keywords you already rank for in positions 1-10 (not a gap
-  — you're already there, unless position is declining)
+  - you're already there, unless position is declining)
 - Deduplicate near-identical keywords ("seo audit" / "seo audits" /
-  "seo site audit") — group them, keep the highest-volume variant
+  "seo site audit") - group them, keep the highest-volume variant
   as the representative, sum the group volume
 - Note how many keywords were in the raw export vs. after cleaning
 
@@ -69,10 +69,10 @@ Cluster the remaining keywords into topic groups based on:
 - Shared root terms (all keywords containing "technical seo")
 - Shared intent (all keywords asking "how to [X]")
 - Shared competitor page (keywords where the same competitor URL
-  ranks — that page covers a topic you don't have)
+  ranks - that page covers a topic you don't have)
 
 Each topic group becomes a gap to analyze. Single-keyword groups
-are fine — not everything clusters.
+are fine - not everything clusters.
 
 ```
 | Topic group | Keywords | Total MSV | Top keyword | Competitor page(s) |
@@ -112,9 +112,9 @@ For each topic group:
 ```
 | Topic group | Your page | Status |
 |---|---|---|
-| [topic] | [url] | Exists — position [n] or not ranking |
+| [topic] | [url] | Exists - position [n] or not ranking |
 | [topic] | none | No coverage |
-| [topic] | [url] | Exists — wrong intent (page is [X], query is [Y]) |
+| [topic] | [url] | Exists - wrong intent (page is [X], query is [Y]) |
 ```
 
 **Part A output:**
@@ -134,7 +134,7 @@ Done.
 
 ---
 
-### Part B: Diagnose the gaps (reasoning — per topic group)
+### Part B: Diagnose the gaps (reasoning - per topic group)
 
 For each actionable topic group, determine *why* the gap exists and
 *what to do about it*. This requires reading competitor content and
@@ -147,11 +147,11 @@ page-reader to extract:
 - Content type (blog post, service page, tool page, guide, landing
   page, comparison page, resource hub)
 - Content depth (word count, number of sections, detail level)
-- Content structure (H2/H3 outline — what subtopics do they cover?)
+- Content structure (H2/H3 outline - what subtopics do they cover?)
 - Unique elements (calculator, interactive tool, data table,
   downloadable resource, video, original research)
 - Internal linking (do they link to related content extensively?)
-- Schema markup (FAQ, HowTo, Article — rich result eligibility)
+- Schema markup (FAQ, HowTo, Article - rich result eligibility)
 
 Don't describe the page design. Extract what makes it rank.
 
@@ -177,17 +177,17 @@ When: No existing page covers this topic.
 Recommendation: Create [content type] targeting [keywords].
   Include: [subtopics the competitors cover]
   Differentiate with: [angle or depth not in competitor content]
-  Estimated effort: [Low — short post / Medium — full guide /
-  High — research piece or tool]
+  Estimated effort: [Low - short post / Medium - full guide /
+  High - research piece or tool]
 
-**Gap type: Existing page — content depth**
+**Gap type: Existing page - content depth**
 When: Your page exists but is thinner than competitors.
 Recommendation: Expand [URL] to cover [missing subtopics].
   Add: [specific sections/content the competitors have]
   Current word count: [n] → Target: [n] (based on competitor avg)
   Estimated effort: [Low/Medium/High]
 
-**Gap type: Existing page — intent mismatch**
+**Gap type: Existing page - intent mismatch**
 When: Your page exists but serves a different intent than the query.
 Recommendation: Either rewrite [URL] to match [intent], or create
   a new [content type] for the [intent] and keep [URL] for its
@@ -196,7 +196,7 @@ Recommendation: Either rewrite [URL] to match [intent], or create
   Your page serves: [intent] with [content type]
   Estimated effort: [Medium/High]
 
-**Gap type: Existing page — structural disadvantage**
+**Gap type: Existing page - structural disadvantage**
 When: Content depth is comparable but competitors have advantages
 in schema, internal linking, media, or interactive elements.
 Recommendation: Add [specific structural elements] to [URL].
@@ -228,7 +228,7 @@ Recommendation: Skip. Revisit in [timeframe] if [condition].
 
 ---
 
-### Priority 1: [topic group name] — [total MSV]
+### Priority 1: [topic group name] - [total MSV]
 
 **Gap type:** [classification]
 **Keywords:** [top 3-5 by volume, each with MSV]
@@ -240,13 +240,13 @@ Recommendation: Skip. Revisit in [timeframe] if [condition].
 [3-5 bullets: content type, depth, structure, unique elements]
 
 **What you're missing:**
-[Specific — not "better content" but "a comparison table of the
+[Specific - not "better content" but "a comparison table of the
 top 5 tools with pricing, which their page has in section 3"]
 
 **Recommendation:**
 [Specific action with estimated effort]
 
-**Quick win?** [yes — can be done this week / no — needs planning]
+**Quick win?** [yes - can be done this week / no - needs planning]
 
 ---
 
@@ -273,7 +273,7 @@ top 5 tools with pricing, which their page has in section 3"]
 
 | # | Topic | MSV | Gap type | Your page | Action | Effort |
 |---|---|---|---|---|---|---|
-| 1 | [topic] | [n] | New page | — | Create [type] | Med |
+| 1 | [topic] | [n] | New page | - | Create [type] | Med |
 | 2 | [topic] | [n] | Thin content | [url] | Expand: [what] | Low |
 ```
 

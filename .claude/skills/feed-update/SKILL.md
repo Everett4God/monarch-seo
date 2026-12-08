@@ -8,7 +8,7 @@ description: Analyze a provided article or news item and propose reference file 
 ## Trigger
 When the user provides an article, blog post, announcement, or news item and wants
 Monarch to evaluate it for reference file updates. This is the manual counterpart to the
-Monday weekly review — same evidence standards, applied to a single piece of content.
+Monday weekly review - same evidence standards, applied to a single piece of content.
 
 ## Inputs
 - An article (URL, pasted text, or uploaded document)
@@ -114,5 +114,5 @@ Action column.
   special treatment because the user provided it.
 - **Never upgrade a tier based on enthusiasm.** Evidence determines tier.
 - **Flag misrepresentation.** "Google confirmed X" when the source says
-  otherwise — say so clearly.
+  otherwise - say so clearly.
 - **Log the review.** Entry in `references/changelog/article-reviews.md`.

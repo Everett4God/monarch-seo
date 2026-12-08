@@ -1,4 +1,4 @@
-# References — Best Practices & Standards
+# References - Best Practices & Standards
 
 This directory contains the best practice reference files that Monarch's skills read from.
 They are the source of truth for what "best practice" means in any given context.
@@ -23,35 +23,35 @@ When making a recommendation:
 ### `google/`
 Sourced from Google Search Central, Google's official blog posts, confirmed Google
 employee statements, and Google's developer documentation.
-- `search-essentials.md` — Google Search Essentials (formerly Webmaster Guidelines)
-- `technical-seo.md` — Crawling, indexing, rendering, Core Web Vitals, page experience
-- `content-quality.md` — Helpful content, E-E-A-T alignment, quality guidelines
-- `on-page.md` — Titles, metas, headings, images, internal links
-- `structured-data.md` — Schema markup, rich result requirements, testing
-- `serp-features.md` — Featured snippets, PAA, knowledge panels, AI Overviews
-- `search-console.md` — GSC-specific best practices, data interpretation, reporting
+- `search-essentials.md` - Google Search Essentials (formerly Webmaster Guidelines)
+- `technical-seo.md` - Crawling, indexing, rendering, Core Web Vitals, page experience
+- `content-quality.md` - Helpful content, E-E-A-T alignment, quality guidelines
+- `on-page.md` - Titles, metas, headings, images, internal links
+- `structured-data.md` - Schema markup, rich result requirements, testing
+- `serp-features.md` - Featured snippets, PAA, knowledge panels, AI Overviews
+- `search-console.md` - GSC-specific best practices, data interpretation, reporting
 
 ### `bing/`
 Sourced from Bing Webmaster documentation, Microsoft's official guidance, and confirmed
 Bing team statements.
-- `webmaster-guidelines.md` — Bing's own webmaster guidelines
-- `indexing.md` — Bing-specific crawling, indexing, and submission
-- `content.md` — Bing's content quality signals and preferences
-- `structured-data.md` — Bing's supported markup and rich result types
+- `webmaster-guidelines.md` - Bing's own webmaster guidelines
+- `indexing.md` - Bing-specific crawling, indexing, and submission
+- `content.md` - Bing's content quality signals and preferences
+- `structured-data.md` - Bing's supported markup and rich result types
 
 ### `ai-search/`
 Sourced from each AI search product's own documentation and confirmed statements. Each
 file names its platform.
-- `chatgpt-search.md` — ChatGPT/SearchGPT optimization guidance from OpenAI
-- `perplexity.md` — Perplexity-specific guidance
-- `google-aio.md` — Google AI Overviews specifically (separate from traditional Search)
-- `bing-copilot.md` — Bing Copilot / AI-generated answers
+- `chatgpt-search.md` - ChatGPT/SearchGPT optimization guidance from OpenAI
+- `perplexity.md` - Perplexity-specific guidance
+- `google-aio.md` - Google AI Overviews specifically (separate from traditional Search)
+- `bing-copilot.md` - Bing Copilot / AI-generated answers
 
 ### `cross-platform/`
 Standards that multiple platforms have **independently confirmed** in their own
 documentation. Each entry cites every platform's source separately.
-- `technical-fundamentals.md` — Core technical standards confirmed across platforms
-- `content-fundamentals.md` — Content quality principles confirmed across platforms
+- `technical-fundamentals.md` - Core technical standards confirmed across platforms
+- `content-fundamentals.md` - Content quality principles confirmed across platforms
 
 ## Maintenance
 

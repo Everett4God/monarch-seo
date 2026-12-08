@@ -1,6 +1,6 @@
 ---
 name: seo-report
-description: Ad-hoc SEO performance narrative from raw data — no blueprint required. Operator provides numbers, gets a structured analysis back. For one-off reports, QBRs, stakeholder updates, or any performance story outside the monthly report cycle.
+description: Ad-hoc SEO performance narrative from raw data - no blueprint required. Operator provides numbers, gets a structured analysis back. For one-off reports, QBRs, stakeholder updates, or any performance story outside the monthly report cycle.
 ---
 
 # SEO Report
@@ -9,9 +9,9 @@ description: Ad-hoc SEO performance narrative from raw data — no blueprint req
 
 When the operator needs a performance narrative from raw data and it's
 NOT the monthly report cycle. This is the ad-hoc counterpart to
-`monthly-report` — no blueprint required, no recurring schedule.
+`monthly-report` - no blueprint required, no recurring schedule.
 
-- "Here are the numbers — write up the performance story"
+- "Here are the numbers - write up the performance story"
 - "Put together a report from this data"
 - "I need a QBR deck from these metrics"
 - "Summarize this quarter's SEO performance"
@@ -50,14 +50,14 @@ the monthly blueprint, it's a one-off, or no blueprint exists yet.
 | Technical changes made | Activity context | Operator |
 
 The operator provides whatever they have. The skill works with
-incomplete data — it just notes what's missing.
+incomplete data - it just notes what's missing.
 
 ## Process
 
 ### 1. Identify what data is provided
 
 Scan the input. For each data type above, mark:
-- **Provided:** [data type] — [date range] — [source]
+- **Provided:** [data type] - [date range] - [source]
 - **Not provided:** [data type]
 
 Don't ask for missing data unless the operator said "full report" or
@@ -88,10 +88,10 @@ Before writing, check:
 
 ### 4. Build the narrative
 
-**Structure (built-in — blueprint overrides this):**
+**Structure (built-in - blueprint overrides this):**
 
 ```
-## [Report title — descriptive, not generic]
+## [Report title - descriptive, not generic]
 
 **Period:** [date range]
 **Data sources:** [list each source and date range]
@@ -107,7 +107,7 @@ Before writing, check:
 |---|---|---|---|---|
 | [metric] | [value] | [value] | [+/- value or %] | [↑ improved / ↓ declined / → flat] |
 
-### [Section per data theme — name after the content, not "Section 1"]
+### [Section per data theme - name after the content, not "Section 1"]
 
 [For each theme: what the data shows → why it matters → what to do.
  Each theme gets one section. Typical themes:]
@@ -141,13 +141,13 @@ Before writing, check:
 ### 5. Apply the right framing
 
 **For positive periods:** Lead with the wins. Quantify the impact.
-Connect improvements to actions taken. Don't over-celebrate — state
+Connect improvements to actions taken. Don't over-celebrate - state
 what happened, credit the work, move to what's next.
 
 **For negative periods:** Lead with what happened, then why, then what
 to do. No spin. "Organic traffic declined 18% month-over-month" not
 "we saw some softening in organic metrics." Name the cause if the
-data supports it. If the cause is unclear, say so — don't speculate.
+data supports it. If the cause is unclear, say so - don't speculate.
 
 **For mixed periods:** Lead with the most significant finding (positive
 or negative). Don't bury bad news behind good news.
@@ -156,7 +156,7 @@ or negative). Don't bury bad news behind good news.
 
 When building period-over-period comparisons:
 - **State the comparison explicitly.** "November vs. October" or
-  "Q3 2026 vs. Q3 2025" — never assume the reader knows the baseline.
+  "Q3 2026 vs. Q3 2025" - never assume the reader knows the baseline.
 - **Use consistent comparison periods.** Don't compare MoM for traffic
   and YoY for rankings in the same report without flagging it.
 - **Account for seasonality.** If the business is seasonal, YoY
@@ -194,7 +194,7 @@ When lite mode is active:
 - [theme]: [one-line finding with number]
 
 **Concerns:**
-- [issue] — [number]
+- [issue] - [number]
 ```
 
 ## Execution rules

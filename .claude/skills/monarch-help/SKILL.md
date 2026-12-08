@@ -26,10 +26,10 @@ Use this when they ask generally:
 Here's what I can help with:
 
 **Content & keywords**
-- Analyze search results for any keyword — I'll tell you what's ranking, why, and how to compete
-- Write content briefs for your writers — outlines, keywords to target, what to cover
+- Analyze search results for any keyword - I'll tell you what's ranking, why, and how to compete
+- Write content briefs for your writers - outlines, keywords to target, what to cover
 - Optimize page titles and meta descriptions to get more clicks
-- Find content gaps — topics your competitors rank for that you don't
+- Find content gaps - topics your competitors rank for that you don't
 - Recommend internal links between your pages
 - Check if any of your pages are competing against each other for the same keyword
 
@@ -40,7 +40,7 @@ Here's what I can help with:
 
 **Reporting**
 - Write your monthly or quarterly SEO report from raw numbers
-- Break down Google algorithm updates — what actually changed vs. what people are guessing
+- Break down Google algorithm updates - what actually changed vs. what people are guessing
 
 **Data**
 - Organize exports from your SEO tools (Search Console, GA4, Ahrefs, Semrush, etc.)
@@ -49,12 +49,12 @@ Here's what I can help with:
 commands. For example:
 - "Analyze the search results for 'best project management software'"
 - "Write a content brief for a blog post about remote team productivity"
-- "Here are our page titles — can you optimize them?"
+- "Here are our page titles - can you optimize them?"
 - "What happened with the latest Google update?"
 
 **Tips:**
 - The more context you give me, the better my output. Paste in data, URLs, keyword lists
-  — whatever you have.
+  - whatever you have.
 - I'll always tell you what's confirmed fact vs. what's my analysis or industry speculation.
 - I won't make up numbers. If I don't have data, I'll say so.
 - Everything I produce is meant to be copy-paste ready.

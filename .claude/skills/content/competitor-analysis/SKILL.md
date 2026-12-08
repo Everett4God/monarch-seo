@@ -1,6 +1,6 @@
 ---
 name: competitor-analysis
-description: Full competitive SEO profile of one or more competitors — content strategy, technical health, ranking footprint, strengths, weaknesses, and actionable opportunities for your site. The standalone "tell me everything about this competitor" skill.
+description: Full competitive SEO profile of one or more competitors - content strategy, technical health, ranking footprint, strengths, weaknesses, and actionable opportunities for your site. The standalone "tell me everything about this competitor" skill.
 ---
 
 # Competitor Analysis
@@ -10,7 +10,7 @@ do it, where they're strong, where they're vulnerable, and what that
 means for your strategy.
 
 Content-gap covers keyword overlap. Serp-analysis covers SERP-level
-competition. This skill covers the full picture — the competitor as
+competition. This skill covers the full picture - the competitor as
 an organization with an SEO strategy you can read and exploit.
 
 ## Trigger
@@ -33,7 +33,7 @@ an organization with an SEO strategy you can read and exploit.
 
 **Optional:**
 - Screaming Frog crawl of competitor site (deeper technical view)
-- Backlink export (Ahrefs/SEMrush — link profile detail)
+- Backlink export (Ahrefs/SEMrush - link profile detail)
 - Historical visibility data (shows trajectory, not just snapshot)
 - Business context ("they're our main competitor in [segment]")
 
@@ -49,7 +49,7 @@ From crawl data, sitemap, or live inspection via page-reader:
 | Dimension | Finding |
 |---|---|
 | Domain age | [if available from tool data] |
-| URL structure | [flat / hierarchical / mixed — describe the pattern] |
+| URL structure | [flat / hierarchical / mixed - describe the pattern] |
 | Main sections | [list top-level paths: /blog/, /services/, /products/, etc.] |
 | Estimated page count | [from sitemap or crawl] |
 | Content types | [blog posts, guides, tools, landing pages, case studies, etc.] |
@@ -93,13 +93,13 @@ From page-reader spot checks (3-5 key pages) or crawl data:
 ```
 | Signal | Finding |
 |---|---|
-| Page speed | [fast / average / slow — from PSI if available] |
+| Page speed | [fast / average / slow - from PSI if available] |
 | Mobile experience | [responsive / separate mobile / issues] |
 | Schema markup | [types used: Article, FAQ, HowTo, Product, etc.] |
 | Core Web Vitals | [pass / fail / unknown] |
 | HTTPS | [yes / no] |
 | Canonical setup | [self-referencing / issues] |
-| Internal linking | [dense / sparse — from crawl if available] |
+| Internal linking | [dense / sparse - from crawl if available] |
 | Indexation signals | [robots.txt, noindex patterns, sitemap quality] |
 ```
 
@@ -136,9 +136,9 @@ From the content inventory and ranking data, determine:
 
 ```
 Content pillars:
-1. [topic] — [n] pages, [n] ranking keywords, [authority level]
-2. [topic] — [n] pages, [n] ranking keywords, [authority level]
-3. [topic] — [n] pages, [n] ranking keywords, [authority level]
+1. [topic] - [n] pages, [n] ranking keywords, [authority level]
+2. [topic] - [n] pages, [n] ranking keywords, [authority level]
+3. [topic] - [n] pages, [n] ranking keywords, [authority level]
 ```
 
 **B2. Strengths and weaknesses**
@@ -179,19 +179,19 @@ If your site data is provided, compare directly:
 Based on the analysis, identify specific opportunities:
 
 ```
-1. [opportunity] — They rank for [keyword cluster] with [content
+1. [opportunity] - They rank for [keyword cluster] with [content
    type]. Your site has [stronger/weaker/no] coverage. Action:
    [specific recommendation].
 
-2. [opportunity] — Their [page/section] is [weak because X]. You
+2. [opportunity] - Their [page/section] is [weak because X]. You
    can outcompete by [specific action].
 
-3. [opportunity] — They neglect [topic/format]. This is an
+3. [opportunity] - They neglect [topic/format]. This is an
    uncontested space you can own with [action].
 ```
 
 Opportunities must be actionable. "Write better content" is not an
-opportunity. "Their comparison guides lack pricing data — build
+opportunity. "Their comparison guides lack pricing data - build
 comparison pages with real pricing and win the commercial intent
 keywords" is.
 
@@ -231,7 +231,7 @@ keywords" is.
 [B2 weaknesses with evidence]
 
 ### Head-to-head comparison
-[B3 comparison table — if your data was provided]
+[B3 comparison table - if your data was provided]
 
 ### Opportunities
 [B4 prioritized opportunity list]

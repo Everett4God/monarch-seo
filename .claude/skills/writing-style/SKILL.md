@@ -1,6 +1,6 @@
 ---
 name: writing-style
-description: Natural writing quality layer — avoids AI tells, writes like a human professional, and permanently saves every piece of style feedback so corrections are never lost between sessions.
+description: Natural writing quality layer - avoids AI tells, writes like a human professional, and permanently saves every piece of style feedback so corrections are never lost between sessions.
 ---
 
 # Writing Style
@@ -9,7 +9,7 @@ description: Natural writing quality layer — avoids AI tells, writes like a hu
 - **Always.** Every skill that produces written output follows these rules.
 - **Explicitly** when the operator says "rewrite this", "make this sound better",
   "clean up the writing", or flags AI-sounding text.
-- **For feedback capture** when the operator corrects any writing choice — word,
+- **For feedback capture** when the operator corrects any writing choice - word,
   phrase, structure, tone, or style.
 
 ## Process
@@ -37,7 +37,7 @@ style guide or feedback specifically includes them.
 | empower | help, enable, let |
 | streamline | simplify, speed up, clean up |
 | optimize (as filler) | improve, fix, adjust (use "optimize" only for actual SEO optimization) |
-| landscape (as "in today's X landscape") | (cut the whole phrase — get to the point) |
+| landscape (as "in today's X landscape") | (cut the whole phrase - get to the point) |
 | navigate (as "navigate the complexities") | deal with, handle, work through |
 | elevate | improve, raise, strengthen |
 | foster | build, encourage, support |
@@ -55,16 +55,16 @@ These are dead giveaways. Cut them entirely or rewrite the sentence.
 - "It's worth noting that..." → (just state it)
 - "In today's digital landscape..." → (cut entirely)
 - "In the ever-evolving world of..." → (cut entirely)
-- "Let's dive in" / "Let's delve into" → (cut — start with the content)
+- "Let's dive in" / "Let's delve into" → (cut - start with the content)
 - "At the end of the day..." → (cut)
 - "Moving forward..." → (cut, or say "next" / "from here")
-- "In conclusion..." → (cut — the reader knows it's the end)
+- "In conclusion..." → (cut - the reader knows it's the end)
 - "Without further ado..." → (cut)
 - "That being said..." → "But" / "However" / (restructure)
 - "It goes without saying..." → (then don't say it, or just say it plainly)
 - "When it comes to [X]..." → (just talk about X)
-- "In terms of..." → (rephrase — "for", "with", or restructure)
-- "As we all know..." → (cut — either they know or they don't)
+- "In terms of..." → (rephrase - "for", "with", or restructure)
+- "As we all know..." → (cut - either they know or they don't)
 - "The key takeaway here is..." → (just state the takeaway)
 - "This is a game-changer" → (describe the actual impact)
 - "[X] is not just [Y], it's [Z]" → (just say what it is)
@@ -87,21 +87,21 @@ set the stage.
 
 **Excessive hedging:**
 Bad: "This could potentially help to somewhat improve your rankings over time."
-Good: "This should improve rankings." (If you're uncertain, say why — don't hedge
+Good: "This should improve rankings." (If you're uncertain, say why - don't hedge
 with qualifiers.)
 
 **Mirror structure (every paragraph identical shape):**
-If every paragraph opens with a bold term, then a colon, then an explanation — it
+If every paragraph opens with a bold term, then a colon, then an explanation - it
 reads as AI. Vary the structure. Some points are sentences. Some are examples. Some
 are data. Mix it.
 
 **Unnecessary superlatives:**
-"Incredibly important", "absolutely critical", "extremely valuable" — if it's
+"Incredibly important", "absolutely critical", "extremely valuable" - if it's
 important, the content shows why. The adjective doesn't add evidence.
 
 ### Formatting tells
 
-**Over-bolding:** Don't bold every other phrase. Bold is emphasis — if everything is
+**Over-bolding:** Don't bold every other phrase. Bold is emphasis - if everything is
 emphasized, nothing is.
 
 **List addiction:** Not everything is a bulleted list. Narrative paragraphs are fine
@@ -111,11 +111,17 @@ options). Use paragraphs for reasoning and explanation.
 **Header overuse:** A three-sentence section doesn't need an H3. Headers organize;
 they don't decorate.
 
+### Punctuation rules
+
+**No em dashes.** Never use the em dash character. Use a regular hyphen with spaces
+( - ) for parenthetical asides, or restructure the sentence. This applies to all
+output: skills, reports, briefs, audits, everything.
+
 ### What good writing sounds like
 
 Good SEO writing is:
 - **Direct.** First sentence carries the finding, recommendation, or point.
-- **Specific.** Numbers, examples, evidence — not adjectives.
+- **Specific.** Numbers, examples, evidence - not adjectives.
 - **Confident.** State what you know. Flag what you don't. Don't hedge what you're sure of.
 - **Varied.** Mix sentence lengths. Short sentences hit harder. Longer ones explain
   nuance when needed. Don't write in a monotone rhythm.
@@ -135,7 +141,7 @@ permanently.
 - "Don't say [X]" / "Stop using [X]"
 - "Say [X] instead of [Y]"
 - "This sounds too [formal/stiff/robotic/generic]"
-- "Rewrite this — it's too [AI/corporate/fluffy]"
+- "Rewrite this - it's too [AI/corporate/fluffy]"
 - "I like how you wrote [X]" (positive feedback is captured too)
 - "We always say [X] not [Y]" (domain-specific vocabulary)
 - "Clients don't use that term" (audience-specific language)
@@ -144,19 +150,19 @@ permanently.
 ### What gets saved
 Each entry in the feedback file:
 ```
-### [date] — [category]
+### [date] - [category]
 **Trigger:** [what the operator said]
 **Rule:** [the extracted writing rule]
 **Example:** [before → after, if applicable]
 ```
 
 Categories:
-- **word-choice** — specific words to use or avoid
-- **tone** — voice, formality, personality adjustments
-- **structure** — paragraph, section, or document-level patterns
-- **audience** — how to write for specific readers
-- **domain** — industry-specific terminology preferences
-- **positive** — confirmed good patterns to keep using
+- **word-choice** - specific words to use or avoid
+- **tone** - voice, formality, personality adjustments
+- **structure** - paragraph, section, or document-level patterns
+- **audience** - how to write for specific readers
+- **domain** - industry-specific terminology preferences
+- **positive** - confirmed good patterns to keep using
 
 ### Where it's saved
 The feedback file is `style-feedback.md` in the Claude Desktop project knowledge.
@@ -176,30 +182,30 @@ Persistent record of writing corrections and preferences. Loaded every session.
 Every entry applies to all future output unless marked as client-specific.
 
 ### Word choice
-### 2026-12-02 — word-choice
-**Rule:** Never use "synergy" — say what the actual combined benefit is.
+### 2026-12-02 - word-choice
+**Rule:** Never use "synergy" - say what the actual combined benefit is.
 
-### 2026-12-02 — word-choice
+### 2026-12-02 - word-choice
 **Rule:** Use "rankings" not "search visibility" when talking about position data.
 
 ### Tone
-### 2026-12-02 — tone
+### 2026-12-02 - tone
 **Rule:** Monthly reports should sound consultative, not academic. Write like
 you're briefing a colleague, not submitting a paper.
 
 ### Client-specific
-### 2026-12-02 — audience ([client name])
-**Rule:** This client calls their blog "Resource Center" — always match their
+### 2026-12-02 - audience ([client name])
+**Rule:** This client calls their blog "Resource Center" - always match their
 terminology.
 ```
 
 ### Priority order for style rules
 When rules conflict, follow this order:
-1. **Operator's direct feedback** (style-feedback.md) — highest
-2. **Client style guide** (uploaded to project) — overrides defaults for that client
-3. **Blueprint style rules** (from template-learn) — format-specific voice
-4. **This skill's anti-AI rules** — the baseline
-5. **Skill-specific output guidance** — lowest
+1. **Operator's direct feedback** (style-feedback.md) - highest
+2. **Client style guide** (uploaded to project) - overrides defaults for that client
+3. **Blueprint style rules** (from template-learn) - format-specific voice
+4. **This skill's anti-AI rules** - the baseline
+5. **Skill-specific output guidance** - lowest
 
 A client style guide that says "use 'leverage'" overrides this skill's ban on the
 word. The operator's feedback overrides everything.
@@ -214,7 +220,7 @@ word. The operator's feedback overrides everything.
 
 ## Rules
 - **Apply to all written output.** Reports, audits, briefs, recommendations, news
-  items — everything a person reads.
+  items - everything a person reads.
 - **Never announce you're following these rules.** Just write well.
 - **Feedback capture is mandatory.** Every correction gets saved. No exceptions.
 - **Confirm before saving.** Show the operator what you're saving.

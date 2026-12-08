@@ -1,4 +1,4 @@
-# Screaming Frog Reader — Sample
+# Screaming Frog Reader - Sample
 
 ## Input
 Pasted CSV (Internal All tab excerpt):
@@ -29,45 +29,45 @@ No critical issues found.
 
 ### High priority (3 issues)
 
-#### Missing title — 1 URL
+#### Missing title - 1 URL
 **Impact:** Pages without titles have no click-worthy snippet in search results.
 Google may generate a title, but it's often worse.
 **Examples:**
-- https://freshtrail.example.com/hiking-boots — no title, 1203 words of content
+- https://freshtrail.example.com/hiking-boots - no title, 1203 words of content
 **Fix:** Add a descriptive title tag. Suggested: "Best Hiking Boots for 2027 | FreshTrail Outdoors" (55 chars)
 
-#### Missing meta description — 1 URL
+#### Missing meta description - 1 URL
 **Impact:** Google may pull random text from the page. A written description
 controls the snippet and improves CTR.
 **Examples:**
-- https://freshtrail.example.com/hiking-boots — no meta description
+- https://freshtrail.example.com/hiking-boots - no meta description
 **Fix:** Write a meta description targeting the page's primary keyword. Keep under
 160 characters.
 
-#### Duplicate title/meta description — 1 URL
+#### Duplicate title/meta description - 1 URL
 **Impact:** Identical title and meta description wastes the description slot.
 **Examples:**
-- https://freshtrail.example.com/camping-gear — title and meta are identical:
+- https://freshtrail.example.com/camping-gear - title and meta are identical:
   "Camping Gear - FreshTrail Outdoors"
 **Fix:** Write a unique meta description that expands on the title.
 
 ### Medium priority (2 issues)
 
-#### 302 temporary redirect should be 301 — 1 URL
+#### 302 temporary redirect should be 301 - 1 URL
 **Impact:** 302s don't pass full link equity. If this redirect is permanent, use 301.
 **Examples:**
 - https://freshtrail.example.com/old-sale-2 → (destination not in export)
 **Fix:** Change to 301 if permanent.
 
-#### Missing H1 — 1 URL
+#### Missing H1 - 1 URL
 **Impact:** H1 reinforces the page topic for search engines and accessibility.
 **Examples:**
-- https://freshtrail.example.com/camping-gear — no H1 tag
+- https://freshtrail.example.com/camping-gear - no H1 tag
 **Fix:** Add an H1 that matches the page's primary topic.
 
 ### Low priority (1 issue)
 
-#### 404 page found — 1 URL
+#### 404 page found - 1 URL
 **Impact:** Internal links to 404 pages waste crawl budget and create poor UX.
 **Examples:**
 - https://freshtrail.example.com/discontinued-tent

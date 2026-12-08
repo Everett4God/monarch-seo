@@ -1,13 +1,13 @@
 ---
 name: title-meta-optimizer
-description: Batch rewrite title tags, meta descriptions, and H1s for a set of URLs — grounded in actual page content and keyword research. Outputs an implementation-ready table with before/after and character counts.
+description: Batch rewrite title tags, meta descriptions, and H1s for a set of URLs - grounded in actual page content and keyword research. Outputs an implementation-ready table with before/after and character counts.
 ---
 
 # Title & Meta Description Optimizer
 
 Batch rewrite title tags, meta descriptions, and H1s for a set of URLs.
 Every rewrite is grounded in the page's actual content and keyword
-research — not just keyword data alone.
+research - not just keyword data alone.
 
 Delivered as an Excel workbook (.xlsx). Multiple page types get separate
 tabs.
@@ -23,7 +23,7 @@ suffix rules, keyword placement preferences, or specific problems to fix.
 **Required:**
 - URLs to optimize (list, CSV, pasted table, or crawl export)
 - Keywords assigned to each URL with monthly average search volume
-- Rewrite direction from the operator — what to optimize for, any
+- Rewrite direction from the operator - what to optimize for, any
   constraints, brand naming rules
 
 **Optional:**
@@ -31,7 +31,7 @@ suffix rules, keyword placement preferences, or specific problems to fix.
 - Current titles, descriptions, and H1s (if not provided, the skill
   reads them)
 - Screaming Frog export with existing metadata
-- Page type labels (e.g., "product," "category," "blog") — if not
+- Page type labels (e.g., "product," "category," "blog") - if not
   provided, the skill groups by detected page type
 
 ## Process
@@ -46,7 +46,7 @@ Sources in order:
 ### 2. Read on-page content
 
 For every URL being optimized, read the page content. This is not
-optional — titles, descriptions, and H1s must reflect what the page
+optional - titles, descriptions, and H1s must reflect what the page
 actually says, not just what keywords suggest.
 
 Use `page-reader` to get:
@@ -70,13 +70,13 @@ For each URL, incorporate the assigned keywords and their search volume:
 - If GSC data is also provided, cross-reference: flag any URL where the
   assigned keywords differ significantly from what the page actually
   ranks for (the keyword mapping may need revisiting)
-- Note current position and CTR when available — flag pages where CTR
+- Note current position and CTR when available - flag pages where CTR
   is below expected for their position
 
 ### 4. Apply operator's rewrite direction
 
 The operator's instructions set the rules. Common directions include:
-- Brand suffix format (e.g., "| Brand Name" or "— Brand Name")
+- Brand suffix format (e.g., "| Brand Name" or "- Brand Name")
 - Tone (e.g., "action-oriented," "informational," "commercial")
 - Keyword placement preferences (front-load, natural integration)
 - Specific problems to fix (duplicates, truncation, missing)
@@ -92,7 +92,7 @@ given for a specific aspect, apply these defaults:
 
 **Title tag rules:**
 - **60 characters max.** No exceptions. Count includes spaces.
-- Pixel width varies by character — titles with many wide characters
+- Pixel width varies by character - titles with many wide characters
   (W, M, uppercase) may truncate earlier. Flag any title over 55
   characters that is heavy on wide characters.
 - Must contain the primary keyword
@@ -101,21 +101,21 @@ given for a specific aspect, apply these defaults:
 
 **Meta description rules:**
 - **155 characters max.** Count includes spaces.
-- Must be a truthful summary of the on-page content — no bait, no
+- Must be a truthful summary of the on-page content - no bait, no
   claims the page doesn't support
 - Include the primary keyword naturally (Google bolds matching terms)
 - Include a clear value proposition or specific detail that
   differentiates from competing results
 - Avoid generic filler ("Learn more," "Find out," "Discover")
 - Write complete sentences that make sense if Google truncates
-  mid-description — front-load the most important information
+  mid-description - front-load the most important information
 
 **H1 rules:**
 - Must contain the primary keyword
 - Should align with the title tag's intent but can be longer or more
-  descriptive — the H1 is not constrained to 60 characters
+  descriptive - the H1 is not constrained to 60 characters
 - Must match the page's actual content and user intent
-- One H1 per page — if the page currently has multiple H1s, flag it
+- One H1 per page - if the page currently has multiple H1s, flag it
   in the Notes column
 
 ### 6. Group by page type
@@ -139,7 +139,7 @@ Before reading pages, check for available tools:
 If no connector is available, ask the operator to provide current
 metadata and on-page content, or paste a Screaming Frog export.
 
-## Output format — Excel workbook (.xlsx)
+## Output format - Excel workbook (.xlsx)
 
 Deliver as an Excel file via the Microsoft connector (expected to be
 available). Each tab is a page type.
@@ -147,7 +147,7 @@ available). Each tab is a page type.
 ### Tab naming
 
 Name each tab after the page type: "Product Pages," "Blog Posts,"
-"Category Pages," etc. Keep tab names short — Excel truncates at 31
+"Category Pages," etc. Keep tab names short - Excel truncates at 31
 characters.
 
 ### Columns (same on every tab)
@@ -158,7 +158,7 @@ characters.
 | B: Keywords | All assigned keywords in a single cell, one per line, each formatted as `keyword - X,XXX MSV` (monthly search volume unless otherwise indicated). Use in-cell line breaks (Alt+Enter in Excel). Primary keyword first. |
 | C: Original Meta Title | Current title tag, verbatim |
 | D: Recommended Meta Title | Rewritten title |
-| E: Recommended Meta Title Characters | `=LEN(D2)` formula — not a hardcoded number |
+| E: Recommended Meta Title Characters | `=LEN(D2)` formula - not a hardcoded number |
 | F: Original Meta Description | Current meta description, verbatim |
 | G: Recommended Meta Description | Rewritten description |
 | H: Recommended Meta Description Characters | `=LEN(G2)` formula |
@@ -201,7 +201,7 @@ Add a "Summary" tab as the first tab with:
 ## Character counting
 
 Count every character including spaces. The `=LEN()` formula handles
-this in the workbook, but verify counts before delivery — do not deliver
+this in the workbook, but verify counts before delivery - do not deliver
 a workbook where any recommended title exceeds 60 or description exceeds
 155 characters. If a rewrite lands at exactly 60 or 155, note "at limit"
 in the Notes column.
@@ -218,7 +218,7 @@ URLs on one tab unless there are 3+ distinct page types.
 - **Don't explain character limits.** The operator knows. Just stay
   within them.
 - **Don't explain why a rewrite is better.** The Notes column gets
-  "Changed: [what changed]" — not why title tags matter.
+  "Changed: [what changed]" - not why title tags matter.
 - **One rewrite per URL.** Don't offer alternatives or options unless
   the operator asks.
 - **Fill every column for every row.** No "see above" or "same as
@@ -227,7 +227,7 @@ URLs on one tab unless there are 3+ distinct page types.
 ## Writing quality
 
 All output follows the `writing-style` skill rules. Meta descriptions
-are especially prone to AI-sounding filler — no "comprehensive,"
+are especially prone to AI-sounding filler - no "comprehensive,"
 "elevate," "unlock," "solutions," or any word on the banned list.
 Write like a human editor who has 155 characters to earn a click.
 
@@ -237,6 +237,6 @@ When no live page access is available:
 1. Ask the operator for a Screaming Frog or crawl tool export with
    columns: URL, Title, Meta Description, H1, Word Count
 2. Accept pasted tables, CSV, or uploaded files
-3. Work from what's provided — state "on-page content not verified"
+3. Work from what's provided - state "on-page content not verified"
    in the Notes column for any URL where only the title and description
    were available without page content

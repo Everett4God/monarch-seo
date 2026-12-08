@@ -1,6 +1,6 @@
 ---
 name: technical-audit
-description: Structured walkthrough of a site's technical SEO health — 10 sections with data-availability gate. Orchestrates crawl data, GSC, PSI, and page-reader into a single prioritized deliverable.
+description: Structured walkthrough of a site's technical SEO health - 10 sections with data-availability gate. Orchestrates crawl data, GSC, PSI, and page-reader into a single prioritized deliverable.
 ---
 
 # Technical SEO Audit
@@ -9,7 +9,7 @@ Structured walkthrough of a site's technical SEO health. The audit
 orchestrates data from existing skills and tools, sequences the checks,
 and assembles findings into a single prioritized deliverable.
 
-Designed to walk the operator through the audit step by step — each
+Designed to walk the operator through the audit step by step - each
 section explains what's being checked, why it matters, and what data
 is needed. If the operator is building the audit themselves, Monarch
 acts as a guide. If Monarch has the data and connectors, it runs the
@@ -28,12 +28,12 @@ checks directly.
 - Target site URL (homepage or domain)
 
 **Strongly recommended (the audit is much better with these):**
-- Screaming Frog crawl export (CSV) — the single most useful input
+- Screaming Frog crawl export (CSV) - the single most useful input
 - Google Search Console access or export
 
 **Optional (adds depth to specific sections):**
 - Google Analytics access or export
-- PageSpeed Insights data (or API key — the audit can fetch it)
+- PageSpeed Insights data (or API key - the audit can fetch it)
 - Server access logs (for crawl analysis)
 - Previous audit findings (to track what's been fixed)
 
@@ -47,13 +47,13 @@ The audit runs through 10 sections in order. Each section:
 5. Moves to the next section
 
 If data for a section isn't available, the audit notes it as
-"Not assessed — [data source] not available" and moves on. A partial
+"Not assessed - [data source] not available" and moves on. A partial
 audit is better than no audit.
 
 ## Data-availability gate
 
 Before starting any section, determine what data is available. This
-gate controls which sections run and which are skipped — the model
+gate controls which sections run and which are skipped - the model
 does not need to figure this out per-section.
 
 **Step 1: Check what's available**
@@ -65,7 +65,7 @@ does not need to figure this out per-section.
 | GSC access | GSC MCP tools or export provided | Tool detection or upload |
 | PSI API | API key in env or operator provides | Check env vars |
 | CrUX API | API key in env or operator provides | Check env vars |
-| Playwright | Bundled — always available | Tool detection |
+| Playwright | Bundled - always available | Tool detection |
 | page-reader | Always available (uses Playwright) | Skill is built-in |
 
 **Step 2: Map data to sections**
@@ -85,23 +85,23 @@ page-reader             |     |     | ✓*  |     | ✓   |     |     | ✓   | 
 ```
 
 `✓` = primary data source for that section
-`✓*` = partial — can run some checks but not all
+`✓*` = partial - can run some checks but not all
 
 **Step 3: Tell the operator what's available**
 
 Present one checklist:
 ```
 Available: [list with checkmarks]
-Missing: [list — with one-line export instructions per item]
+Missing: [list - with one-line export instructions per item]
 
 Sections I can run: [list section numbers and names]
-Sections skipped (no data): [list — one line each with what's needed]
+Sections skipped (no data): [list - one line each with what's needed]
 ```
 
 **Step 4: Run available sections only**
 
 Skip sections with no data source. Don't apologize. Don't explain what
-would be possible with more data. Just note "Not assessed — [source]
+would be possible with more data. Just note "Not assessed - [source]
 not available" in the output and move to the next available section.
 
 If only Playwright is available (no SF, no GSC, no PSI): the audit
@@ -122,7 +122,7 @@ robots.txt file, XML sitemap(s)
 
 | Check | How | Severity if failing |
 |---|---|---|
-| Robots.txt accessible | Fetch /robots.txt — 200 response | Critical |
+| Robots.txt accessible | Fetch /robots.txt - 200 response | Critical |
 | Robots.txt not blocking important pages | Parse rules, cross-reference with sitemap | Critical |
 | XML sitemap exists and is valid | Fetch sitemap URL(s), validate format | High |
 | Sitemap URLs return 200 | Check status codes of sampled sitemap URLs | High |
@@ -151,10 +151,10 @@ robots.txt file, XML sitemap(s)
 | Noindex on important pages | SF export: pages with noindex that should be indexed | Critical |
 | Missing noindex on thin/utility pages | Pages like /thank-you, /cart, /search that shouldn't be indexed | Medium |
 | Canonical tag audit | SF export: self-referencing canonicals, cross-domain canonicals, missing canonicals | High |
-| Canonical conflicts | Pages where canonical points to a different URL — intentional or error? | High |
+| Canonical conflicts | Pages where canonical points to a different URL - intentional or error? | High |
 | Duplicate content | SF export: duplicate titles, duplicate content (near-duplicate detection) | Medium |
 | URL parameter handling | Check for parameter-based duplicates (?sort=, ?page=, ?filter=) | Medium |
-| Index bloat | Total indexed pages (GSC) vs. expected page count — are junk pages indexed? | Medium |
+| Index bloat | Total indexed pages (GSC) vs. expected page count - are junk pages indexed? | Medium |
 
 **Skills used:** `screaming-frog-reader`, GSC connector or export
 
@@ -172,7 +172,7 @@ navigate it efficiently?
 | Check | How | Severity if failing |
 |---|---|---|
 | Click depth distribution | SF export: how many clicks from homepage to each page | Medium |
-| Pages > 3 clicks deep | List pages requiring 4+ clicks — these get less crawl priority | Medium |
+| Pages > 3 clicks deep | List pages requiring 4+ clicks - these get less crawl priority | Medium |
 | Internal link distribution | Identify pages with very few inbound internal links | Medium |
 | Orphan pages | Pages with zero internal links (found only via sitemap or direct URL) | High |
 | Broken internal links | SF export: internal links returning 4xx/5xx | High |
@@ -202,8 +202,8 @@ thresholds?
 | CLS (Cumulative Layout Shift) | Field data (CrUX) or lab data (PSI). Target: ≤ 0.1 | High |
 | Performance score | PSI Lighthouse score for mobile and desktop | Medium |
 | Top opportunities | PSI: largest savings opportunities (images, JS, CSS) | Medium |
-| Mobile vs. desktop gap | Compare CWV between mobile and desktop — mobile is what Google uses | Medium |
-| Page weight | Total page size — flag pages over 3 MB | Medium |
+| Mobile vs. desktop gap | Compare CWV between mobile and desktop - mobile is what Google uses | Medium |
+| Page weight | Total page size - flag pages over 3 MB | Medium |
 | Image optimization | Oversized images, missing modern formats (WebP/AVIF), missing dimensions | Medium |
 | Render-blocking resources | CSS/JS that blocks initial render | Medium |
 
@@ -234,7 +234,7 @@ Usability report
 | Tap target sizing | Elements too small or too close together on mobile | Medium |
 | Font sizing | Text too small to read without zooming on mobile | Medium |
 | Content parity | Same content served on mobile and desktop (or acceptable differences) | High |
-| Mobile-first indexing | Google uses mobile version — is mobile content complete? | High |
+| Mobile-first indexing | Google uses mobile version - is mobile content complete? | High |
 | Intrusive interstitials | Popups or overlays that block mobile content | Medium |
 
 **Skills used:** `page-reader` (mobile viewport rendering), PSI mobile
@@ -314,7 +314,7 @@ opportunities being captured?
 | Recommended fields present | Google's recommended fields (not required but improve display) | Low |
 | Schema matches page content | Does the markup describe what's actually on the page? | High |
 | Rich result eligibility | Based on schema-registry.md: which types are eligible? | Medium |
-| Deprecated types | Schema types that no longer produce rich results (e.g., FAQ — deprecated May 2026, but schema still valid) | Low |
+| Deprecated types | Schema types that no longer produce rich results (e.g., FAQ - deprecated May 2026, but schema still valid) | Low |
 
 **Skills used:** `schema-generator` (audit mode), `page-reader` (live
 schema extraction), `references/google/schema-registry.md`
@@ -341,7 +341,7 @@ schema extraction), `references/google/schema-registry.md`
 | Internal links to redirects | Links within the site pointing to URLs that redirect | Medium |
 | HTTP → HTTPS redirect method | Should be 301, not 302 | High |
 | www/non-www consistency | One version redirects to the other consistently | Medium |
-| Trailing slash consistency | /page and /page/ — one should redirect to the other | Low |
+| Trailing slash consistency | /page and /page/ - one should redirect to the other | Low |
 
 **Skills used:** `screaming-frog-reader` (redirect data from crawl)
 
@@ -352,11 +352,11 @@ to run `redirect-mapper` to build the redirect map.
 
 ## Section 10: International SEO (if applicable)
 
-**What:** For multi-language or multi-region sites — are hreflang tags
+**What:** For multi-language or multi-region sites - are hreflang tags
 and language targeting set up correctly?
 
 **Skip this section** if the site serves a single language in a single
-region. Note in the audit: "International SEO: Not applicable — single
+region. Note in the audit: "International SEO: Not applicable - single
 language/region site."
 
 **Data needed:** SF crawl export (hreflang data), live page checks
@@ -417,7 +417,7 @@ a companion summary document.
 | Severity | Critical / High / Medium / Low |
 | URL(s) Affected | Specific URLs or "site-wide" |
 | Count | Number of affected URLs |
-| Current State | What it is now (verbatim — exact title, exact status code, exact value) |
+| Current State | What it is now (verbatim - exact title, exact status code, exact value) |
 | Recommendation | What to do, specifically |
 | Impact | Expected benefit of fixing (ranking, crawl efficiency, UX, rich results) |
 | Notes | Additional context, caveats, related issues |
@@ -466,7 +466,7 @@ to run it end-to-end), Monarch acts as a guide:
 5. **Suggest next steps:** After each section, suggest what to look at
    next and whether any findings warrant deeper investigation
 
-This mode makes the audit educational — the operator learns what to
+This mode makes the audit educational - the operator learns what to
 look for, not just what Monarch found.
 
 ## Lite mode
@@ -476,7 +476,7 @@ When lite mode is active:
 - Skip section explanations ("What" and "Why it matters")
 - Deliver the Excel workbook only: All Issues tab + Summary tab
 - Each finding is one row: Issue | Severity | URL(s) | Count | Recommendation
-- No walkthrough mode — data in, findings out
+- No walkthrough mode - data in, findings out
 
 ## Execution rules
 - **Don't explain the audit process.** The operator didn't ask how audits
@@ -484,18 +484,18 @@ When lite mode is active:
 - **Don't explain what each section checks.** The check table says it.
   Skip the narrative wrapper unless walkthrough mode is active.
 - **Report findings as data, not paragraphs.** "17 pages missing title
-  tags" — not "It appears that some pages may benefit from title
+  tags" - not "It appears that some pages may benefit from title
   optimization." Numbers, not hedging.
 - **One row per finding.** Don't combine findings into narrative
   paragraphs. Each issue is a separate row in the output.
-- **State what's missing, then move on.** "Section 4 not assessed — no
+- **State what's missing, then move on.** "Section 4 not assessed - no
   PSI data." One line. Don't apologize or explain what could have been
   done with the data.
 
 ## Writing quality
 
 All narrative text follows the `writing-style` skill rules. Findings
-are written straight — no filler, no vague language. "17 pages are
+are written straight - no filler, no vague language. "17 pages are
 missing title tags" not "some pages may benefit from title optimization."
 
 **Check style-feedback.md.** The operator's saved writing preferences

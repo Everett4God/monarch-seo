@@ -1,6 +1,6 @@
 ---
 name: keyword-research
-description: Build a keyword map from tool exports, GSC data, or seed keywords — cluster by topic, classify intent, assign to URLs, and prioritize. Produces the keyword mapping that content-brief, content-gap, cannibalization-audit, internal-linking, and title-meta-optimizer all consume.
+description: Build a keyword map from tool exports, GSC data, or seed keywords - cluster by topic, classify intent, assign to URLs, and prioritize. Produces the keyword mapping that content-brief, content-gap, cannibalization-audit, internal-linking, and title-meta-optimizer all consume.
 ---
 
 # Keyword Research & Mapping
@@ -17,7 +17,7 @@ This skill produces the input. The others consume it.
 - "What keywords should we target?"
 - "Map these keywords to our pages"
 - "Keyword research for [topic/product/service]"
-- "Here's our SEMrush export — build the map"
+- "Here's our SEMrush export - build the map"
 - Any time a skill asks for a keyword mapping and none exists
 
 ## Inputs
@@ -25,15 +25,15 @@ This skill produces the input. The others consume it.
 **Required (at least one):**
 - Keyword export from SEMrush, Ahrefs, or similar (CSV/XLSX/pasted)
 - GSC query data (Performance → Export)
-- Seed keyword list (manual — operator provides topics or terms)
+- Seed keyword list (manual - operator provides topics or terms)
 
 **Strongly recommended:**
 - Site crawl or sitemap (needed to match keywords to existing URLs)
-- Current ranking data (GSC positions or rank tracker export — shows
+- Current ranking data (GSC positions or rank tracker export - shows
   where you already rank)
 
 **Optional:**
-- Competitor keyword data (SEMrush/Ahrefs — shows what competitors
+- Competitor keyword data (SEMrush/Ahrefs - shows what competitors
   rank for that you don't)
 - Business priority context ("we care most about [product category]")
 - Existing keyword mapping (to update rather than build from scratch)
@@ -68,7 +68,7 @@ Group keywords into topic clusters:
 - **Root term grouping:** Keywords sharing a root (e.g., "seo audit",
   "seo audit checklist", "seo audit tools", "how to do an seo audit")
 - **SERP overlap grouping:** Keywords where the same URLs rank in top
-  10 for multiple terms (from tool data — these are the same topic in
+  10 for multiple terms (from tool data - these are the same topic in
   Google's view)
 - **Intent grouping:** Keywords asking the same question differently
   ("best seo tools" / "top seo software" / "seo tool comparison")
@@ -79,7 +79,7 @@ Group keywords into topic clusters:
 | [name] | [n] | [sum] | [highest-vol keyword] | [info/commercial/transactional] |
 ```
 
-Single-keyword clusters are fine — not everything groups.
+Single-keyword clusters are fine - not everything groups.
 
 **A3. Classify intent per cluster**
 
@@ -122,7 +122,7 @@ For each cluster:
 | Cluster | Existing URL | Current position | Status |
 |---|---|---|---|
 | [topic] | [url] | [pos or "not ranking"] | Mapped |
-| [topic] | — | — | Gap — no page |
+| [topic] | - | - | Gap - no page |
 | [topic] | [url A], [url B] | [pos], [pos] | Cannibalization risk |
 ```
 
@@ -240,7 +240,7 @@ This list feeds directly into `content-gap` and `content-brief`.
 
 | Cluster | MSV | URL | Position | Priority |
 |---|---|---|---|---|
-| [topic] | [n] | [url or "GAP"] | [pos or —] | [P1/P2/P3] |
+| [topic] | [n] | [url or "GAP"] | [pos or -] | [P1/P2/P3] |
 ```
 
 No supporting keywords, no cannibalization detail. Expand on request.
@@ -251,7 +251,7 @@ No supporting keywords, no cannibalization detail. Expand on request.
 - **Don't analyze every keyword individually.** Cluster first. 500
   keywords become 30-50 clusters.
 - **Don't assign keywords without checking the page.** A URL match by
-  title isn't enough — the page's intent must match the cluster's
+  title isn't enough - the page's intent must match the cluster's
   intent.
 - **One recommendation per cluster.** Don't present multiple URL
   options. Make the call.
@@ -272,7 +272,7 @@ No supporting keywords, no cannibalization detail. Expand on request.
   post. Flag the mismatch.
 - **Existing rankings matter.** A page already ranking at position
   12 for a keyword is a better assignment target than a page not
-  ranking at all — it's closer to results.
+  ranking at all - it's closer to results.
 - **Business context overrides raw MSV.** A 500-MSV transactional
   keyword that matches the client's core service outprioritizes a
   5,000-MSV informational keyword with no conversion path.

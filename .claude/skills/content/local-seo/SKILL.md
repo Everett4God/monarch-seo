@@ -1,11 +1,11 @@
 ---
 name: local-seo
-description: Local SEO audit and optimization — Google Business Profile completeness, NAP consistency, local landing pages, local pack analysis, review strategy, and citation priorities. For businesses with a physical presence.
+description: Local SEO audit and optimization - Google Business Profile completeness, NAP consistency, local landing pages, local pack analysis, review strategy, and citation priorities. For businesses with a physical presence.
 ---
 
 # Local SEO
 
-Audit and optimize local search presence — Google Business Profile,
+Audit and optimize local search presence - Google Business Profile,
 citations, local landing pages, reviews, and local pack positioning.
 For any business that serves customers in a specific geographic area.
 
@@ -78,7 +78,7 @@ If citation data is provided, check each source:
 ```
 | Source | Name match? | Address match? | Phone match? | URL match? | Issue |
 |---|---|---|---|---|---|
-| Website | [✓/✗] | [✓/✗] | [✓/✗] | — | [specific mismatch] |
+| Website | [✓/✗] | [✓/✗] | [✓/✗] | - | [specific mismatch] |
 | GBP | [✓/✗] | [✓/✗] | [✓/✗] | [✓/✗] | [specific mismatch] |
 | Yelp | [✓/✗] | [✓/✗] | [✓/✗] | [✓/✗] | [specific mismatch] |
 | Facebook | [✓/✗] | [✓/✗] | [✓/✗] | [✓/✗] | [specific mismatch] |
@@ -104,9 +104,9 @@ For each location-specific page, use page-reader to check:
 | Local keywords in title | [✓/✗] | [natural inclusion?] |
 | Local keywords in H1 | [✓/✗] | [natural?] |
 | Local content (not template) | [✓/✗] | [unique to this location?] |
-| Directions / service area text | [✓/✗] | — |
-| Local reviews / testimonials | [✓/✗] | — |
-| Click-to-call on mobile | [✓/✗] | — |
+| Directions / service area text | [✓/✗] | - |
+| Local reviews / testimonials | [✓/✗] | - |
+| Click-to-call on mobile | [✓/✗] | - |
 | Page speed (mobile) | [✓/✗] | [CWV passing?] |
 ```
 
@@ -146,7 +146,7 @@ the service area, category matches the query.)
 - Response quality: [personalized / template / absent]
 
 **Recommendations:**
-- [specific — "respond to all 23 unresponded reviews, prioritizing
+- [specific - "respond to all 23 unresponded reviews, prioritizing
   the 4 negative ones"]
 - [specific]
 ```
@@ -202,7 +202,7 @@ If competitor data is provided:
 **Full mode:**
 
 ```
-## Local SEO Audit: [business name] — [location]
+## Local SEO Audit: [business name] - [location]
 
 **Data sources:** [list]
 
@@ -233,9 +233,9 @@ If competitor data is provided:
 [Comparison from B4 if available]
 
 ### Recommendations (prioritized)
-1. [action] — [why first] — [effort]
-2. [action] — [effort]
-3. [action] — [effort]
+1. [action] - [why first] - [effort]
+2. [action] - [effort]
+3. [action] - [effort]
 
 ### Schema recommendation
 [LocalBusiness JSON-LD via schema-generator if missing]
@@ -258,7 +258,7 @@ If competitor data is provided:
 ```
 
 ## Execution rules
-- **Start with the GBP checklist.** It's the foundation — everything
+- **Start with the GBP checklist.** It's the foundation - everything
   else depends on the profile being complete and accurate.
 - **Don't audit what you can't see.** If GBP data isn't provided,
   ask for it. Don't guess at profile completeness.
@@ -269,7 +269,7 @@ If competitor data is provided:
   matter: Google, Yelp, Facebook, Apple Maps, Bing Places, plus the
   top 5-10 industry-specific directories for this business type.
 - **Use page-reader for landing pages.** Don't guess at what's on the
-  page — render it and check.
+  page - render it and check.
 - **Use schema-generator for LocalBusiness schema.** If the page
   is missing LocalBusiness markup, generate it as part of the
   recommendations.

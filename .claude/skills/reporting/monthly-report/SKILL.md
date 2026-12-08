@@ -1,6 +1,6 @@
 ---
 name: monthly-report
-description: Build a fresh monthly SEO report from the client's report blueprint — fetch data, guide data acquisition, and draft the report.
+description: Build a fresh monthly SEO report from the client's report blueprint - fetch data, guide data acquisition, and draft the report.
 ---
 
 # Monthly Report Generator
@@ -24,10 +24,10 @@ the `template-learn` skill (or a report template uploaded to the project).
 
 ### 2. Check connectors
 Before fetching, check which data connectors are available:
-- **Google Search Console** — rankings, clicks, impressions, CTR, index coverage
-- **Google Analytics 4** — traffic, conversions, engagement
-- **SEMrush / Ahrefs** — keyword tracking, competitive data, backlinks
-- **PageSpeed Insights** — Core Web Vitals
+- **Google Search Console** - rankings, clicks, impressions, CTR, index coverage
+- **Google Analytics 4** - traffic, conversions, engagement
+- **SEMrush / Ahrefs** - keyword tracking, competitive data, backlinks
+- **PageSpeed Insights** - Core Web Vitals
 
 For each data source the blueprint requires, use the best available method (MCP →
 API → browser → manual export). If a key connector is missing, recommend it and
@@ -35,8 +35,8 @@ provide manual export steps. See `CONNECTORS.md` for setup.
 
 ### 3. Fetch available data
 Using the blueprint's data map, pull what's accessible:
-- **Connectors/MCP tools** — Fetch from any connected data sources automatically
-- **Web sources** — Pull publicly available data if applicable
+- **Connectors/MCP tools** - Fetch from any connected data sources automatically
+- **Web sources** - Pull publicly available data if applicable
 - Report what was fetched and what's still needed
 
 ### 3. Guide data acquisition
@@ -48,7 +48,7 @@ For every data point that can't be fetched automatically:
   - What date range to select
   - What format to export or how to copy it
 - Accept data as: pasted text, uploaded CSV/Excel, screenshots, or typed numbers
-- Confirm each data set as received: "Got it — [source] data for [date range]. Moving on."
+- Confirm each data set as received: "Got it - [source] data for [date range]. Moving on."
 - Track progress: "Still need: [remaining items]"
 
 Do not rush the user. Wait for each data set before moving to the next. If the user
@@ -56,33 +56,33 @@ wants to skip a section or data point, note it and move on.
 
 ### 4. Validate the data
 Before drafting, check the data for:
-- **Completeness** — Is every section's data accounted for? Flag gaps.
-- **Consistency** — Do the numbers make sense relative to each other? (e.g., clicks
+- **Completeness** - Is every section's data accounted for? Flag gaps.
+- **Consistency** - Do the numbers make sense relative to each other? (e.g., clicks
   shouldn't exceed impressions, CTR should equal clicks ÷ impressions)
-- **Date alignment** — Is all data from the same reporting period?
-- **Anomalies** — Any dramatic spikes or drops that should be called out in the narrative
+- **Date alignment** - Is all data from the same reporting period?
+- **Anomalies** - Any dramatic spikes or drops that should be called out in the narrative
 
 Raise anything that looks off: "The organic traffic number seems [high/low] compared to
 last month. Want me to use it as-is, or double-check the source?"
 
 ### 5. Build the first draft
 Using the blueprint's template, populate every section:
-- **Data sections** — Fill in all metrics, tables, and chart data exactly as the template
+- **Data sections** - Fill in all metrics, tables, and chart data exactly as the template
   structures them
-- **Comparisons** — Calculate all period-over-period changes, clearly showing direction
+- **Comparisons** - Calculate all period-over-period changes, clearly showing direction
   (improved/declined) and magnitude
-- **Narrative sections** — Write analysis following the client's style and voice:
+- **Narrative sections** - Write analysis following the client's style and voice:
   - What happened (the data)
   - Why it matters (the impact)
   - What to do about it (the action)
-- **Recommendations** — Based on the data, provide actionable next steps tied to specific
+- **Recommendations** - Based on the data, provide actionable next steps tied to specific
   findings
 
 ### 6. Review with the user
 Present the draft and ask for feedback:
 - "Here's the first draft. I'll walk you through it section by section, or you can
   review it all and tell me what to change."
-- Apply revisions as upgrades — each draft stronger than the last
+- Apply revisions as upgrades - each draft stronger than the last
 - Track what version you're on if multiple rounds of edits
 
 ## Output format
@@ -96,9 +96,9 @@ slides/document.
 ## Lite mode
 
 When lite mode is active:
-- Skip narrative analysis sections — data tables and deltas only
+- Skip narrative analysis sections - data tables and deltas only
 - One-sentence "key takeaway" per section instead of full commentary
-- Skip the summary/executive overview — the data is the story
+- Skip the summary/executive overview - the data is the story
 
 ## Execution rules
 - **Don't explain the report-building process.** Start with confirming

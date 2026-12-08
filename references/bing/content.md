@@ -23,7 +23,7 @@ Note: Derived from verified secondary coverage of Bing's guidelines.
 
 ## Bing and AI-generated content
 - The 2026 guideline rewrite expanded AI abuse definitions
-- Specific guidance on AI content not fully extracted — needs manual verification
+- Specific guidance on AI content not fully extracted - needs manual verification
   from primary source
 
 ## Gaps

@@ -1,4 +1,4 @@
-# Unslopify — Sample
+# Unslopify - Sample
 
 ## Input
 > "In today's ever-evolving digital landscape, it's important to note that leveraging
@@ -26,14 +26,14 @@ keywords.
 ### Change summary
 
 #### Removed (6 items)
-- "In today's ever-evolving digital landscape" — filler opener, says nothing
-- "it's important to note that" — filler phrase
+- "In today's ever-evolving digital landscape" - filler opener, says nothing
+- "it's important to note that" - filler phrase
 - "our team has been diligently working to harness the power of cutting-edge
-  techniques to elevate your online presence" — empty boilerplate with no specific
+  techniques to elevate your online presence" - empty boilerplate with no specific
   action or result
-- "Moving forward" — filler transition
-- "it's worth noting that" — filler phrase
-- "making it more important than ever" — unnecessary superlative
+- "Moving forward" - filler transition
+- "it's worth noting that" - filler phrase
+- "making it more important than ever" - unnecessary superlative
 
 #### Rewritten (3 items)
 - "leveraging comprehensive SEO strategies is absolutely critical" → specific
@@ -53,4 +53,4 @@ keywords.
 authority claim. The 300% figure is unverifiable.
 **Evidence:** No specific study found making this claim. Actual traffic impact
 varies widely by site, industry, and baseline.
-**Source:** N/A — claim is unsourced
+**Source:** N/A - claim is unsourced

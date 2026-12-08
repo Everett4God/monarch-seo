@@ -64,9 +64,9 @@ White backgrounds.
 ### Sizes
 | Level | Size | Weight | Transform | Tracking |
 |---|---|---|---|---|
-| H1 — title | 28pt | 700 | UPPERCASE | +0.05em |
-| H2 — section | 20pt | 600 | UPPERCASE | +0.04em |
-| H3 — subsection | 14pt | 600 | Sentence case | Normal |
+| H1 - title | 28pt | 700 | UPPERCASE | +0.05em |
+| H2 - section | 20pt | 600 | UPPERCASE | +0.04em |
+| H3 - subsection | 14pt | 600 | Sentence case | Normal |
 | Body | 11pt | 400 | Sentence case | Normal |
 | Data readout | 11pt mono | 500 | As-is | Normal |
 | Label / tag | 9pt | 600 | UPPERCASE | +0.08em |
@@ -76,17 +76,17 @@ White backgrounds.
 - **Bold (700):** Titles only
 - **Semi-bold (600):** Section headings, labels, table headers, emphasis
 - **Regular (400):** Body text, descriptions
-- **Never use Light/Thin** — illegible at small sizes on projectors and screens
+- **Never use Light/Thin** - illegible at small sizes on projectors and screens
 
 ---
 
 ## Report styling
 
 ### Page layout
-- **Margins:** 0.75 inch all sides (tighter than standard — more data per page)
+- **Margins:** 0.75 inch all sides (tighter than standard - more data per page)
 - **Line spacing:** 1.2
 - **Paragraph spacing:** 8pt after
-- **Background:** White (#FFFFFF) — reports print; dark backgrounds waste ink
+- **Background:** White (#FFFFFF) - reports print; dark backgrounds waste ink
 - **Section dividers:** 2px Hull (#2D3436) horizontal rule, full width
 
 ### Panel blocks (callout boxes)
@@ -104,10 +104,10 @@ equivalent of a HUD readout.
 
 - **Border:** 1px Plate (#3D4F5F), all sides
 - **Left accent bar:** 4px, color matches signal type:
-  - Teal-blue (#00B4D8) — informational / standard
-  - Green (#00E676) — positive finding
-  - Amber (#FFD600) — caution
-  - Red (#FF1744) — critical
+  - Teal-blue (#00B4D8) - informational / standard
+  - Green (#00E676) - positive finding
+  - Amber (#FFD600) - caution
+  - Red (#FF1744) - critical
 - **Background:** White or very light (#F8F9FA)
 - **Label:** Uppercase, Label style, top-left
 - **Status tag:** Uppercase, 8pt, top-right, pill-shaped with signal color background
@@ -116,11 +116,11 @@ equivalent of a HUD readout.
 - **Header row:** Plate (#3D4F5F) background, White stripe text, uppercase Label style
 - **Body rows:** White background, Undercoat (#DFE6E9) text
 - **Alternating rows:** Every other row gets #F8F9FA background
-- **Borders:** 1px Undercoat horizontal only — no vertical gridlines
+- **Borders:** 1px Undercoat horizontal only - no vertical gridlines
 - **Alignment:** Text left, numbers right (monospace), headers match column
 - **Metric columns:** Data font (JetBrains Mono / Consolas), right-aligned
 - **Change indicators:** Green signal ▲ for improvements, Red signal ▼ for declines,
-  Neutral — for unchanged. Arrow + number, monospace.
+  Neutral - for unchanged. Arrow + number, monospace.
 
 ### Data readout blocks
 For key metrics and KPIs. HUD-style number display.
@@ -142,12 +142,12 @@ For key metrics and KPIs. HUD-style number display.
 
 ### Charts
 - **Bar/column:** Use chart series palette in order. 1px gap between bars.
-  No rounded corners — flat industrial edges.
-- **Line charts:** 2px lines, square markers (4px) at data points. No curves —
+  No rounded corners - flat industrial edges.
+- **Line charts:** 2px lines, square markers (4px) at data points. No curves -
   straight line segments between points.
 - **Area charts:** 15% opacity fill under line, same color
 - **Axes:** Undercoat (#DFE6E9) color, 9pt body font
-- **Gridlines:** Dashed, 1px, #F0F0F0 (barely visible) — horizontal only
+- **Gridlines:** Dashed, 1px, #F0F0F0 (barely visible) - horizontal only
 - **Data labels:** On chart in data font when space allows, legend otherwise
 - **Legend:** Below chart, Label style, horizontal layout
 - **Background:** White, no border
@@ -220,7 +220,7 @@ For key metrics and KPIs. HUD-style number display.
 - **One idea per slide.** Complexity splits across slides, not into one.
 - **Maximum 5 bullet points.** If more, split or restructure.
 - **Charts get their own slide.** One chart, one insight callout, source citation.
-- **Data readout tiles** at the top of data slides — the numbers before the narrative.
+- **Data readout tiles** at the top of data slides - the numbers before the narrative.
 - **Hazard markers** (▲ ▼ ● ■) for status and change indicators, not emoji.
 - **Source citations** in Small style, bottom of each slide, Undercoat color.
 - **No clip art, stock photos, or decorative icons.** Visual elements carry data.
@@ -246,7 +246,7 @@ Used inline and in tables to mark status without relying on color alone.
 | ■ | Blocked / critical | Red signal |
 | ◆ | New / added | Teal-blue |
 | ▎ | Section accent bar | Varies by signal type |
-| — | No change / N/A | Gray signal |
+| - | No change / N/A | Gray signal |
 
 Always pair the marker with text or a number. The marker reinforces; it doesn't
 replace the information.

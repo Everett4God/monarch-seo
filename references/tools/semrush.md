@@ -74,5 +74,5 @@ If neither MCP nor API is available:
 - SEMrush data is estimated, not measured (unlike GSC which is actual Google data)
 - Never present SEMrush traffic estimates as actual traffic numbers
 - Keyword difficulty scores are SEMrush's proprietary metric, not a Google metric
-- Search volume numbers are estimates based on clickstream data — treat as directional
+- Search volume numbers are estimates based on clickstream data - treat as directional
 - When SEMrush data and GSC data conflict, GSC is authoritative for Google performance

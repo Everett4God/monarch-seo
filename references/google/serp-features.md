@@ -52,7 +52,7 @@ features significantly impact CTR, visibility, and traffic patterns.
 
 ### Site links
 - Expanded links below the main result for branded/navigational queries
-- Google auto-generates these — no direct control
+- Google auto-generates these - no direct control
 - Good site structure and clear navigation help
 
 ## Impact on SEO analysis

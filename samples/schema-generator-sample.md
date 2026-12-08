@@ -1,4 +1,4 @@
-# Schema Generator — Sample
+# Schema Generator - Sample
 
 ## Input
 > "Generate schema for our coffee roasting class events page. We run monthly
@@ -68,7 +68,7 @@
 ### Expected outcome
 This markup makes the page eligible for Google's event rich result and the Google
 Events experience. Events may also appear in Maps for local searches. Eligibility
-does not guarantee display — Google decides whether to show the rich result.
+does not guarantee display - Google decides whether to show the rich result.
 
 ### Testing
 - Rich Results Test: https://search.google.com/test/rich-results

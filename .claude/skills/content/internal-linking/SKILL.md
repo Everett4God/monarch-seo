@@ -1,12 +1,12 @@
 ---
 name: internal-linking
-description: Analyze on-page content and identify natural insertion points for internal links to other pages on the site. Produces specific anchor text and copy edits — not a list of pages to link, but exact placements in existing sentences. Usually runs alongside on-page content optimization, not standalone.
+description: Analyze on-page content and identify natural insertion points for internal links to other pages on the site. Produces specific anchor text and copy edits - not a list of pages to link, but exact placements in existing sentences. Usually runs alongside on-page content optimization, not standalone.
 ---
 
 # Internal Linking
 
 Reads existing page content and identifies where internal links can
-be added naturally — in context, with real anchor text, in existing
+be added naturally - in context, with real anchor text, in existing
 sentences or with minor copy edits. The output is a set of specific
 link placements an editor can implement without rewriting the page.
 
@@ -25,12 +25,12 @@ to this URL."
 ## Inputs
 
 **Required:**
-- Target page(s) — the pages receiving the new links (URL list,
+- Target page(s) - the pages receiving the new links (URL list,
   crawl export, or "all pages in /blog/")
-- Site content inventory — the skill needs to know what other pages
+- Site content inventory - the skill needs to know what other pages
   exist to link TO. Sources (best to worst):
   1. Screaming Frog crawl export (all URLs with titles, H1s, word
-     count — the full picture)
+     count - the full picture)
   2. XML sitemap (URLs and page structure, no content detail)
   3. Manual list of key pages to link to
   4. Live crawl via Playwright (limited to what's reachable)
@@ -38,15 +38,15 @@ to this URL."
 **Strongly recommended:**
 - On-page content of target pages (via page-reader, crawl export
   with body text, or pasted content)
-- Keyword mapping (which keywords → which pages) — prevents linking
+- Keyword mapping (which keywords → which pages) - prevents linking
   a phrase to the wrong destination
-- Existing internal link data (from SF crawl export) — avoids
+- Existing internal link data (from SF crawl export) - avoids
   recommending links that already exist
 
 **Optional:**
-- GSC data (which queries each page ranks for — helps match anchor
+- GSC data (which queries each page ranks for - helps match anchor
   text to ranking terms)
-- Content briefs or topic clusters (if the team has them — shows
+- Content briefs or topic clusters (if the team has them - shows
   intended relationships between pages)
 
 ## Process
@@ -68,7 +68,7 @@ From the crawl export, sitemap, or manual list:
 
 If keyword mapping is provided, use it. If not, infer the primary
 topic from the title, H1, and URL path. This inference is
-approximate — flag it as such.
+approximate - flag it as such.
 
 **A2. Group by topic cluster**
 
@@ -79,7 +79,7 @@ Group pages by topic affinity:
 
 These clusters define which pages are natural link partners. A blog
 post about "technical SEO" should link to other technical SEO pages,
-the technical audit service page, and the technical SEO tools page —
+the technical audit service page, and the technical SEO tools page -
 not the company about page.
 
 **A3. Map existing internal links**
@@ -108,25 +108,25 @@ Use page-reader or the provided content. Extract:
 - Full body text with paragraph/section structure
 - Existing internal links (anchor text + destination)
 - Existing external links
-- Heading structure (H2s and H3s — section topics)
+- Heading structure (H2s and H3s - section topics)
 
 **B2. Identify linkable phrases**
 
 Scan the content for phrases that match or closely relate to a
 page in the destination catalog. A linkable phrase is:
 
-- **A topic mention** — the content mentions a topic that another
+- **A topic mention** - the content mentions a topic that another
   page covers in depth. "We also conduct technical audits to
   identify..." → link "technical audits" to the technical audit
   service page.
-- **A keyword match** — a phrase in the content matches a target
+- **A keyword match** - a phrase in the content matches a target
   keyword for another page. "Improving your page speed can..." →
   link "page speed" to the Core Web Vitals guide.
-- **A natural reference** — the content references a concept,
+- **A natural reference** - the content references a concept,
   service, or resource that exists as its own page. "Our team
   handles everything from content strategy to..." → link "content
   strategy" to the content strategy page.
-- **A related how-to** — the content mentions a task or process
+- **A related how-to** - the content mentions a task or process
   that another page explains. "Before migrating your site..." →
   link "migrating your site" to the site migration guide.
 
@@ -148,11 +148,11 @@ For each linkable phrase, check:
    → YES: use it as-is for anchor text
    → NO: can a minor copy edit make it natural?
      → YES: draft the edit
-     → NO: skip — don't force it
+     → NO: skip - don't force it
 
 2. Does the destination page actually cover what the anchor implies?
    → YES: proceed
-   → NO: skip — a misleading internal link is worse than none
+   → NO: skip - a misleading internal link is worse than none
 
 3. Does this link already exist on the page?
    → YES: skip
@@ -166,7 +166,7 @@ For each linkable phrase, check:
 
 5. Is this link contextually relevant to the surrounding paragraph?
    → YES: proceed
-   → NO: skip — links should serve the reader, not just SEO
+   → NO: skip - links should serve the reader, not just SEO
 ```
 
 **B4. Draft the placements**
@@ -179,10 +179,10 @@ Page: [target page URL]
 Location: [section heading or paragraph identifier]
 Original text: "[the sentence as it currently reads]"
 Linked text: "[the sentence with anchor text marked: **anchor text** → destination URL]"
-Copy edit: [none / minor — describe what changed and why]
+Copy edit: [none / minor - describe what changed and why]
 Anchor text: [the linked phrase]
 Destination: [URL]
-Why: [one sentence — why this link is relevant here]
+Why: [one sentence - why this link is relevant here]
 ```
 
 If a copy edit is needed, keep it minimal:
@@ -237,7 +237,7 @@ If a copy edit is needed, keep it minimal:
 
 ## Cluster gaps
 Pages in the same topic cluster with zero links between them:
-- [url A] ↔ [url B] — [shared topic, no connection]
+- [url A] ↔ [url B] - [shared topic, no connection]
 ```
 
 **Lite mode:**
@@ -268,7 +268,7 @@ No original/linked text comparison. No "why." Just the placements.
 ## Rules
 - **Natural above all.** If a link feels forced, it is forced. Skip
   it. The reader's experience matters more than link count.
-- **First mention only.** Link a destination once per page — the
+- **First mention only.** Link a destination once per page - the
   first natural mention. Repeating the same link is stuffing.
 - **Descriptive anchor text.** "Technical SEO audit" is good. "Click
   here" is bad. "Here" is worse. The anchor should describe the

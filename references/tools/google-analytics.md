@@ -57,9 +57,9 @@ If neither MCP nor API is available:
 | seo-report | Channel performance, YoY comparisons | Traffic acquisition |
 
 ## Notes
-- GA4 is session-based and event-based — understand which model a metric uses
+- GA4 is session-based and event-based - understand which model a metric uses
 - Organic search data in GA4 is less granular than GSC (most keywords show as "not provided")
 - For keyword-level data, always use GSC, not GA4
-- GA4 sampling kicks in on large date ranges or complex segments — note when data is sampled
-- Attribution models affect conversion credit — confirm which model the client uses
+- GA4 sampling kicks in on large date ranges or complex segments - note when data is sampled
+- Attribution models affect conversion credit - confirm which model the client uses
 - GA4 data and GSC data may not match exactly due to different measurement methodologies

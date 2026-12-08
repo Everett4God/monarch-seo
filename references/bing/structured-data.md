@@ -8,10 +8,10 @@ Bing supports structured data markup and uses it for rich results in search. JSO
 supported alongside Microdata and RDFa.
 
 ## Bing-specific notes
-- Bing's supported schema types may differ from Google's — check Bing's documentation
+- Bing's supported schema types may differ from Google's - check Bing's documentation
   for which types trigger rich results in Bing specifically
 - Bing Webmaster Tools includes a markup validator
-- Do not assume Google's structured data requirements transfer to Bing — verify each
+- Do not assume Google's structured data requirements transfer to Bing - verify each
   type independently
 
 ## Gaps

@@ -1,4 +1,4 @@
-# Schema Registry — Types, Rich Results, and Search Outcomes
+# Schema Registry - Types, Rich Results, and Search Outcomes
 
 Last reviewed: 2026-12-02
 Primary sources:
@@ -9,22 +9,22 @@ Primary sources:
 ## How to read this registry
 
 Each entry tracks:
-- **Schema type** — The schema.org type(s) used
-- **Google rich result** — Whether it currently triggers a rich result in Google Search
-- **Other search outcomes** — Maps, Knowledge Graph, AI features, etc.
-- **Bing support** — Whether Bing uses this type (when known)
-- **Status** — Active / Deprecated rich result / Beta / Valid only
-- **Last changed** — When the status last changed, with source
-- **Notes** — Caveats, deprecation history, recommendations
+- **Schema type** - The schema.org type(s) used
+- **Google rich result** - Whether it currently triggers a rich result in Google Search
+- **Other search outcomes** - Maps, Knowledge Graph, AI features, etc.
+- **Bing support** - Whether Bing uses this type (when known)
+- **Status** - Active / Deprecated rich result / Beta / Valid only
+- **Last changed** - When the status last changed, with source
+- **Notes** - Caveats, deprecation history, recommendations
 
 ## Status definitions
-- **Active** — Google currently supports this for rich results. Eligible when markup is
+- **Active** - Google currently supports this for rich results. Eligible when markup is
   valid and meets quality requirements.
-- **Deprecated rich result** — Google no longer shows the rich result, but the schema
+- **Deprecated rich result** - Google no longer shows the rich result, but the schema
   type remains valid, is still crawled, and may benefit AI features and content
   understanding. Do not remove.
-- **Beta** — Google is testing this. May not be available to all sites or in all regions.
-- **Valid only** — Valid schema.org type with no current Google rich result. May still
+- **Beta** - Google is testing this. May not be available to all sites or in all regions.
+- **Valid only** - Valid schema.org type with no current Google rich result. May still
   benefit structured data understanding, AI features, or other platforms.
 
 ---
@@ -33,7 +33,7 @@ Each entry tracks:
 
 ### Article
 - **Schema types:** Article, NewsArticle, BlogPosting
-- **Google rich result:** Active — Article rich result (headline, image, date, author)
+- **Google rich result:** Active - Article rich result (headline, image, date, author)
 - **Other outcomes:** AIO citation eligibility, Discover feed
 - **Bing:** Supported
 - **Status:** Active
@@ -41,7 +41,7 @@ Each entry tracks:
 
 ### Breadcrumb
 - **Schema type:** BreadcrumbList
-- **Google rich result:** Active — Breadcrumb trail in search results
+- **Google rich result:** Active - Breadcrumb trail in search results
 - **Other outcomes:** Improves site hierarchy understanding
 - **Bing:** Supported
 - **Status:** Active
@@ -49,7 +49,7 @@ Each entry tracks:
 
 ### Carousel
 - **Schema type:** ItemList
-- **Google rich result:** Active — Carousel display for lists (recipes, courses, etc.)
+- **Google rich result:** Active - Carousel display for lists (recipes, courses, etc.)
 - **Other outcomes:** Enhanced visual display
 - **Bing:** Not confirmed
 - **Status:** Active
@@ -57,38 +57,38 @@ Each entry tracks:
 
 ### Course list
 - **Schema types:** Course, ItemList
-- **Google rich result:** Active — Course listing rich result
+- **Google rich result:** Active - Course listing rich result
 - **Other outcomes:** Education-specific display
 - **Status:** Active
 - **Docs:** https://developers.google.com/search/docs/appearance/structured-data/course
 
 ### Dataset
 - **Schema type:** Dataset
-- **Google rich result:** Active — Dataset search result (also in Google Dataset Search)
+- **Google rich result:** Active - Dataset search result (also in Google Dataset Search)
 - **Status:** Active
 - **Docs:** https://developers.google.com/search/docs/appearance/structured-data/dataset
 
 ### Discussion forum
 - **Schema types:** DiscussionForumPosting
-- **Google rich result:** Active — Forum post display with author, date, reply count
+- **Google rich result:** Active - Forum post display with author, date, reply count
 - **Status:** Active
 - **Docs:** https://developers.google.com/search/docs/appearance/structured-data/discussion-forum
 
 ### Education Q&A
 - **Schema types:** Quiz
-- **Google rich result:** Active — Education-specific Q&A display
+- **Google rich result:** Active - Education-specific Q&A display
 - **Status:** Active
 - **Docs:** https://developers.google.com/search/docs/appearance/structured-data/education-qa
 
 ### Employer aggregate rating
 - **Schema types:** EmployerAggregateRating
-- **Google rich result:** Active — Star rating for employers in job search
+- **Google rich result:** Active - Star rating for employers in job search
 - **Status:** Active
 - **Docs:** https://developers.google.com/search/docs/appearance/structured-data/employer-rating
 
 ### Event
 - **Schema type:** Event
-- **Google rich result:** Active — Event listing with date, location, ticket info
+- **Google rich result:** Active - Event listing with date, location, ticket info
 - **Other outcomes:** Google Events experience, Maps event display
 - **Bing:** Supported
 - **Status:** Active
@@ -96,20 +96,20 @@ Each entry tracks:
 
 ### Image metadata
 - **Schema types:** ImageObject (with IPTC/EXIF metadata)
-- **Google rich result:** Active — Image license and creator info in Google Images
+- **Google rich result:** Active - Image license and creator info in Google Images
 - **Status:** Active
 - **Docs:** https://developers.google.com/search/docs/appearance/structured-data/image-license-metadata
 
 ### Job posting
 - **Schema type:** JobPosting
-- **Google rich result:** Active — Job listing in Google for Jobs
+- **Google rich result:** Active - Job listing in Google for Jobs
 - **Other outcomes:** Google for Jobs integration
 - **Status:** Active
 - **Docs:** https://developers.google.com/search/docs/appearance/structured-data/job-posting
 
 ### Local business
 - **Schema type:** LocalBusiness (and subtypes: Restaurant, Store, etc.)
-- **Google rich result:** Active — Business details in Knowledge Panel
+- **Google rich result:** Active - Business details in Knowledge Panel
 - **Other outcomes:** Google Maps, local pack, business hours, reviews
 - **Bing:** Supported
 - **Status:** Active
@@ -119,20 +119,20 @@ Each entry tracks:
 
 ### Math solver
 - **Schema types:** MathSolver
-- **Google rich result:** Active — Math problem display with solver tool
+- **Google rich result:** Active - Math problem display with solver tool
 - **Status:** Active
 - **Docs:** https://developers.google.com/search/docs/appearance/structured-data/math-solver
 
 ### Movie
 - **Schema type:** Movie
-- **Google rich result:** Active — Movie details with ratings, cast, reviews
+- **Google rich result:** Active - Movie details with ratings, cast, reviews
 - **Other outcomes:** Knowledge Panel enrichment
 - **Status:** Active
 - **Docs:** https://developers.google.com/search/docs/appearance/structured-data/movie
 
 ### Organization
 - **Schema type:** Organization
-- **Google rich result:** Active — Organization details in Knowledge Panel
+- **Google rich result:** Active - Organization details in Knowledge Panel
 - **Other outcomes:** Knowledge Graph, brand SERP enrichment, logo display
 - **Bing:** Supported
 - **Status:** Active
@@ -140,7 +140,7 @@ Each entry tracks:
 
 ### Product
 - **Schema types:** Product, Review, AggregateRating, Offer
-- **Google rich result:** Active — Product listing with price, availability, reviews
+- **Google rich result:** Active - Product listing with price, availability, reviews
 - **Other outcomes:** Google Shopping, Merchant Center enrichment
 - **Bing:** Supported
 - **Status:** Active
@@ -149,13 +149,13 @@ Each entry tracks:
 
 ### Profile page
 - **Schema type:** ProfilePage
-- **Google rich result:** Active — Profile page display with social links
+- **Google rich result:** Active - Profile page display with social links
 - **Status:** Active
 - **Docs:** https://developers.google.com/search/docs/appearance/structured-data/profile-page
 
 ### Q&A
 - **Schema type:** QAPage
-- **Google rich result:** Active — Q&A page display for single-question pages
+- **Google rich result:** Active - Q&A page display for single-question pages
 - **Status:** Active
 - **Docs:** https://developers.google.com/search/docs/appearance/structured-data/qapage
 - **Note:** This is for pages with one question and multiple user-submitted answers
@@ -163,7 +163,7 @@ Each entry tracks:
 
 ### Recipe
 - **Schema type:** Recipe
-- **Google rich result:** Active — Recipe card with image, rating, cook time, nutrition
+- **Google rich result:** Active - Recipe card with image, rating, cook time, nutrition
 - **Other outcomes:** Google Images recipe display, Discover
 - **Bing:** Supported
 - **Status:** Active
@@ -171,7 +171,7 @@ Each entry tracks:
 
 ### Review snippet
 - **Schema types:** Review, AggregateRating
-- **Google rich result:** Active — Star rating display in search results
+- **Google rich result:** Active - Star rating display in search results
 - **Bing:** Supported
 - **Status:** Active
 - **Docs:** https://developers.google.com/search/docs/appearance/structured-data/review-snippet
@@ -180,33 +180,33 @@ Each entry tracks:
 
 ### Software app
 - **Schema type:** SoftwareApplication
-- **Google rich result:** Active — App info with rating, price
+- **Google rich result:** Active - App info with rating, price
 - **Status:** Active
 - **Docs:** https://developers.google.com/search/docs/appearance/structured-data/software-app
 
 ### Speakable
 - **Schema type:** SpeakableSpecification
-- **Google rich result:** Active — Marks content suitable for text-to-speech by Google
+- **Google rich result:** Active - Marks content suitable for text-to-speech by Google
   Assistant and news devices
 - **Status:** Active (US English only)
 - **Docs:** https://developers.google.com/search/docs/appearance/structured-data/speakable
 
 ### Subscription and paywalled content
 - **Schema type:** CreativeWork (with isAccessibleForFree)
-- **Google rich result:** Not a visual rich result — signals which content is behind a
+- **Google rich result:** Not a visual rich result - signals which content is behind a
   paywall so Google can index it properly
 - **Status:** Active
 - **Docs:** https://developers.google.com/search/docs/appearance/structured-data/paywalled-content
 
 ### Vacation rental
 - **Schema type:** VacationRental
-- **Google rich result:** Active — Vacation rental listing
+- **Google rich result:** Active - Vacation rental listing
 - **Status:** Active
 - **Docs:** https://developers.google.com/search/docs/appearance/structured-data/vacation-rental
 
 ### Video
 - **Schema type:** VideoObject, Clip, SeekToAction
-- **Google rich result:** Active — Video rich result with thumbnail, duration, upload date
+- **Google rich result:** Active - Video rich result with thumbnail, duration, upload date
 - **Other outcomes:** Google Video search, key moments in video
 - **Bing:** Supported
 - **Status:** Active
@@ -218,7 +218,7 @@ Each entry tracks:
 
 ### FAQ
 - **Schema type:** FAQPage
-- **Google rich result:** DEPRECATED — Rich result removed May 7, 2026. Previously
+- **Google rich result:** DEPRECATED - Rich result removed May 7, 2026. Previously
   showed expandable Q&A directly in search results.
 - **Timeline:** Aug 2023: restricted to authoritative health/government sites. May 2026:
   fully removed for all sites. June 2026: Search Console FAQ report and Rich Results
@@ -233,7 +233,7 @@ Each entry tracks:
 
 ### HowTo
 - **Schema type:** HowTo
-- **Google rich result:** DEPRECATED — Rich result removed in September 2023.
+- **Google rich result:** DEPRECATED - Rich result removed in September 2023.
 - **Bing:** Not confirmed if supported
 - **Status:** Deprecated rich result
 - **Schema validity:** Fully valid. May benefit content understanding and AI features.
@@ -246,7 +246,7 @@ Each entry tracks:
 
 ### WebSite
 - **Schema type:** WebSite
-- **Google rich result:** None — but enables sitelinks search box
+- **Google rich result:** None - but enables sitelinks search box
 - **Other outcomes:** Sitelinks search box, site name display
 - **Recommendation:** Implement on homepage for site-level signals
 
@@ -258,7 +258,7 @@ Each entry tracks:
 
 ### Person
 - **Schema type:** Person
-- **Google rich result:** None directly — but feeds Knowledge Graph
+- **Google rich result:** None directly - but feeds Knowledge Graph
 - **Other outcomes:** Knowledge Graph, author attribution
 - **Recommendation:** Use on author/about pages, especially for E-E-A-T signals
 

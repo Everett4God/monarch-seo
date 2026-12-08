@@ -5,7 +5,7 @@ Source: https://developers.google.com/search/docs/essentials/technical
 Additional: https://developers.google.com/search/docs/crawling-indexing
 
 ## Technical requirements (from Search Essentials)
-Google states the technical bar is low — most sites pass without changes. The specifics
+Google states the technical bar is low - most sites pass without changes. The specifics
 are on the technical requirements page linked above.
 
 ## Key technical areas
@@ -19,7 +19,7 @@ are on the technical requirements page linked above.
 - Source: https://developers.google.com/search/docs/crawling-indexing
 
 ### JavaScript SEO
-- Google renders JavaScript but with delays — content in JS takes longer to index
+- Google renders JavaScript but with delays - content in JS takes longer to index
 - Use server-side rendering or dynamic rendering for critical content
 - Source: https://developers.google.com/search/docs/crawling-indexing/javascript/javascript-seo-basics
 
@@ -39,9 +39,9 @@ are on the technical requirements page linked above.
 - Source: Google Search Central documentation
 
 ### Mobile-friendliness
-- Google uses mobile-first indexing — the mobile version is what gets crawled and indexed
+- Google uses mobile-first indexing - the mobile version is what gets crawled and indexed
 - Source: https://developers.google.com/search/docs/crawling-indexing/mobile/mobile-sites-mobile-first-indexing
 
 ## Gaps
-- [ ] Full technical requirements page content (not fetched — reference the URL directly)
+- [ ] Full technical requirements page content (not fetched - reference the URL directly)
 - [ ] Specific crawl budget guidance (linked from docs but not extracted here)

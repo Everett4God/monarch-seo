@@ -8,7 +8,7 @@ description: Generate valid JSON-LD structured data markup for any page type. Tr
 ## When to use
 - When the operator asks for schema markup for a page
 - When another skill (content-brief, technical-audit, serp-analysis) identifies a schema
-  opportunity — those skills should call this one rather than generating schema themselves
+  opportunity - those skills should call this one rather than generating schema themselves
 - When auditing existing structured data on a page
 - When checking which schema types are relevant for a specific search outcome
 
@@ -18,34 +18,34 @@ description: Generate valid JSON-LD structured data markup for any page type. Tr
 - A question about which schema types apply to a specific use case
 
 ## Connectors used
-- **Playwright** (bundled) — for auditing live pages' existing structured data
-- **page-reader** — called when a URL is provided for schema audit
+- **Playwright** (bundled) - for auditing live pages' existing structured data
+- **page-reader** - called when a URL is provided for schema audit
 
 See `CONNECTORS.md` for setup.
 
 ## Critical references
-- **Schema type authority:** schema.org — all types, properties, and valid values
-- **Rich result eligibility:** Google's structured data docs — which types trigger which
+- **Schema type authority:** schema.org - all types, properties, and valid values
+- **Rich result eligibility:** Google's structured data docs - which types trigger which
   search features
-- **Schema registry:** `references/google/schema-registry.md` — the living reference that
+- **Schema registry:** `references/google/schema-registry.md` - the living reference that
   maps types to search outcomes, tracks status changes, and flags deprecations
-- **Bing structured data:** `references/bing/structured-data.md` — Bing-specific support
+- **Bing structured data:** `references/bing/structured-data.md` - Bing-specific support
 
 Always consult the registry before generating markup or advising on schema strategy.
 
 ## Process
 
 ### For generating markup:
-1. **Identify the right schema type(s)** — Based on the page content and goals, recommend
+1. **Identify the right schema type(s)** - Based on the page content and goals, recommend
    the most impactful type(s). Check the registry for current rich result eligibility.
-2. **Check the registry status** — Is this type currently eligible for rich results?
+2. **Check the registry status** - Is this type currently eligible for rich results?
    Recently deprecated? Still recommended despite no rich result? Note the status.
-3. **Generate valid JSON-LD** — Produce complete markup following schema.org specs and
+3. **Generate valid JSON-LD** - Produce complete markup following schema.org specs and
    Google's structured data guidelines.
-4. **Include all required fields** — Check Google's docs for required vs. recommended
+4. **Include all required fields** - Check Google's docs for required vs. recommended
    fields for the specific type.
-5. **Validate** — Flag missing required fields, suggest valuable optional fields.
-6. **State the expected outcome** — What search feature(s) this markup enables, with
+5. **Validate** - Flag missing required fields, suggest valuable optional fields.
+6. **State the expected outcome** - What search feature(s) this markup enables, with
    caveats (eligibility ≠ guarantee).
 
 ### For auditing existing markup:
@@ -55,7 +55,7 @@ Always consult the registry before generating markup or advising on schema strat
 4. Recommend additions, fixes, or removals
 
 ### When called by another skill:
-Return the JSON-LD and a one-line status note. Keep it concise — the calling skill
+Return the JSON-LD and a one-line status note. Keep it concise - the calling skill
 handles the context.
 
 ## Output format
@@ -63,11 +63,11 @@ handles the context.
 ```
 ## Schema: [type] for [page/purpose]
 
-**Status:** [from registry — Active rich result / Deprecated rich result / Valid, no
+**Status:** [from registry - Active rich result / Deprecated rich result / Valid, no
 rich result / Beta]
 **Rich result type:** [what it triggers, or "None currently"]
 **Other benefits:** [AI feature eligibility, Knowledge Graph, Maps, etc.]
-**Platform:** [Google / Bing / Both — note differences]
+**Platform:** [Google / Bing / Both - note differences]
 
 ### JSON-LD
 

@@ -1,4 +1,4 @@
-# Monthly News Briefs — Delivered Items
+# Monthly News Briefs - Delivered Items
 
 Log of items delivered in monthly news briefs. One line per item to avoid repeats
 across months.

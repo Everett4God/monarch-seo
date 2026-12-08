@@ -19,7 +19,7 @@ Screaming Frog shipped an official MCP in SEO Spider v24 (~29 tools, streamable 
 and STDIO modes). Enable it in SEO Spider's settings under the MCP section.
 
 **Community alternative:** `screaming-frog-mcp` on PyPI (bzsasson/screaming-frog-mcp
-on GitHub — 99 stars, actively maintained as of late 2026). MIT licensed, headless and
+on GitHub - 99 stars, actively maintained as of late 2026). MIT licensed, headless and
 CLI-based. Install: `pip install screaming-frog-mcp`
 
 ### CLI (headless crawls)
@@ -73,10 +73,10 @@ screamingfrogseospider --crawl https://example.com \
 | internal-linking | Internal link graph, anchor text | Internal tab, inlinks |
 
 ## Notes
-- Screaming Frog crawl data is a snapshot — it shows the site at the time of crawl
+- Screaming Frog crawl data is a snapshot - it shows the site at the time of crawl
 - Large sites may need the paid version (free is limited to 500 URLs)
 - Crawl configuration matters: check whether JS rendering is enabled, what user agent is
   set, and whether robots.txt is respected or ignored
 - Always note crawl date when referencing Screaming Frog data in reports
-- Screaming Frog can integrate with GSC and GA4 APIs to pull data into the crawl — if
+- Screaming Frog can integrate with GSC and GA4 APIs to pull data into the crawl - if
   this is configured, the exports will be richer

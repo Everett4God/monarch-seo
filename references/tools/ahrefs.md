@@ -16,7 +16,7 @@ Last reviewed: 2026-12-07
 Check Claude Desktop MCP marketplace for Ahrefs connectors.
 
 ### API
-Ahrefs API v3 (available on higher-tier plans — Lite and above).
+Ahrefs API v3 (available on higher-tier plans - Lite and above).
 Key endpoints: Site Explorer, Keywords Explorer, Backlinks.
 See https://docs.ahrefs.com for API documentation.
 
@@ -42,7 +42,7 @@ Any report in Ahrefs → Export button (CSV format).
 
 ## Notes
 - Alternative to SEMrush. Use whichever the team subscribes to.
-- Don't mix Ahrefs and SEMrush data for the same metric in a report — their
+- Don't mix Ahrefs and SEMrush data for the same metric in a report - their
   estimation methodologies differ.
 - Ahrefs Domain Rating (DR) and SEMrush Authority Score are not comparable.
 - Free Ahrefs Webmaster Tools provides limited site audit and backlink data for

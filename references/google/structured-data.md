@@ -34,6 +34,6 @@ Google Search gallery: https://developers.google.com/search/docs/appearance/stru
 - Missing required fields for a given type
 
 ## Important distinction
-Structured data makes pages eligible for rich results — it does not guarantee them.
+Structured data makes pages eligible for rich results - it does not guarantee them.
 Google decides whether to display rich results based on quality, relevance, and other
 factors.

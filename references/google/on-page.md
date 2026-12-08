@@ -7,7 +7,7 @@ Sources:
 - https://developers.google.com/search/docs/appearance/google-images
 
 ## Title tags
-- Google may rewrite displayed titles — the `<title>` element is a strong signal but
+- Google may rewrite displayed titles - the `<title>` element is a strong signal but
   not guaranteed to display as-is
 - Best practices:
   - Every page should have a unique `<title>` element
@@ -20,7 +20,7 @@ Sources:
 - Google may generate its own snippet from page content rather than using the meta
   description
 - Meta descriptions are NOT a ranking factor (confirmed by Google)
-- They influence CTR when displayed — treat as ad copy for search results
+- They influence CTR when displayed - treat as ad copy for search results
 - Best practices:
   - Unique description per page
   - Accurately summarize the page content
@@ -40,7 +40,7 @@ Sources:
 - Source: https://developers.google.com/search/docs/crawling-indexing/links-crawlable
 
 ## Images
-- Use descriptive alt text — it helps Google understand the image and is used for
+- Use descriptive alt text - it helps Google understand the image and is used for
   Google Images ranking
 - Use descriptive filenames (not IMG_001.jpg)
 - Support standard image formats
@@ -50,4 +50,4 @@ Sources:
 - Google recommends simple, descriptive URLs
 - Use hyphens to separate words
 - Avoid excessively long URLs or unnecessary parameters
-- URL structure is a minor ranking signal at best — don't obsess over it
+- URL structure is a minor ranking signal at best - don't obsess over it

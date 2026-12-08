@@ -8,8 +8,8 @@ description: Strip AI slop, filler, inaccuracies, and formatting bloat from exis
 ## Trigger
 - "Unslopify this"
 - "Clean this up"
-- "This is sloppy — fix it"
-- "Someone sent me this — make it not terrible"
+- "This is sloppy - fix it"
+- "Someone sent me this - make it not terrible"
 - When handed any deliverable that reads like AI filler, overproduced fluff, or
   lazy padding
 
@@ -30,12 +30,12 @@ Before touching the writing, check the facts. This comes first because rewriting
 an inaccurate claim just makes it sound more credible.
 
 **Check every factual claim:**
-- Statistics, percentages, metrics — are they real? Are they current?
-- Platform behavior claims ("Google does X") — verify against references or
+- Statistics, percentages, metrics - are they real? Are they current?
+- Platform behavior claims ("Google does X") - verify against references or
   primary sources via search-status
-- Dates and timelines — are they correct?
-- Cause-and-effect claims ("X led to Y") — is there evidence?
-- Best practice assertions — per which platform? Says who?
+- Dates and timelines - are they correct?
+- Cause-and-effect claims ("X led to Y") - is there evidence?
+- Best practice assertions - per which platform? Says who?
 
 **For each inaccuracy found, build a flag:**
 ```
@@ -74,9 +74,9 @@ Strip everything that doesn't carry information.
   improving traffic")
 
 **Padding:**
-- Three sentences where one carries the point — keep the one
-- Bullet lists that say the same thing five ways — keep the strongest version
-- Executive summaries that are just the document compressed — rewrite as actual
+- Three sentences where one carries the point - keep the one
+- Bullet lists that say the same thing five ways - keep the strongest version
+- Executive summaries that are just the document compressed - rewrite as actual
   takeaways
 
 **Empty authority:**
@@ -109,9 +109,9 @@ Strip formatting that decorates instead of communicates.
 Rebuild the document from what survived:
 - Preserve the original structure where it makes sense
 - Collapse sections that are now too thin after slop removal
-- Ensure the document still flows — removing filler can create jumps
+- Ensure the document still flows - removing filler can create jumps
 - Keep the original author's voice where it exists underneath the slop
-- Don't over-Monarch it — this is their deliverable cleaned up, not rewritten
+- Don't over-Monarch it - this is their deliverable cleaned up, not rewritten
   in Monarch's voice
 
 ## Output format
@@ -131,13 +131,13 @@ Just the clean deliverable.
 - [brief description of each significant cut and why]
 
 ### Rewritten ([X] items)
-- [what was rewritten and why — "hedge-stacked recommendation → direct statement"]
+- [what was rewritten and why - "hedge-stacked recommendation → direct statement"]
 
 ### Restructured
 - [any sections merged, reordered, or collapsed, and why]
 
 ### Formatting cleaned
-- [formatting changes — "removed 23 unnecessary bold phrases", etc.]
+- [formatting changes - "removed 23 unnecessary bold phrases", etc.]
 
 ---
 
@@ -183,9 +183,9 @@ Inaccuracy flags are never skipped, even in lite mode.
 - **Accuracy flags are non-negotiable.** Every factual claim gets checked.
 - **Never fix inaccuracies silently.** They go in the flagged section with proof.
 - **Preserve the author's actual voice.** Clean the filler, don't replace their style.
-- **Don't add content.** Note what's missing in the summary — don't insert it.
+- **Don't add content.** Note what's missing in the summary - don't insert it.
 - **Keep the structure unless it's broken.** Only restructure when slop removal
   leaves gaps.
-- **State what was cut and why.** "Removed filler" isn't enough — say what it was.
+- **State what was cut and why.** "Removed filler" isn't enough - say what it was.
 - **Check style-feedback.md.** The operator's corrections apply here too.
 - **Search-status for verification.** Verify SEO claims against primary sources.

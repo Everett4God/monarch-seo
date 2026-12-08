@@ -1,13 +1,13 @@
 ---
 name: template-learn
-description: Ingest an existing deliverable template — report, deck, brief, audit, or any recurring document — and produce a reusable blueprint that skills follow to reproduce the exact format. Run once per deliverable type per client.
+description: Ingest an existing deliverable template - report, deck, brief, audit, or any recurring document - and produce a reusable blueprint that skills follow to reproduce the exact format. Run once per deliverable type per client.
 ---
 
 # Template Learn
 
 ## Purpose
 Agency teams have invested real time building deliverable formats that clients expect.
-This skill analyzes an existing deliverable and produces a blueprint — a structured
+This skill analyzes an existing deliverable and produces a blueprint - a structured
 specification that any Monarch skill can follow to reproduce that format exactly.
 
 The goal is automation without format shift. Output produced from a blueprint should
@@ -21,7 +21,7 @@ templates. The agent should work like an associate who studies how the team does
 things before producing anything on their own.
 
 - "Learn this template" / "learn this format"
-- "Here's our [report/brief/deck/audit] — use this format going forward"
+- "Here's our [report/brief/deck/audit] - use this format going forward"
 - When uploading any existing deliverable to a Claude Desktop project for the first time
 - When a skill's built-in output format doesn't match the team's established format
 - **Proactive:** When asked to produce a deliverable and no blueprint exists, ask:
@@ -32,21 +32,21 @@ things before producing anything on their own.
 Run once per deliverable type. The blueprint it produces is saved to the project and
 used by every future session.
 
-**To improve an existing blueprint:** Run `template-learn improve` — the agent reviews
+**To improve an existing blueprint:** Run `template-learn improve` - the agent reviews
 the blueprint against observed usage patterns and proposes specific, evidence-backed
 improvements. See "Improving blueprints" below.
 
 ## What it can learn from
 
 ### Document types
-- **Monthly/quarterly reports** — includes the full data pipeline: sources, filters,
+- **Monthly/quarterly reports** - includes the full data pipeline: sources, filters,
   date logic, acquisition steps, in addition to format/style
-- **Content briefs** — section structure, keyword placement, metadata fields
-- **Technical audits** — checklist structure, severity scales, finding format
-- **SEO news briefs / decks** — slide structure, item format, sourcing display
-- **Strategy documents** — section hierarchy, recommendation format, prioritization
-- **Client presentations** — slide order, data display, talking points format
-- **Any recurring deliverable** — anything produced more than once in the same format
+- **Content briefs** - section structure, keyword placement, metadata fields
+- **Technical audits** - checklist structure, severity scales, finding format
+- **SEO news briefs / decks** - slide structure, item format, sourcing display
+- **Strategy documents** - section hierarchy, recommendation format, prioritization
+- **Client presentations** - slide order, data display, talking points format
+- **Any recurring deliverable** - anything produced more than once in the same format
 
 ### Input formats
 - Uploaded files (PPTX, DOCX, PDF, MD, Google Docs link)
@@ -54,7 +54,7 @@ improvements. See "Improving blueprints" below.
 - Screenshots of a deliverable (use page-reader for visual analysis)
 - Description from memory ("our brief has these sections...")
 
-Best results come from a completed example, not an empty template — a filled-in
+Best results come from a completed example, not an empty template - a filled-in
 deliverable shows how data is actually presented, not just where it goes.
 
 ## Process
@@ -71,9 +71,9 @@ Read the entire deliverable and extract:
 
 **Document skeleton:**
 - Section order (exact sequence, not alphabetical or logical reordering)
-- Section names (exact wording — "Performance Overview" not "Performance Summary")
+- Section names (exact wording - "Performance Overview" not "Performance Summary")
 - Heading hierarchy (H1/H2/H3 nesting)
-- Section lengths (approximate — is this a paragraph section or a data table?)
+- Section lengths (approximate - is this a paragraph section or a data table?)
 - Fixed sections vs. conditional sections (always present vs. only when relevant)
 
 **Data presentation:**
@@ -110,13 +110,13 @@ Read the entire deliverable and extract:
 
 When the deliverable is a recurring report (monthly, quarterly, etc.), also
 identify for each data point:
-- **How to access it** — MCP connector, API, manual export, web UI, or provided by user
-- **Filters and segments** — branded vs. non-branded, landing pages, device, country, etc.
-- **Settings and configurations** — report view, attribution model, date granularity,
+- **How to access it** - MCP connector, API, manual export, web UI, or provided by user
+- **Filters and segments** - branded vs. non-branded, landing pages, device, country, etc.
+- **Settings and configurations** - report view, attribution model, date granularity,
   property/profile selection
-- **Date range logic** — how the reporting period is determined (last full calendar month,
+- **Date range logic** - how the reporting period is determined (last full calendar month,
   rolling 30 days, etc.) and what comparison period is used (MoM, YoY, vs. target)
-- **Acquisition split** — what Monarch can fetch via connectors vs. what the user must
+- **Acquisition split** - what Monarch can fetch via connectors vs. what the user must
   provide manually, with exact export steps for each manual item
 
 This information feeds into the data contract (step 3) and produces the acquisition
@@ -143,17 +143,17 @@ Output a blueprint file in this format:
 # Blueprint: [deliverable name]
 
 **Type:** [monthly report / content brief / audit / deck / etc.]
-**Produces:** [what format — text, PPTX, DOCX, MD]
+**Produces:** [what format - text, PPTX, DOCX, MD]
 **Frequency:** [monthly / per-project / one-time / as-needed]
 **Audience:** [client / internal / stakeholders]
 **Skill(s):** [which Monarch skills use this blueprint]
-**Learned from:** [description of source — "November 2026 monthly report for [client]"]
+**Learned from:** [description of source - "November 2026 monthly report for [client]"]
 
 ## Document structure
 
 ### Section 1: [exact section name]
 - **Position:** [1st section after cover]
-- **Required:** [always / conditional — when?]
+- **Required:** [always / conditional - when?]
 - **Length:** [1 paragraph / half page / full page / varies]
 - **Content type:** [narrative / table / chart / mixed]
 - **Description:** [what this section contains and its purpose]
@@ -218,17 +218,17 @@ has it. When you run [skill name], it will follow this format automatically.
 
 Every skill that produces output checks for blueprints in this order:
 
-1. **Client-specific blueprint** — `blueprint-[deliverable]-[client].md` in project
+1. **Client-specific blueprint** - `blueprint-[deliverable]-[client].md` in project
    knowledge
-2. **Company-wide blueprint** — `blueprint-[deliverable].md` in project knowledge
-3. **Built-in format** — the skill's own default structure
+2. **Company-wide blueprint** - `blueprint-[deliverable].md` in project knowledge
+3. **Built-in format** - the skill's own default structure
 
 When a blueprint exists:
-- Section order follows the blueprint exactly — never reorder
-- Section names use the blueprint's exact wording — never rename
-- Data formatting follows the blueprint's style rules — never invent a different format
-- Voice matches the blueprint — never shift register
-- Visual conventions match — never introduce new formatting patterns
+- Section order follows the blueprint exactly - never reorder
+- Section names use the blueprint's exact wording - never rename
+- Data formatting follows the blueprint's style rules - never invent a different format
+- Voice matches the blueprint - never shift register
+- Visual conventions match - never introduce new formatting patterns
 - Fixed elements are reproduced verbatim
 
 When a blueprint and a skill's built-in format conflict, the blueprint wins. The
@@ -252,37 +252,37 @@ improvements based on observed evidence.
 ### What it looks for
 
 **Structural patterns:**
-- Sections that the operator always removes or skips — may not be needed,
+- Sections that the operator always removes or skips - may not be needed,
   or may need to be conditional instead of required
-- Sections that always get rewritten after delivery — the blueprint's
+- Sections that always get rewritten after delivery - the blueprint's
   description of that section may not match what the team actually wants
-- Sections that are always expanded beyond their blueprint length — the
+- Sections that are always expanded beyond their blueprint length - the
   blueprint may underspecify
-- Section order that the operator consistently rearranges — the blueprint
+- Section order that the operator consistently rearranges - the blueprint
   order may not match the audience's reading flow
 
 **Data presentation:**
-- Numbers or comparisons that the operator always reformats — the
+- Numbers or comparisons that the operator always reformats - the
   blueprint's formatting rules may not match the team's preference
-- Tables that always get additional columns — the data contract may be
+- Tables that always get additional columns - the data contract may be
   missing fields the audience expects
-- Charts that get replaced with a different type — the blueprint's chart
+- Charts that get replaced with a different type - the blueprint's chart
   spec may not fit the data
-- Metric thresholds that always trigger manual annotation — could be
+- Metric thresholds that always trigger manual annotation - could be
   built into the blueprint as conditional formatting rules
 
 **Writing and style:**
-- Tone corrections that repeat across deliverables — the voice spec may
+- Tone corrections that repeat across deliverables - the voice spec may
   need adjustment
-- Jargon that the operator always simplifies or expands — the audience
+- Jargon that the operator always simplifies or expands - the audience
   jargon level may be wrong
-- Recommendation framing that always gets reworded — the blueprint's
+- Recommendation framing that always gets reworded - the blueprint's
   recommendation style may not match how the team presents action items
 
 **Efficiency:**
 - Boilerplate sections that could be fully automated (methodology notes,
   disclaimers, data source descriptions)
-- Data points that are always manually calculated — could be added to the
+- Data points that are always manually calculated - could be added to the
   data contract for automatic acquisition
 - Cross-references between sections that could be linked automatically
 
@@ -294,9 +294,9 @@ Each improvement is presented as:
 ## Proposed improvement: [short name]
 
 **What:** [specific change to the blueprint]
-**Evidence:** [what was observed — be specific: "In the last 3 monthly
+**Evidence:** [what was observed - be specific: "In the last 3 monthly
 reports, the operator removed the 'Methodology' section every time"]
-**Why it helps:** [expected benefit — time saved, better audience fit,
+**Why it helps:** [expected benefit - time saved, better audience fit,
 fewer post-delivery edits]
 **Risk:** [what could go wrong if this change is wrong]
 
@@ -309,7 +309,7 @@ Apply? [yes / no / modify]
   section seems unnecessary" is not evidence. "This section was removed
   in 3 of the last 4 deliverables" is.
 - **Propose, never apply.** The operator approves every change. The
-  blueprint is the team's document — the agent suggests, the team decides.
+  blueprint is the team's document - the agent suggests, the team decides.
 - **Small changes over big rewrites.** One improvement at a time is easier
   to evaluate than a full blueprint overhaul. Batch related changes (e.g.,
   "these three sections are always skipped") but don't mix unrelated ones.
@@ -327,13 +327,13 @@ For monthly/quarterly reports, template-learn produces a complete blueprint that
 includes both the format/style specification and the full data pipeline. The
 blueprint's data contract section is extended with:
 
-- **Acquisition checklist** grouped by source — what Monarch can fetch (via MCP, API,
+- **Acquisition checklist** grouped by source - what Monarch can fetch (via MCP, API,
   browser) vs. what the user provides (exports, screenshots, manual lookups)
-- **Export instructions** — for each manual item, exact steps: where to go, what to
+- **Export instructions** - for each manual item, exact steps: where to go, what to
   click, what filters to set, what format to export
-- **Date logic** — how to calculate the reporting period and comparison periods for
+- **Date logic** - how to calculate the reporting period and comparison periods for
   each data point, so `monthly-report` can determine the correct windows automatically
-- **Connector mapping** — which MCP connectors or APIs serve each data point, with
+- **Connector mapping** - which MCP connectors or APIs serve each data point, with
   fallback to manual export when unavailable
 
 The `monthly-report` skill reads this blueprint to know what to fetch, what to ask
@@ -344,7 +344,7 @@ skipped and template-learn produces a format-only blueprint.
 
 ## Execution rules
 - **Start analyzing the document immediately.** Don't explain what
-  template-learn does. The operator invoked it — they know.
+  template-learn does. The operator invoked it - they know.
 - **Present the blueprint, not the analysis process.** The operator
   sees the finished blueprint and reviews it. They don't need a
   play-by-play of what you noticed.

@@ -1,14 +1,14 @@
 ---
 name: hreflang
-description: International SEO — generate, validate, and implement hreflang tags. Checks for return tags, self-references, valid language-region codes, x-default, and consistency. Recommends implementation method based on CMS and scale.
+description: International SEO - generate, validate, and implement hreflang tags. Checks for return tags, self-references, valid language-region codes, x-default, and consistency. Recommends implementation method based on CMS and scale.
 ---
 
-# Hreflang — International SEO
+# Hreflang - International SEO
 
 Generate hreflang tag sets for international/multilingual sites,
 validate existing implementations, and recommend the right
 implementation method. Handles the most error-prone area of
-technical SEO — hreflang tags break silently, and broken hreflang
+technical SEO - hreflang tags break silently, and broken hreflang
 is worse than no hreflang.
 
 ## Trigger
@@ -16,8 +16,8 @@ is worse than no hreflang.
 - "Generate hreflang tags for [these URLs/pages]"
 - "Validate our hreflang implementation"
 - "Set up hreflang for [our international site]"
-- "Check our hreflang tags — something seems wrong"
-- "We're launching in [new country] — set up the targeting"
+- "Check our hreflang tags - something seems wrong"
+- "We're launching in [new country] - set up the targeting"
 - Called by technical-audit when international/hreflang issues
   are found in the crawl
 
@@ -35,7 +35,7 @@ is worse than no hreflang.
   subdomains (en.example.com) vs. ccTLDs (example.co.uk)
 - CMS and hosting info (determines implementation method)
 - Screaming Frog crawl export with hreflang data (best validation
-  source — shows all tags across all pages)
+  source - shows all tags across all pages)
 
 **Optional:**
 - GSC international targeting settings
@@ -64,10 +64,10 @@ Catalog every language/region version of the site:
 - Region (optional): ISO 3166-1 Alpha-2 code (US, GB, FR, DE, JP)
 - Combined: `language-region` in lowercase (en-us, fr-fr, de-at)
 - **Common errors to catch:**
-  - "us" alone — not valid (that's a region, not a language)
-  - "en-UK" — wrong case (should be en-gb; UK is not an ISO code)
-  - "eng" — wrong (3-letter ISO 639-2, not 639-1)
-  - "zh-hans" — script subtags are not standard hreflang (use
+  - "us" alone - not valid (that's a region, not a language)
+  - "en-UK" - wrong case (should be en-gb; UK is not an ISO code)
+  - "eng" - wrong (3-letter ISO 639-2, not 639-1)
+  - "zh-hans" - script subtags are not standard hreflang (use
     zh for Simplified Chinese targeting China, or zh-tw for Taiwan)
 
 ```
@@ -180,11 +180,11 @@ Hreflang IS needed when:
 - Google is showing the wrong language version in results
 
 Hreflang may NOT be needed when:
-- Separate ccTLDs (example.com vs example.co.uk) — Google infers
+- Separate ccTLDs (example.com vs example.co.uk) - Google infers
   targeting from the TLD. Hreflang can still help but isn't critical.
 - Content is completely different across languages (not translations
-  or equivalents) — hreflang connects equivalents, not related content.
-- Only one language exists — no hreflang needed. Geotargeting in GSC
+  or equivalents) - hreflang connects equivalents, not related content.
+- Only one language exists - no hreflang needed. Geotargeting in GSC
   may suffice.
 ```
 
@@ -219,10 +219,10 @@ Options:
 [Table from A1]
 
 ### Code validation
-[Table from A1 — only if errors found]
+[Table from A1 - only if errors found]
 
 ### Existing tag validation
-[Table from A2 — if validating existing tags]
+[Table from A2 - if validating existing tags]
 Errors found: [n] across [n] pages
 
 ### Error details
@@ -267,11 +267,11 @@ Errors found: [n] across [n] pages
 - **Validate codes first.** Don't generate tags with invalid
   language-region codes. Catch errors before producing output.
 - **Don't generate partial tag sets.** Every page group gets the
-  complete set — all languages plus x-default. A partial set is
+  complete set - all languages plus x-default. A partial set is
   worse than no set.
 - **Don't skip return tag validation.** This is the #1 hreflang
   error. If you can't verify return tags (no crawl data), flag it
-  as "unverified — must crawl to confirm."
+  as "unverified - must crawl to confirm."
 - **Present the tags in copy-paste format.** The implementer needs
   to paste these into the CMS or sitemap. No reformatting needed.
 
@@ -282,20 +282,20 @@ Errors found: [n] across [n] pages
   codes. GB not UK. The hreflang spec uses ISO standards, not
   common abbreviations.
 - **Self-referencing tags are mandatory.** Every page must include
-  an hreflang tag pointing to its own URL. This is not optional —
+  an hreflang tag pointing to its own URL. This is not optional -
   Google requires it.
 - **Return tags are mandatory.** If page A references page B, page
   B must reference page A. Unidirectional hreflang is ignored by
   Google.
 - **x-default should exist.** It tells Google what to show users
   who don't match any specified language-region. Without it, Google
-  guesses — and guesses wrong.
+  guesses - and guesses wrong.
 - **Canonical and hreflang must agree.** A page whose canonical
   points to a different URL should not have hreflang tags. The
   canonical page should have the hreflang instead.
 - **Hreflang URLs must be absolute.** Relative URLs are not valid
   in hreflang tags. Always use full https:// URLs.
-- **Don't mix methods.** Pick HTML, HTTP headers, or sitemap — not
+- **Don't mix methods.** Pick HTML, HTTP headers, or sitemap - not
   two at once. Mixing creates conflicts.
 - **Check style-feedback.md.** Writing preferences apply to any
   narrative sections.

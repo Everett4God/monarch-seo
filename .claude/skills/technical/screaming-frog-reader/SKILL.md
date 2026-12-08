@@ -12,8 +12,8 @@ description: Ingest Screaming Frog crawl CSV exports and return prioritized, act
 - When the operator exports specific tabs (Response Codes, Page Titles, etc.)
 
 ## Connectors used
-- **Screaming Frog MCP** (if available) — preferred; queries the spider directly
-- **CSV export** — standard fallback; operator provides the file
+- **Screaming Frog MCP** (if available) - preferred; queries the spider directly
+- **CSV export** - standard fallback; operator provides the file
 
 If the MCP is connected, offer to pull data live instead of reading an export.
 See `CONNECTORS.md` for setup.
@@ -94,12 +94,12 @@ For each issue category:
 
 ### Critical ([count] issues)
 
-#### [Issue type] — [count] URLs
+#### [Issue type] - [count] URLs
 **Impact:** [why this matters]
 **Examples:**
-- [URL] — [specific issue]
-- [URL] — [specific issue]
-- [URL] — [specific issue]
+- [URL] - [specific issue]
+- [URL] - [specific issue]
+- [URL] - [specific issue]
 **Fix:** [specific action]
 
 ---

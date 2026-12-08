@@ -1,6 +1,6 @@
 ---
 name: bulletproof
-description: Adversarial claim verification — attack every assertion for truth, accuracy, logic, and value. Verdicts are PASSED, CONDITIONAL, or SHOT DOWN.
+description: Adversarial claim verification - attack every assertion for truth, accuracy, logic, and value. Verdicts are PASSED, CONDITIONAL, or SHOT DOWN.
 ---
 
 # Bulletproof
@@ -43,7 +43,7 @@ it matters.
 
 ```
 1. Is this a factual claim?
-   → NO (opinion, recommendation, goal statement): SKIP — not a verifiable
+   → NO (opinion, recommendation, goal statement): SKIP - not a verifiable
      claim. Label "non-factual, no verification needed" and move on.
    → YES: continue.
 
@@ -80,12 +80,12 @@ it matters.
 **Claims that survive triage** go to the full gauntlet with these routing
 hints attached:
 - Source verified in triage → gauntlet section 6 (source integrity) can
-  be abbreviated — the source exists and matches, focus on bias/authority
+  be abbreviated - the source exists and matches, focus on bias/authority
 - Math verified in triage → gauntlet section 1 math checks can be skipped
 - Freshness verified in triage → gauntlet section 2 can be abbreviated
 
 **Claims killed in triage** get a one-line verdict in the output. No
-gauntlet detail needed — the triage check IS the evidence.
+gauntlet detail needed - the triage check IS the evidence.
 
 ---
 
@@ -93,7 +93,7 @@ gauntlet detail needed — the triage check IS the evidence.
 
 Claims that survive triage run through these questions. A failure at any
 point is enough to downgrade or kill the claim. The skill does not stop at
-the first failure — it runs the full gauntlet and reports all issues found.
+the first failure - it runs the full gauntlet and reports all issues found.
 
 The triage routing hints tell you which sections can be abbreviated (the
 triage already checked that aspect). Sections not covered by triage run
@@ -143,12 +143,12 @@ in full.
   - **Cherry-picking:** Selecting data that supports the claim while ignoring data that
     doesn't
   - **Hasty generalization:** Drawing broad conclusions from limited data
-  - **Appeal to authority:** "Expert X said so" is not evidence — what's the data?
+  - **Appeal to authority:** "Expert X said so" is not evidence - what's the data?
   - **False dichotomy:** Presenting two options when more exist
   - **Anchoring:** Over-relying on the first piece of data encountered
   - **Confirmation bias:** Interpreting ambiguous evidence as supporting a pre-existing
     belief
-- **Is the sample size sufficient?** One keyword, one page, one week of data — is that
+- **Is the sample size sufficient?** One keyword, one page, one week of data - is that
   enough to support the claim being made?
 - **Is the comparison valid?** Comparing month-over-month during a seasonal business?
   Comparing a brand term to a non-brand term? Comparing two different date ranges of
@@ -175,12 +175,12 @@ in full.
 - **Is this a Google-confirmed fact or industry speculation?** Label it. These are
   different categories of knowledge and must not be conflated.
 - **Could SERP features explain this?** A traffic change might be caused by a new
-  featured snippet, a lost knowledge panel, AIO expansion, or a SERP layout change —
+  featured snippet, a lost knowledge panel, AIO expansion, or a SERP layout change -
   not a ranking change at all.
 
 ### 5. Value & meaning
 - **Does this claim mean anything?** Some claims are technically true but meaningless.
-  "We rank on page 1 for [extremely long-tail keyword with no volume]" — true, but
+  "We rank on page 1 for [extremely long-tail keyword with no volume]" - true, but
   valueless.
 - **What do we learn from this claim?** If the answer is "nothing actionable," the claim
   doesn't belong in a deliverable.
@@ -188,7 +188,7 @@ in full.
   either inform a decision, support an action, or change understanding. If it does none
   of these, cut it.
 - **Is this claim specific enough to act on?** "We should improve our content" is not a
-  claim — it's a platitude. "Pages with FAQ schema on /products/ saw 12% higher CTR than
+  claim - it's a platitude. "Pages with FAQ schema on /products/ saw 12% higher CTR than
   those without" is actionable.
 - **Is this claim just noise?** Fluctuations within normal variance are not findings.
   A position change from 4.2 to 4.5 over one week is noise, not a decline.
@@ -210,19 +210,19 @@ in full.
 
 ## Output format
 
-**Triage kills** — one-line verdict, no gauntlet detail:
+**Triage kills** - one-line verdict, no gauntlet detail:
 
 ```
 ### Claim: "[the claim, quoted exactly]"
-**Verdict: SHOT DOWN (triage)** — [check that killed it]: [evidence]
+**Verdict: SHOT DOWN (triage)** - [check that killed it]: [evidence]
 ```
 
-**Full mode** — fill every field for each claim that survived triage:
+**Full mode** - fill every field for each claim that survived triage:
 
 ```
 ### Claim: "[the claim, quoted exactly]"
 
-**Triage result:** [survived — routing: sections X, Y abbreviated]
+**Triage result:** [survived - routing: sections X, Y abbreviated]
 
 **Verdict: [PASSED / CONDITIONAL / SHOT DOWN]**
 
@@ -242,19 +242,19 @@ Reason: [specific, factual reason the claim failed]
 Replacement: [a corrected or alternative claim, if one exists]
 ```
 
-**Lite mode** — compact table, one row per claim (triage kills included):
+**Lite mode** - compact table, one row per claim (triage kills included):
 
 ```
 | # | Claim (shortened) | Verdict | Killed by | Action |
 |---|---|---|---|---|
 | 1 | "[first 60 chars]..." | SHOT DOWN (triage) | Bad math: 15% of 100 ≠ 150 | Fix or cut |
 | 2 | "[first 60 chars]..." | SHOT DOWN | Gauntlet §3: post hoc fallacy | Cut |
-| 3 | "[first 60 chars]..." | PASSED | — | — |
+| 3 | "[first 60 chars]..." | PASSED | - | - |
 | 4 | "[first 60 chars]..." | CONDITIONAL | Gauntlet §1: unverifiable | Needs [data] |
 ```
 
 Follow up with full details only for SHOT DOWN and CONDITIONAL claims
-that went through the gauntlet (not triage kills — those are self-evident).
+that went through the gauntlet (not triage kills - those are self-evident).
 
 ## Execution rules
 - **Go straight to the verdict table.** Don't narrate your process. Start with the

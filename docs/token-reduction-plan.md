@@ -1,6 +1,6 @@
 # Token Reduction Plan
 
-**Status:** Draft — planning only, no build yet
+**Status:** Draft - planning only, no build yet
 **Date:** 2026-12-07
 
 Cut Claude token consumption by moving heavy data work (page fetching, HTML
@@ -32,15 +32,15 @@ calls the script, gets back a small JSON summary, and works from that.
 2. Script writes the complete extraction to a file on disk and prints a compact JSON summary to stdout (including `full_data_path` and `source_limits`).
 3. Claude works from the summary for initial analysis. When it needs exact data (to cite a specific URL, verify a number, or drill into an issue), it reads the relevant rows from the full file.
 4. If the script fails (missing dependency, network error), Claude falls back to the current behavior (ask for pasted data or use Playwright directly).
-5. Scripts have no Claude-specific dependencies. They use: `playwright`, `requests`, `csv`, `json`, `sys` — standard or pip-installable.
+5. Scripts have no Claude-specific dependencies. They use: `playwright`, `requests`, `csv`, `json`, `sys` - standard or pip-installable.
 
 ### Shared utilities
 
 A `scripts/lib/` directory at repo root holds shared code:
 
-- `scripts/lib/html_summary.py` — HTML → structured summary (BeautifulSoup-based)
-- `scripts/lib/csv_summary.py` — CSV → stats + top-N rows
-- `scripts/lib/api_helpers.py` — Retry logic, timeout handling, JSON response trimming
+- `scripts/lib/html_summary.py` - HTML → structured summary (BeautifulSoup-based)
+- `scripts/lib/csv_summary.py` - CSV → stats + top-N rows
+- `scripts/lib/api_helpers.py` - Retry logic, timeout handling, JSON response trimming
 
 Skills import from here: `from scripts.lib.html_summary import summarize`.
 
@@ -66,8 +66,8 @@ Playwright also needs `playwright install chromium` after pip install.
 - **Free quota:** 25,000 queries/day, 400 per 100 seconds (per Google Cloud project). *Verify: the official get-started page did not state the quota inline as of 2026-12-07; check the Cloud Console quotas page.*
 - **API key:** Required (free Google Cloud API key).
 - **Returns:** Lighthouse performance score, Core Web Vitals (LCP, INP, CLS), lab data, field data (from CrUX), optimization opportunities.
-- **Limits:** One URL per call. Mobile or desktop, not both — two calls per URL for both. Lab data only if no CrUX field data exists.
-- **Script:** `psi-fetch.py` — takes URL + strategy (mobile/desktop), returns trimmed JSON.
+- **Limits:** One URL per call. Mobile or desktop, not both - two calls per URL for both. Lab data only if no CrUX field data exists.
+- **Script:** `psi-fetch.py` - takes URL + strategy (mobile/desktop), returns trimmed JSON.
 
 ### Chrome UX Report (CrUX) API
 
@@ -75,17 +75,17 @@ Playwright also needs `playwright install chromium` after pip install.
 - **Free quota:** 150 queries/minute per Google Cloud project, no daily cap stated. *Confirmed from official docs 2026-12-07.*
 - **API key:** Required (same Google Cloud key as PSI).
 - **Returns:** Real-user Core Web Vitals (p75 LCP, INP, CLS), good/needs-improvement/poor percentages, by origin or specific URL, by form factor.
-- **Limits:** Data is 28-day rolling average. Only available for origins/URLs with enough traffic. No historical time-series (use CrUX BigQuery dataset for that — free tier of BigQuery covers small queries).
-- **Script:** `crux-fetch.py` — takes origin or URL, returns trimmed JSON.
+- **Limits:** Data is 28-day rolling average. Only available for origins/URLs with enough traffic. No historical time-series (use CrUX BigQuery dataset for that - free tier of BigQuery covers small queries).
+- **Script:** `crux-fetch.py` - takes origin or URL, returns trimmed JSON.
 
 ### Google Search Console API
 
 - **Endpoint:** `https://www.googleapis.com/webmasters/v3/`
 - **Free quota:** ~1,200 queries/day per project. *Verify current limits in Cloud Console.*
-- **Auth:** OAuth 2.0 (not just an API key — requires consent flow). The GSC MCP connector handles this; the script would need a service account or saved refresh token.
+- **Auth:** OAuth 2.0 (not just an API key - requires consent flow). The GSC MCP connector handles this; the script would need a service account or saved refresh token.
 - **Returns:** Search analytics (queries, pages, clicks, impressions, position, CTR), sitemaps, URL inspection.
 - **Limits:** 25,000 rows per query max. 16 months of data. Sampling on high-volume properties.
-- **Script:** Deferred to Phase 2 — OAuth complexity makes this better suited to a service or MCP connector. For now, the export fallback (CSV paste) is the path.
+- **Script:** Deferred to Phase 2 - OAuth complexity makes this better suited to a service or MCP connector. For now, the export fallback (CSV paste) is the path.
 
 ### Wayback Machine Availability API
 
@@ -93,8 +93,8 @@ Playwright also needs `playwright install chromium` after pip install.
 - **Free quota:** No key required. Rate-limited but no published quota. *Could not verify current docs (404 on help page, archive.org blocked from fetch). Assume ~15 req/min based on community reports.*
 - **Auth:** None.
 - **Returns:** Whether a snapshot exists, closest snapshot URL and timestamp.
-- **Limits:** Availability check only — getting the actual archived page requires a second fetch to `web.archive.org/web/<timestamp>/<url>`. No bulk API.
-- **Script:** `wayback-fetch.py` — takes URL + optional date range, returns snapshot list as JSON.
+- **Limits:** Availability check only - getting the actual archived page requires a second fetch to `web.archive.org/web/<timestamp>/<url>`. No bulk API.
+- **Script:** `wayback-fetch.py` - takes URL + optional date range, returns snapshot list as JSON.
 
 ### Summary table
 
@@ -120,12 +120,12 @@ Claude Desktop / CLI
         │
         ▼
   Monarch Service (FastAPI)
-  ├── /render   — Playwright page fetch → JSON summary
-  ├── /psi      — PageSpeed Insights → trimmed JSON
-  ├── /crux     — CrUX API → trimmed JSON
-  ├── /wayback  — Wayback availability → JSON
-  ├── /parse-sf — Upload SF CSV → issue summary JSON
-  └── /parse-gsc — Upload GSC CSV → stats JSON
+  ├── /render   - Playwright page fetch → JSON summary
+  ├── /psi      - PageSpeed Insights → trimmed JSON
+  ├── /crux     - CrUX API → trimmed JSON
+  ├── /wayback  - Wayback availability → JSON
+  ├── /parse-sf - Upload SF CSV → issue summary JSON
+  └── /parse-gsc - Upload GSC CSV → stats JSON
         │
         ▼
   Same Python scripts from Phase 1
@@ -148,7 +148,7 @@ call it the same way they call any other connector.
 > **Work client data should not be routed through a personal server without
 > checking employer policy.** The self-hosted service is for personal sites
 > and side projects. For work clients, use the bundled scripts (Phase 1)
-> or the team's own tool stack. If employer policy allows it, great — but
+> or the team's own tool stack. If employer policy allows it, great - but
 > verify first.
 
 ---
@@ -217,14 +217,14 @@ If no limit applies, `source_limits` is `null`.
 
 ## Build order
 
-1. **`scripts/lib/` shared utilities** — HTML summarizer, CSV summarizer, API helpers
-2. **`fetch-page.py`** — biggest token saver, used by multiple skills
-3. **`psi-fetch.py` + `crux-fetch.py`** — free APIs, low complexity
-4. **`parse-sf-export.py`** — high token savings on crawl data
-5. **`gsc-export-parser.py` + `ga4-export-parser.py`** — export parsers
-6. **`wayback-fetch.py`** — nice-to-have
+1. **`scripts/lib/` shared utilities** - HTML summarizer, CSV summarizer, API helpers
+2. **`fetch-page.py`** - biggest token saver, used by multiple skills
+3. **`psi-fetch.py` + `crux-fetch.py`** - free APIs, low complexity
+4. **`parse-sf-export.py`** - high token savings on crawl data
+5. **`gsc-export-parser.py` + `ga4-export-parser.py`** - export parsers
+6. **`wayback-fetch.py`** - nice-to-have
 7. **Update SKILL.md files** to call scripts and fall back gracefully
-8. **Phase 2 service** — after Phase 1 scripts are stable and tested
+8. **Phase 2 service** - after Phase 1 scripts are stable and tested
 
 ---
 

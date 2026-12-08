@@ -1,6 +1,6 @@
 ---
 name: tool-setup
-description: Discover and configure SEO tool connections — MCP connectors, APIs, browser access, and export workflows. Run during initial setup or when adding a new tool.
+description: Discover and configure SEO tool connections - MCP connectors, APIs, browser access, and export workflows. Run during initial setup or when adding a new tool.
 ---
 
 # Tool Setup
@@ -102,7 +102,7 @@ GSC + GA4 + Screaming Frog (free tier)
   before asking the operator anything.
 - **Present as a checklist.** Connected = checkmark. Missing = one-line
   setup step. One list, not a walkthrough.
-- **Batch the questions.** "Which of these do you have?" — not one at a time.
+- **Batch the questions.** "Which of these do you have?" - not one at a time.
 
 ## Rules
 - **Never store credentials in project files.**

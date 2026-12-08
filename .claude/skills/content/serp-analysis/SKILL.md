@@ -1,11 +1,11 @@
 ---
 name: serp-analysis
-description: Analyze what the search results page actually looks like for a keyword — SERP features present, who owns them, realistic click opportunity, and what format your content needs to capture it. Goes beyond "who ranks" to "what does the battlefield look like."
+description: Analyze what the search results page actually looks like for a keyword - SERP features present, who owns them, realistic click opportunity, and what format your content needs to capture it. Goes beyond "who ranks" to "what does the battlefield look like."
 ---
 
 # SERP Analysis
 
-Analyze the actual search results page for a keyword — not just the
+Analyze the actual search results page for a keyword - not just the
 rankings but the full picture: what features are present, who owns
 them, where the clicks actually go, and what your content needs to
 look like to compete.
@@ -28,7 +28,7 @@ Position 1 means nothing if it's below the fold.
 
 **Strongly recommended:**
 - GSC data for the keyword (your current position, impressions, CTR)
-- Rank tracking data with SERP feature tracking (SEMrush/Ahrefs —
+- Rank tracking data with SERP feature tracking (SEMrush/Ahrefs -
   shows feature presence over time, not just a snapshot)
 
 **Optional:**
@@ -50,19 +50,19 @@ on the live SERP via search.
 ```
 | Feature | Present? | Owner (URL) | Position on page |
 |---|---|---|---|
-| Ads (top) | [yes/no] | — | [above all organic] |
+| Ads (top) | [yes/no] | - | [above all organic] |
 | Featured snippet | [yes/no] | [url] | [above organic #1] |
-| People Also Ask | [yes/no] | — | [position relative to organic] |
+| People Also Ask | [yes/no] | - | [position relative to organic] |
 | Knowledge panel | [yes/no] | [entity] | [right rail] |
-| Local pack | [yes/no] | — | [position] |
-| Image carousel | [yes/no] | — | [position] |
+| Local pack | [yes/no] | - | [position] |
+| Image carousel | [yes/no] | - | [position] |
 | Video results | [yes/no] | [urls] | [position] |
-| Shopping results | [yes/no] | — | [position] |
+| Shopping results | [yes/no] | - | [position] |
 | News/Top stories | [yes/no] | [urls] | [position] |
 | Site links | [yes/no] | [url] | [with which result] |
 | FAQ rich results | [yes/no] | [urls] | [with which results] |
 | How-to rich results | [yes/no] | [url] | [with which result] |
-| Ads (bottom) | [yes/no] | — | [below organic] |
+| Ads (bottom) | [yes/no] | - | [below organic] |
 ```
 
 **A2. Map organic positions with context**
@@ -84,12 +84,12 @@ Based on features present, estimate where clicks go:
 
 ```
 Click distribution estimate:
-- Ads: [low/medium/high — based on ad presence and commercial intent]
+- Ads: [low/medium/high - based on ad presence and commercial intent]
 - Featured snippet: [captures ~8-12% of clicks when present]
 - Organic #1: [~28% without snippet, ~15-20% with snippet above]
 - Organic #2-3: [~15% and ~11% typical, lower with features]
 - People Also Ask: [siphons informational clicks]
-- Zero-click: [% — searcher gets answer from SERP without clicking]
+- Zero-click: [% - searcher gets answer from SERP without clicking]
 
 Realistic organic click opportunity: [assessment]
 ```
@@ -111,9 +111,9 @@ capture it:
 **Featured snippet:**
 - Current owner: [url]
 - Format: [paragraph / list / table]
-- Your eligibility: [yes — your content answers this / no — wrong
-  format / possible — needs restructuring]
-- Action: [specific — "add a definition paragraph under the H2
+- Your eligibility: [yes - your content answers this / no - wrong
+  format / possible - needs restructuring]
+- Action: [specific - "add a definition paragraph under the H2
   'What is X'" or "reformat the comparison as a table"]
 
 **People Also Ask:**
@@ -134,7 +134,7 @@ Based on what's ranking and what features are present:
 
 ```
 **What the SERP tells you to build:**
-- Content type: [the dominant type ranking — guide, comparison,
+- Content type: [the dominant type ranking - guide, comparison,
   tool, etc.]
 - Format requirements: [table for snippet, list for PAA, video
   for carousel]
@@ -148,9 +148,9 @@ Based on what's ranking and what features are present:
 **Your position:** [current rank or "not ranking"]
 **Realistic target:** [what position is achievable given the
   competition and SERP layout]
-**Biggest obstacle:** [the feature or competitor blocking you —
+**Biggest obstacle:** [the feature or competitor blocking you -
   specific]
-**Best opportunity:** [the feature or position most winnable —
+**Best opportunity:** [the feature or position most winnable -
   specific]
 ```
 
@@ -165,8 +165,8 @@ Based on what's ranking and what features are present:
 
 **Search volume:** [MSV if available]
 **Intent:** [informational / commercial / transactional]
-**SERP complexity:** [Low — mostly organic / Medium — 2-3 features /
-  High — features dominate the page]
+**SERP complexity:** [Low - mostly organic / Medium - 2-3 features /
+  High - features dominate the page]
 
 ### SERP layout
 [Feature map table from A1]
@@ -233,7 +233,7 @@ Based on what's ranking and what features are present:
   today's SERP may differ from tomorrow's.
 - **Zero-click is real.** For informational queries with featured
   snippets and PAA boxes, a significant percentage of searchers
-  never click. Don't ignore this — it affects whether the keyword
+  never click. Don't ignore this - it affects whether the keyword
   is worth targeting at all.
 - **Mobile and desktop SERPs differ.** If the analysis is from a
   desktop view, note that mobile may show different features and

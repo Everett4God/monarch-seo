@@ -1,12 +1,12 @@
 ---
 name: log-file-analysis
-description: Analyze server access logs for SEO crawl behavior — bot crawl frequency, status code distribution, crawl waste, budget health. Takes raw logs or Screaming Frog log analyzer exports and produces prioritized crawl optimization recommendations.
+description: Analyze server access logs for SEO crawl behavior - bot crawl frequency, status code distribution, crawl waste, budget health. Takes raw logs or Screaming Frog log analyzer exports and produces prioritized crawl optimization recommendations.
 ---
 
 # Log File Analysis
 
 Analyze server logs to understand how search engine bots crawl the
-site — what they're hitting, what they're missing, what they're
+site - what they're hitting, what they're missing, what they're
 wasting time on, and what to do about it.
 
 ## Trigger
@@ -31,7 +31,7 @@ operator provides a full log file, tell them to pre-filter to bot
 traffic before analysis:
 
 ```
-# Apache/Nginx — extract Googlebot + Bingbot requests
+# Apache/Nginx - extract Googlebot + Bingbot requests
 grep -E '(Googlebot|bingbot|Googlebot-Image|AdsBot-Google|APIs-Google)' access.log > bot-requests.log
 
 # Count lines to estimate size
@@ -82,10 +82,10 @@ Average daily bot requests: [n]
 | 200 | [n] | [%] | [top 3 URLs by frequency] |
 | 301 | [n] | [%] | [top 3] |
 | 302 | [n] | [%] | [top 3] |
-| 304 | [n] | [%] | — |
-| 404 | [n] | [%] | [top 5 — these matter most] |
+| 304 | [n] | [%] | - |
+| 404 | [n] | [%] | [top 5 - these matter most] |
 | 410 | [n] | [%] | [top 3] |
-| 500 | [n] | [%] | [top 5 — server errors are urgent] |
+| 500 | [n] | [%] | [top 5 - server errors are urgent] |
 | 503 | [n] | [%] | [top 3] |
 ```
 
@@ -118,11 +118,11 @@ or don't return useful content. Flag each type:
 | Parameter URLs (?page=, ?sort=, ?filter=) | [n] | [%] | [examples] |
 | Faceted navigation | [n] | [%] | [examples] |
 | Paginated archives (/page/2, /page/3...) | [n] | [%] | [examples] |
-| Crawled but noindexed | [n] | [%] | [examples — if indexability data available] |
+| Crawled but noindexed | [n] | [%] | [examples - if indexability data available] |
 | Crawled but redirecting | [n] | [%] | [examples] |
 | Crawled but 404ing | [n] | [%] | [examples] |
 | Internal search results (?s=, ?q=) | [n] | [%] | [examples] |
-| Resource files (CSS/JS/fonts) | [n] | [%] | — |
+| Resource files (CSS/JS/fonts) | [n] | [%] | - |
 
 Total crawl waste: [n] requests ([%] of bot traffic)
 ```
@@ -134,8 +134,8 @@ Compare URLs in the sitemap against URLs bots actually crawled:
 ```
 URLs in sitemap: [n]
 URLs in sitemap that bots crawled: [n] ([%])
-URLs in sitemap NOT crawled by bots: [n] ([%]) — discovery issue
-URLs crawled by bots NOT in sitemap: [n] — orphan/unlisted pages
+URLs in sitemap NOT crawled by bots: [n] ([%]) - discovery issue
+URLs crawled by bots NOT in sitemap: [n] - orphan/unlisted pages
 ```
 
 ---
@@ -157,8 +157,8 @@ Based on Part A data:
 - Are low-value sections consuming disproportionate crawl budget?
 
 **Crawl frequency vs. importance:**
-- High-importance pages crawled <1x/day: [list — these need attention]
-- Low-importance pages crawled >5x/day: [list — wasting budget]
+- High-importance pages crawled <1x/day: [list - these need attention]
+- Low-importance pages crawled >5x/day: [list - wasting budget]
 ```
 
 **B2. Correlate with rankings (if data available)**
@@ -176,7 +176,7 @@ Prioritized by impact on crawl efficiency:
 **Priority 1: [category]**
 Issue: [what's happening]
 Impact: [n] wasted requests/day ([%] of budget)
-Fix: [specific action — exact robots.txt rule, URL parameter
+Fix: [specific action - exact robots.txt rule, URL parameter
 handling in GSC, canonical tag, etc.]
 Risk: [what could go wrong if implemented incorrectly]
 
@@ -231,8 +231,8 @@ Total waste: [n] requests ([%])
 | [type] | [n] | [%] | [one-line fix] |
 
 **Top issues:**
-1. [issue] — [impact] — [fix]
-2. [issue] — [impact] — [fix]
+1. [issue] - [impact] - [fix]
+2. [issue] - [impact] - [fix]
 ```
 
 ## Execution rules
@@ -255,7 +255,7 @@ Total waste: [n] requests ([%])
   problems.
 - **Blocking orphan pages ≠ fixing orphan pages.** If bots are
   crawling pages not in the sitemap, the fix might be adding
-  internal links or removing the pages — not just blocking the
+  internal links or removing the pages - not just blocking the
   crawl.
 - **Bot identification must be accurate.** Googlebot has specific
   user agent strings. Don't count non-Google bots as Googlebot.

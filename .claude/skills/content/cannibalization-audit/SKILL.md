@@ -1,11 +1,11 @@
 ---
 name: cannibalization-audit
-description: Identify pages competing for the same keywords or delivering the same message. Two-layer detection — structural/verbal similarity (shared words, keywords, headings) and semantic/message similarity (different words, same meaning). Groups cannibalizing pages into clusters with consolidation recommendations.
+description: Identify pages competing for the same keywords or delivering the same message. Two-layer detection - structural/verbal similarity (shared words, keywords, headings) and semantic/message similarity (different words, same meaning). Groups cannibalizing pages into clusters with consolidation recommendations.
 ---
 
 # Cannibalization Audit
 
-Find pages on the same site that compete with each other — either
+Find pages on the same site that compete with each other - either
 because they target the same keywords or because they deliver the same
 message to the same audience, even when the words are different.
 
@@ -17,27 +17,27 @@ both the obvious (same keywords) and the hidden (same message).
 
 - "Are any of our pages cannibalizing each other?"
 - "Check for cannibalization on [keyword/topic/page group]"
-- "These pages seem to overlap — which one should rank?"
+- "These pages seem to overlap - which one should rank?"
 - "Cannibalization audit for [site/section]"
 - "Find duplicate or competing pages"
 
 ## Inputs
 
 **Required (at least one):**
-- Screaming Frog crawl export (best — gives titles, H1s, word count,
+- Screaming Frog crawl export (best - gives titles, H1s, word count,
   URL structure, internal links for the whole site)
-- GSC export (queries + pages — shows which pages Google ranks for
+- GSC export (queries + pages - shows which pages Google ranks for
   which queries)
 - List of URLs to compare (minimum viable input)
 
 **Strongly recommended:**
-- GSC query data with page-level breakdown — this is the single best
+- GSC query data with page-level breakdown - this is the single best
   signal for cannibalization. When Google ranks different pages for
   the same query across different time periods, that's cannibalization.
 - Keyword mapping (which keywords are assigned to which URLs)
 
 **Optional (adds depth):**
-- Rank tracking data (SEMrush/Ahrefs — position history per URL per
+- Rank tracking data (SEMrush/Ahrefs - position history per URL per
   keyword, showing URL flipping)
 - On-page content (via page-reader or crawl export with body text)
 - Internal linking data (which pages link to which)
@@ -47,13 +47,13 @@ both the obvious (same keywords) and the hidden (same message).
 The audit runs in two parts. Part A is mechanical pattern matching
 that any model can execute efficiently. Part B is semantic reasoning
 that runs only on the clusters Part A identifies. This keeps token
-use low — deep comparison happens on 10-20 flagged pages, not 200.
+use low - deep comparison happens on 10-20 flagged pages, not 200.
 
 ---
 
 ### Part A: Mechanical detection (pattern matching)
 
-Run these checks in order. Each produces candidate clusters — groups
+Run these checks in order. Each produces candidate clusters - groups
 of 2+ pages that may be cannibalizing.
 
 **A1. GSC query overlap (strongest signal)**
@@ -111,7 +111,7 @@ Output:
 
 ```
 For each URL group sharing a path pattern:
-  → /services/X and /solutions/X — different words, same structure?
+  → /services/X and /solutions/X - different words, same structure?
   → /blog/keyword-A and /blog/keyword-B where A and B are synonyms?
   → /locations/city-A and /locations/city-B with identical templates?
   → Flag structurally suspicious pairs
@@ -151,11 +151,11 @@ If candidate clusters found: proceed to Part B.
 
 ---
 
-### Part B: Semantic analysis (reasoning — per cluster)
+### Part B: Semantic analysis (reasoning - per cluster)
 
 For each candidate cluster from Part A, determine whether the pages
 actually deliver the same message. This is where model reasoning
-matters — different words can carry the same meaning, and the same
+matters - different words can carry the same meaning, and the same
 words can serve different intents.
 
 **B1. Read the pages**
@@ -197,7 +197,7 @@ For each pair of pages in the cluster:
 | High | High | Full duplicate | Consolidate or redirect |
 | High | Low | Keyword overlap, different intent | Differentiate targeting |
 | Low | High | Hidden cannibalization | Consolidate or differentiate messaging |
-| Low | Low | False positive — not cannibalizing | Remove from report |
+| Low | Low | False positive - not cannibalizing | Remove from report |
 | Medium | Medium | Partial cannibalization | Evaluate which page serves the intent better |
 ```
 
@@ -212,7 +212,7 @@ Signals for the winner:
 - **Better position history** (Google already prefers it)
 - **More comprehensive content** (better satisfies intent)
 - **Better URL structure** (shorter, cleaner, in the right section)
-- **Better engagement metrics** (lower bounce, more time on page — if available)
+- **Better engagement metrics** (lower bounce, more time on page - if available)
 
 If signals are split or unclear, present the tradeoff to the operator
 and let them decide.
@@ -232,7 +232,7 @@ and let them decide.
 
 ---
 
-### Cluster [n]: [descriptive name — the shared topic/intent]
+### Cluster [n]: [descriptive name - the shared topic/intent]
 
 **Classification:** [Full duplicate / Hidden cannibalization / Keyword
 overlap / Partial cannibalization]
@@ -240,17 +240,17 @@ overlap / Partial cannibalization]
 
 | URL | Title | Verbal sim. | Semantic sim. | Backlinks | Int. links | Avg. position |
 |---|---|---|---|---|---|---|
-| [url] ★ | [title] | — | — | [n] | [n] | [n] |
+| [url] ★ | [title] | - | - | [n] | [n] | [n] |
 | [url] | [title] | [H/M/L vs ★] | [H/M/L vs ★] | [n] | [n] | [n] |
 
 ★ = recommended primary page
 
 **Why these cannibalize:** [2-3 sentences: what the pages share and
-why Google would see them as competing. Specific — quote shared
+why Google would see them as competing. Specific - quote shared
 phrases or describe the shared message.]
 
 **Recommendation:**
-- **Keep:** [URL] — [why this one wins]
+- **Keep:** [URL] - [why this one wins]
 - **Action for others:**
   - [URL]: [consolidate into winner / 301 redirect to winner /
     rewrite to target different intent / noindex / merge specific
@@ -273,7 +273,7 @@ phrases or describe the shared message.]
 | [name] | [classification] | [n] | [action] | [High/Medium/Low] |
 
 ### Implementation order
-1. [highest priority action — why first]
+1. [highest priority action - why first]
 2. [next]
 3. [next]
 ```

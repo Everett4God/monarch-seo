@@ -8,10 +8,10 @@ Sources:
 
 ## Crawlers
 Two distinct crawlers:
-- **PerplexityBot** — Main crawler for indexing. Respects robots.txt. Blocking it
+- **PerplexityBot** - Main crawler for indexing. Respects robots.txt. Blocking it
   prevents full/partial text indexing, but Perplexity may still index domain name,
   headline, and a short summary of blocked pages.
-- **Perplexity-User** — User-triggered fetcher, activated when a user queries and
+- **Perplexity-User** - User-triggered fetcher, activated when a user queries and
   Perplexity fetches in real time. Third-party reports (Cloudflare) indicate this
   fetcher may not respect robots.txt. Verify against current Perplexity documentation.
 
@@ -38,7 +38,7 @@ Two distinct crawlers:
 
 ## Known controversies
 - Cloudflare alleged Perplexity used undeclared crawlers to bypass robots.txt (2024)
-- Perplexity's current documentation and past practices may differ — treat current
+- Perplexity's current documentation and past practices may differ - treat current
   docs as authoritative over historical reports
 
 ## Gaps

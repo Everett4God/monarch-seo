@@ -8,15 +8,15 @@ Flag for manual re-verification.
 ## How ChatGPT Search works
 - Any public website can appear in ChatGPT search results
 - ChatGPT search uses Bing's index (confirmed by OpenAI, corroborated by third-party
-  testing — though some tests suggest Google may also be used in some cases)
+  testing - though some tests suggest Google may also be used in some cases)
 
 ## Crawlers
 Two separate crawlers with different purposes:
-- **OAI-SearchBot** — Used for search/citations. Block via robots.txt to remove from
+- **OAI-SearchBot** - Used for search/citations. Block via robots.txt to remove from
   ChatGPT search results.
-- **GPTBot** — Used for model training data. Block via robots.txt to exclude from
+- **GPTBot** - Used for model training data. Block via robots.txt to exclude from
   training. Blocking GPTBot does NOT affect search visibility.
-- These are independent — block one or both depending on your preference
+- These are independent - block one or both depending on your preference
 
 ## Robots.txt
 - Allow OAI-SearchBot to appear in ChatGPT search results
@@ -30,7 +30,7 @@ Two separate crawlers with different purposes:
 ## Ranking / visibility guidance
 - **OpenAI has NOT published detailed ranking or visibility guidelines**
 - No official guidance on how to rank higher in ChatGPT search results
-- Since it relies on Bing's index, Bing SEO best practices likely apply — but this is
+- Since it relies on Bing's index, Bing SEO best practices likely apply - but this is
   inference, not confirmed by OpenAI
 - Do not present this inference as fact in deliverables
 

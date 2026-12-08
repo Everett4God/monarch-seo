@@ -1,7 +1,7 @@
 # Monarch SEO Agent
 
 An AI-powered SEO assistant that handles keyword research, content strategy, technical
-SEO, reporting, and more — all through plain conversation. Works with your team's
+SEO, reporting, and more - all through plain conversation. Works with your team's
 existing templates and improves them over time.
 
 ---
@@ -58,13 +58,13 @@ Skills load automatically from `.claude/skills/`. When working on a specific
 client, reference their project directory for client-specific context.
 
 **One client per project directory.** Never mix client data across directories.
-Client data stays inside their project — never shared, never referenced from
+Client data stays inside their project - never shared, never referenced from
 another client's work.
 
 ### Step 4: Teach it your templates
 
-Upload a completed example of any deliverable you produce — monthly report, content
-brief, audit, deck — and say **"learn this template."** Monarch analyzes the format
+Upload a completed example of any deliverable you produce - monthly report, content
+brief, audit, deck - and say **"learn this template."** Monarch analyzes the format
 and builds a blueprint it follows exactly from then on.
 
 This is the most important step. Do it before producing any deliverables. Blueprints
@@ -86,7 +86,7 @@ invoke a skill by name (e.g., `/technical:technical-audit`).
 ## Option B: Claude Desktop Projects (no CLI needed)
 
 Best for: non-technical users, teams that only use the Claude Desktop chat interface.
-All skill logic is provided as project instructions — no file system access needed.
+All skill logic is provided as project instructions - no file system access needed.
 
 ### Step 1: Generate the Projects setup file
 
@@ -97,7 +97,7 @@ cd monarch-seo
 python3 build/generate-projects-setup.py
 ```
 
-This produces `SETUP-projects.md` — a single file with all skill logic inlined.
+This produces `SETUP-projects.md` - a single file with all skill logic inlined.
 The generator auto-compacts when the output exceeds the Projects character limit
 (~200K), stripping output format examples while preserving all process rules and
 behavioral instructions. Force compact mode with `--compact`.
@@ -125,10 +125,10 @@ in the repo.
 
 In your project instructions, you'll see sections for:
 
-- **Brand & style guide** — Fill in voice, terminology, formatting rules. If the
+- **Brand & style guide** - Fill in voice, terminology, formatting rules. If the
   client has a brand guide document, upload it to the project.
-- **Scope of work** — Fill in what's in scope, out of scope, deliverables, and KPIs.
-- **Output templates** — Upload a completed deliverable and say "learn this template."
+- **Scope of work** - Fill in what's in scope, out of scope, deliverables, and KPIs.
+- **Output templates** - Upload a completed deliverable and say "learn this template."
   Monarch analyzes the format and builds a blueprint. Save the blueprint file back to
   the project.
 
@@ -136,9 +136,9 @@ In your project instructions, you'll see sections for:
 
 Say **"set up tools"** and Monarch walks you through connecting whatever SEO tools
 you have:
-- **Live connectors** (MCP) — automatic data when available
-- **API access** — for tools with APIs
-- **Manual export** — Monarch gives you exact click-by-click steps to pull the data
+- **Live connectors** (MCP) - automatic data when available
+- **API access** - for tools with APIs
+- **Manual export** - Monarch gives you exact click-by-click steps to pull the data
 
 You don't need all tools on day one. Monarch adapts to what's available.
 
@@ -182,28 +182,28 @@ Type **"monarch help"** in any conversation for the full guide. Quick examples:
 ### Technical
 - "Run a technical audit on [site]"
 - "Generate schema markup for our [page type] page"
-- "Build a redirect map — here are the old URLs and new URLs"
-- "Analyze our backlink profile — here's the Ahrefs export"
+- "Build a redirect map - here are the old URLs and new URLs"
+- "Analyze our backlink profile - here's the Ahrefs export"
 - "Analyze our server logs for crawl behavior"
 - "Generate hreflang tags for our international pages"
 
 ### Reporting
-- "Write this month's SEO report — here are the numbers"
+- "Write this month's SEO report - here are the numbers"
 - "Build the news brief for [month]"
 - "Break down the latest Google algorithm update"
 
 ### Quality
-- "Bulletproof this" — verify every claim in a document
-- "Unslopify this" — clean up a sloppy deliverable
-- "Learn this template" — teach Monarch your format
-- "Improve this template" — suggest evidence-based improvements
+- "Bulletproof this" - verify every claim in a document
+- "Unslopify this" - clean up a sloppy deliverable
+- "Learn this template" - teach Monarch your format
+- "Improve this template" - suggest evidence-based improvements
 
 ---
 
 ## Customizing Monarch
 
 ### Change the persona
-Monarch has a default personality — strategic, confident, concise. Edit `PERSONA.md`
+Monarch has a default personality - strategic, confident, concise. Edit `PERSONA.md`
 (Claude Code) or the Persona section in your project instructions (Projects) to change
 the voice. Keep the five sections: Identity / Voice / Habits / Never / Override.
 

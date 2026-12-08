@@ -6,13 +6,13 @@ description: Analyze a site's backlink profile from Ahrefs/SEMrush/Majestic expo
 # Backlink Analysis
 
 Take a backlink export and turn it into an actionable profile
-assessment — health, risks, assets, and opportunities. Not a data
+assessment - health, risks, assets, and opportunities. Not a data
 dump, but a diagnosis with specific next steps.
 
 ## Trigger
 
 - "Analyze our backlink profile"
-- "Here's our Ahrefs export — what's our link health?"
+- "Here's our Ahrefs export - what's our link health?"
 - "Find link building opportunities from this data"
 - "Check for toxic backlinks"
 - "Compare our backlinks to [competitor]"
@@ -29,7 +29,7 @@ dump, but a diagnosis with specific next steps.
 
 **Strongly recommended:**
 - Competitor backlink exports (for gap analysis)
-- Current disavow file (if one exists — to check coverage)
+- Current disavow file (if one exists - to check coverage)
 - Site crawl or sitemap (to match backlinks to live pages)
 
 **Optional:**
@@ -50,7 +50,7 @@ Unique referring domains: [n]
 ```
 
 Remove exact duplicate rows. Flag if the export is truncated
-(many tools cap at 100K rows). Note the export date — backlink
+(many tools cap at 100K rows). Note the export date - backlink
 data ages fast.
 
 **A2. Classify link types**
@@ -104,7 +104,7 @@ Flag if exact match is disproportionate.
 
 **A5. Flag potentially toxic links**
 
-Scan for these patterns — each is a signal, not proof. Multiple
+Scan for these patterns - each is a signal, not proof. Multiple
 signals on the same domain increase confidence:
 
 ```
@@ -148,11 +148,11 @@ Synthesize Part A into an overall assessment:
 **Profile health:** [Strong / Moderate / Weak / At risk]
 
 **Strengths:**
-- [specific — "12 links from DR 80+ news sites, all editorial"]
+- [specific - "12 links from DR 80+ news sites, all editorial"]
 - [specific]
 
 **Concerns:**
-- [specific — "anchor text is 22% exact match 'best seo tools',
+- [specific - "anchor text is 22% exact match 'best seo tools',
   well above natural range"]
 - [specific]
 
@@ -163,7 +163,7 @@ Synthesize Part A into an overall assessment:
 
 **B2. Strongest link assets**
 
-Identify the most valuable backlinks — these are worth protecting:
+Identify the most valuable backlinks - these are worth protecting:
 
 ```
 | Referring domain | DR | Link type | Why valuable |
@@ -180,7 +180,7 @@ DR 90 link from a generic directory.
 If competitor data is provided:
 
 ```
-**Competitor gap — domains linking to them but not you:**
+**Competitor gap - domains linking to them but not you:**
 | Domain | DR | Links to competitor | Opportunity type |
 |---|---|---|---|
 | [domain] | [n] | [n] | [guest post / resource page / broken link / mention] |
@@ -202,9 +202,9 @@ If no competitor data:
 
 ```
 **Disavow action:**
-- **High confidence toxic (disavow):** [n] domains — [specific pattern]
-- **Investigate first:** [n] domains — signals present but not conclusive
-- **Ignore:** [n] flagged domains — low risk, not worth the effort
+- **High confidence toxic (disavow):** [n] domains - [specific pattern]
+- **Investigate first:** [n] domains - signals present but not conclusive
+- **Ignore:** [n] flagged domains - low risk, not worth the effort
 - **Already in disavow file:** [n] domains (if disavow provided)
 
 **Total recommended disavow additions:** [n] domains
@@ -271,13 +271,13 @@ If no competitor data:
 - **Start with the inventory.** Don't assess health until you have
   the full picture from Part A.
 - **Don't flag every low-DA link as toxic.** Low authority alone is
-  not toxic. It needs additional signals — link farm pattern, keyword
+  not toxic. It needs additional signals - link farm pattern, keyword
   spam, burst acquisition. A DR 5 local business directory is
   legitimate.
 - **Don't recommend mass disavow.** Be surgical. Each disavow
   recommendation needs specific evidence. "These 15 domains show
   PBN patterns: identical templates, keyword-stuffed anchors, and
-  burst acquisition" — not "these 200 domains have low DA."
+  burst acquisition" - not "these 200 domains have low DA."
 - **Competitor gap is actionable only with feasible paths.** Don't
   list 500 competitor domains. Focus on the 10-20 where you can
   realistically earn a link (resource pages, guest post

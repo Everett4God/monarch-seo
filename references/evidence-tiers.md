@@ -28,7 +28,7 @@ Studies, experiments, and data-driven findings from credible sources.
   studies from reputable SEO research firms (with methodology
   disclosed), official case studies
 - **Standard:** Must have published methodology, sample size, and
-  limitations. The source's methodology must be assessable — if you
+  limitations. The source's methodology must be assessable - if you
   can't evaluate how they reached the conclusion, it doesn't qualify.
 - **Action:** Can be added to reference files as a **research note**
   (clearly labeled as research, not confirmed platform guidance).
@@ -41,7 +41,7 @@ Studies, experiments, and data-driven findings from credible sources.
   > Limitation: [key caveat]
   ```
 - **Examples:** "Analysis of 10M URLs found pages with FAQ schema
-  had 12% higher CTR" — a research finding, not a confirmed ranking
+  had 12% higher CTR" - a research finding, not a confirmed ranking
   factor
 
 ## Tier 3: Industry reporting
@@ -70,7 +70,7 @@ single-site experiments, opinions from SEO practitioners.
 - **Sources:** Twitter/X threads, Reddit discussions, individual
   blog posts without methodology, conference talks (unless by
   platform employees making official statements)
-- **Standard:** None — these are unverified by definition.
+- **Standard:** None - these are unverified by definition.
 - **Action:** Cannot update reference files. Log in weekly review
   only if the topic is worth watching. Never cite as evidence.
 - **Note:** A claim doesn't become Tier 2 just because a well-known
@@ -78,9 +78,9 @@ single-site experiments, opinions from SEO practitioners.
 
 ## Skills that use this system
 
-- `monarch-tasks` — classifies weekly findings
-- `feed-update` — classifies article claims
-- `algorithm-update` — tags every assertion in the analysis
-- `seo-news-brief` — sources each news item
-- `bulletproof` — evaluates claim evidence quality
-- `search-status` — verifies against tier-appropriate sources
+- `monarch-tasks` - classifies weekly findings
+- `feed-update` - classifies article claims
+- `algorithm-update` - tags every assertion in the analysis
+- `seo-news-brief` - sources each news item
+- `bulletproof` - evaluates claim evidence quality
+- `search-status` - verifies against tier-appropriate sources

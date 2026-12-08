@@ -40,8 +40,8 @@ Check Claude Desktop MCP marketplace. Community MCP servers may exist.
 
 ## Notes
 - Significantly cheaper than SEMrush or Ahrefs for bulk data pulls.
-- Pay-per-task pricing — costs scale with usage, not a flat subscription.
+- Pay-per-task pricing - costs scale with usage, not a flat subscription.
 - Best suited for teams comfortable with API configuration or when high-volume
   keyword data is needed.
-- Good complement to SEMrush/Ahrefs rather than a full replacement — it lacks
+- Good complement to SEMrush/Ahrefs rather than a full replacement - it lacks
   the web UI for ad-hoc exploration.

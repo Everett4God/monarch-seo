@@ -1,6 +1,6 @@
 ---
 name: redirect-mapper
-description: Build a validated redirect map from old URLs to new URLs. Checks for chains, loops, intent mismatches, and orphaned pages. Flags high-value pages needing extra care. Outputs an implementation-ready map — not just old → new, but validated and prioritized.
+description: Build a validated redirect map from old URLs to new URLs. Checks for chains, loops, intent mismatches, and orphaned pages. Flags high-value pages needing extra care. Outputs an implementation-ready map - not just old → new, but validated and prioritized.
 ---
 
 # Redirect Mapper
@@ -13,7 +13,7 @@ and flags high-value pages that need extra care during migration.
 
 - "Build a redirect map for [migration/restructure]"
 - "Map these old URLs to the new ones"
-- "We're changing our URL structure — build the redirects"
+- "We're changing our URL structure - build the redirects"
 - "Site migration redirect map for [domain change]"
 - Called by technical-audit when redirect issues are found
 
@@ -31,7 +31,7 @@ and flags high-value pages that need extra care during migration.
   are indexable)
 - GA4 traffic data for old URLs (identifies high-traffic pages
   needing careful mapping)
-- Backlink data (Ahrefs/SEMrush — identifies pages with external
+- Backlink data (Ahrefs/SEMrush - identifies pages with external
   authority)
 
 **Optional:**
@@ -58,17 +58,17 @@ From the crawl export, sitemap, or provided list:
 ```
 | New URL | Title | Status | Indexable? |
 |---|---|---|---|
-| [url] | [title] | [200/etc.] | [yes / no — noindex, canonical elsewhere, etc.] |
+| [url] | [title] | [200/etc.] | [yes / no - noindex, canonical elsewhere, etc.] |
 ```
 
 **A3. Match old to new**
 
 Three matching methods, in priority order:
 
-1. **Explicit mapping** — if the operator provided old → new pairs,
+1. **Explicit mapping** - if the operator provided old → new pairs,
    use them. These override automatic matching.
 
-2. **URL pattern matching** — identify systematic URL changes:
+2. **URL pattern matching** - identify systematic URL changes:
    ```
    Pattern: /blog/{slug} → /resources/articles/{slug}
    Pattern: /services/{name} → /solutions/{name}
@@ -77,17 +77,17 @@ Three matching methods, in priority order:
    Pattern rules catch the bulk of redirects in a restructure.
    List each pattern with a count of URLs it matches.
 
-3. **Content/title matching** — for URLs that don't match by pattern,
+3. **Content/title matching** - for URLs that don't match by pattern,
    match by title similarity or content overlap. Flag these as
-   "inferred — verify" since they're less certain.
+   "inferred - verify" since they're less certain.
 
 ```
 | Old URL | New URL | Match method | Confidence |
 |---|---|---|---|
 | [url] | [url] | Explicit | High |
 | [url] | [url] | Pattern: /blog/ → /resources/ | High |
-| [url] | [url] | Title match | Medium — verify |
-| [url] | — | No match | — |
+| [url] | [url] | Title match | Medium - verify |
+| [url] | - | No match | - |
 ```
 
 **A4. Identify unmapped URLs**
@@ -180,7 +180,7 @@ For each new URL:
 Multiple redirects to same destination: [count]
 | New URL | Old URLs pointing here | Intentional? |
 |---|---|---|
-| [url] | [n] old URLs | [yes — consolidation / review — may be error] |
+| [url] | [n] old URLs | [yes - consolidation / review - may be error] |
 ```
 
 ---
@@ -233,7 +233,7 @@ Pages where a broken or wrong redirect costs the most:
 [High-value table from C1]
 
 ### Pattern rules
-[For server config — each pattern with example match]
+[For server config - each pattern with example match]
 ```
 # Pattern: /blog/{slug} → /resources/articles/{slug}
 # Matches: [n] URLs
@@ -252,7 +252,7 @@ RedirectMatch 301 ^/blog/(.*)$ /resources/articles/$1
 [Table with recommendations per URL]
 
 ### Implementation notes
-- [server-specific guidance if known — Apache, Nginx, Cloudflare, etc.]
+- [server-specific guidance if known - Apache, Nginx, Cloudflare, etc.]
 - [recommended testing process]
 - [rollback plan]
 ```
@@ -271,7 +271,7 @@ RedirectMatch 301 ^/blog/(.*)$ /resources/articles/$1
 | Chains | [n] | Fixed in map |
 | Mismatches | [n] | Review needed |
 
-**High priority:** [n] redirects flagged — [brief reason]
+**High priority:** [n] redirects flagged - [brief reason]
 ```
 
 Full map available on request.

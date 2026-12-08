@@ -1,13 +1,13 @@
 ---
 name: algorithm-update
-description: Structured analysis document for a specific Google algorithm update. Separates confirmed facts from industry speculation from your own analysis. Produces a reference document for clients, team, or future comparison — not a news summary.
+description: Structured analysis document for a specific Google algorithm update. Separates confirmed facts from industry speculation from your own analysis. Produces a reference document for clients, team, or future comparison - not a news summary.
 ---
 
 # Algorithm Update Analysis
 
 Produce a full investigation and response document for a specific
 Google algorithm update. This is the reference document your team
-reads when a client asks "what happened to our traffic" — not a
+reads when a client asks "what happened to our traffic" - not a
 news slide, but the deep analysis.
 
 seo-news-brief covers "what happened this week." This skill covers
@@ -15,10 +15,10 @@ seo-news-brief covers "what happened this week." This skill covers
 
 ## Trigger
 
-- "Google just rolled out [update name] — analyze it"
-- "Our traffic dropped after the [update] — what happened?"
+- "Google just rolled out [update name] - analyze it"
+- "Our traffic dropped after the [update] - what happened?"
 - "Write up an analysis of the [month/year] core update"
-- "Client is asking about the [update] — build the response doc"
+- "Client is asking about the [update] - build the response doc"
 - "What do we know about the latest algorithm update?"
 
 ## Inputs
@@ -33,7 +33,7 @@ seo-news-brief covers "what happened this week." This skill covers
 - Official Google statements (links or pasted text)
 
 **Optional:**
-- Industry analysis articles (operator provides — the skill doesn't
+- Industry analysis articles (operator provides - the skill doesn't
   search for speculation)
 - Competitor traffic/ranking changes (from visibility tools)
 - Site-specific context ("we just did a migration" / "we published
@@ -50,33 +50,33 @@ seo-news-brief covers "what happened this week." This skill covers
 **Announced:** [date, source] or "not officially announced"
 **Rollout started:** [date, source]
 **Rollout completed:** [date, source] or "still rolling out"
-**Previous update of this type:** [name, date — for comparison]
+**Previous update of this type:** [name, date - for comparison]
 ```
 
 If the update hasn't been officially confirmed by Google, say so
 plainly. Don't treat industry speculation as confirmation.
 
-### 2. Catalog what's known — by evidence tier
+### 2. Catalog what's known - by evidence tier
 
 Separate every piece of information into tiers:
 
-**Tier 1 — Confirmed (official Google source):**
-- [fact] — Source: [Google blog post / Search Central doc / 
+**Tier 1 - Confirmed (official Google source):**
+- [fact] - Source: [Google blog post / Search Central doc / 
   Danny Sullivan tweet / Google SearchLiaison], [date]
-- [fact] — Source: [source], [date]
+- [fact] - Source: [source], [date]
 
-**Tier 2 — Observed (data-backed):**
-- [observation] — Source: [your data / named tool data / named
+**Tier 2 - Observed (data-backed):**
+- [observation] - Source: [your data / named tool data / named
   third-party study], [date]
-- [observation] — Source: [source], [date]
+- [observation] - Source: [source], [date]
 
-**Tier 3 — Reported (industry sources):**
-- [claim] — Source: [publication/person], [date]
+**Tier 3 - Reported (industry sources):**
+- [claim] - Source: [publication/person], [date]
   Corroboration: [supported by your data? / contradicted? / untested?]
 
-**Tier 4 — Analysis (your assessment):**
-- [interpretation] — Based on: [which Tier 1-3 items support this]
-- [interpretation] — Based on: [evidence]
+**Tier 4 - Analysis (your assessment):**
+- [interpretation] - Based on: [which Tier 1-3 items support this]
+- [interpretation] - Based on: [evidence]
 
 Every claim in the document is tagged with its tier. No untagged
 assertions.
@@ -88,12 +88,12 @@ assertions.
 If third-party data or industry reports are available:
 ```
 **Observed patterns:**
-- [pattern] — [evidence tier tag] — [source]
-- Sites that [characteristic] appear to have [gained/lost] — [tier]
-- Sites that [characteristic] appear to have [gained/lost] — [tier]
+- [pattern] - [evidence tier tag] - [source]
+- Sites that [characteristic] appear to have [gained/lost] - [tier]
+- Sites that [characteristic] appear to have [gained/lost] - [tier]
 
 **Sectors affected:**
-- [sector]: [impact direction and magnitude] — [tier]
+- [sector]: [impact direction and magnitude] - [tier]
 ```
 
 If limited data: say "insufficient data to assess industry-wide
@@ -110,7 +110,7 @@ If traffic and ranking data is provided:
 | Organic users | [n] | [n] | [+/- %] |
 | [key landing page group] | [n] | [n] | [+/- %] |
 
-**Comparison window:** [dates] — [why this window was chosen,
+**Comparison window:** [dates] - [why this window was chosen,
   e.g. "2 weeks before vs. 2 weeks after rollout start"]
 
 **Ranking impact:**
@@ -121,11 +121,11 @@ If traffic and ranking data is provided:
 **Pages most affected:**
 | URL | Traffic before | Traffic after | Change | Likely reason |
 |---|---|---|---|---|
-| [url] | [n] | [n] | [%] | [Tier 4 — reason] |
+| [url] | [n] | [n] | [%] | [Tier 4 - reason] |
 
-**Correlation with update:** [strong — timing matches exactly /
-  moderate — timing overlaps but other factors present /
-  weak — changes may be unrelated. Explain.]
+**Correlation with update:** [strong - timing matches exactly /
+  moderate - timing overlaps but other factors present /
+  weak - changes may be unrelated. Explain.]
 ```
 
 If no traffic data provided: skip this section entirely. Don't
@@ -143,7 +143,7 @@ need reassurance backed by data, not just "you're fine."
 
 ```
 **Assessment:** No action needed.
-**Evidence:** [specific — "organic traffic +3% in the two weeks
+**Evidence:** [specific - "organic traffic +3% in the two weeks
   post-update, within normal weekly fluctuation range of ±5%.
   No ranking losses on target keywords."]
 **Monitoring plan:** [what to watch and for how long]
@@ -156,17 +156,17 @@ need reassurance backed by data, not just "you're fine."
 ```
 **Assessment:** Action recommended.
 **Affected areas:** [specific pages, sections, or content types]
-**Root cause hypothesis:** [Tier 4 — based on which evidence]
+**Root cause hypothesis:** [Tier 4 - based on which evidence]
 
 **Recommended actions:**
-1. [action] — [what specifically to do, which pages, expected impact]
+1. [action] - [what specifically to do, which pages, expected impact]
    Priority: [High/Medium/Low]
    Timeline: [immediate / this week / this month / monitor first]
-2. [action] — [details]
-3. [action] — [details]
+2. [action] - [details]
+3. [action] - [details]
 
 **What NOT to do:**
-- [common overreaction to avoid — e.g. "don't mass-delete content
+- [common overreaction to avoid - e.g. "don't mass-delete content
   without evaluating it individually"]
 - [knee-jerk response that could make things worse]
 ```
@@ -177,11 +177,11 @@ need reassurance backed by data, not just "you're fine."
 - Changes are small and may stabilize
 
 ```
-**Assessment:** Monitor — insufficient data for action.
-**Reason:** [specific — "update still rolling out, data covers
+**Assessment:** Monitor - insufficient data for action.
+**Reason:** [specific - "update still rolling out, data covers
   only 3 days"]
-**Check back:** [date — when enough data exists to assess]
-**Metrics to watch:** [specific metrics with thresholds —
+**Check back:** [date - when enough data exists to assess]
+**Metrics to watch:** [specific metrics with thresholds -
   "if organic sessions drop >10% week-over-week for 2 consecutive
   weeks, escalate"]
 ```
@@ -190,7 +190,7 @@ need reassurance backed by data, not just "you're fine."
 
 ```
 **What this update targeted (summary):**
-[2-3 sentences — what the update rewarded or penalized, based on
+[2-3 sentences - what the update rewarded or penalized, based on
  all available evidence with tier tags]
 
 **Comparison to previous updates:**
@@ -200,14 +200,14 @@ need reassurance backed by data, not just "you're fine."
 **Lessons for content strategy:**
 - [takeaway that applies beyond this specific update]
 
-**Next expected update of this type:** [if a pattern exists —
+**Next expected update of this type:** [if a pattern exists -
   e.g. "core updates have been roughly quarterly in 2026"]
 ```
 
 ## Output format
 
 **Full mode:** The complete analysis document as structured above
-(sections 1-5). This is a reference document — built to be shared,
+(sections 1-5). This is a reference document - built to be shared,
 re-read, and compared against future updates.
 
 **Lite mode:**
@@ -217,14 +217,14 @@ re-read, and compared against future updates.
 **Status:** [rolling out / complete]
 
 **Confirmed (Tier 1):**
-- [fact] — [source]
+- [fact] - [source]
 
 **Observed (Tier 2):**
-- [observation] — [source]
+- [observation] - [source]
 
 **Your impact:** [one-line summary with key metric]
 **Assessment:** [no action / action needed / monitor]
-**Top action:** [one-line, or "none — monitoring"]
+**Top action:** [one-line, or "none - monitoring"]
 ```
 
 No industry analysis, no comparison to previous updates, no
@@ -254,7 +254,7 @@ detailed action plan. Expand on request.
   wrong conclusions. State the comparison window explicitly and
   justify why it was chosen.
 - **Don't recommend panic actions.** Mass content deletion, disavow
-  files, drastic site restructuring — these are rarely the right
+  files, drastic site restructuring - these are rarely the right
   response to an algorithm update. If recommending a major action,
   flag the risk explicitly.
 - **Updates settle.** Initial rankings after an update often shift

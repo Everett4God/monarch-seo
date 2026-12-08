@@ -1,6 +1,6 @@
 ---
 name: seo-news-brief
-description: Produce the monthly SEO News Brief as a PowerPoint deck or plain text — 5 to 7 sourced news items from the prior calendar month, each with Summary, Impact, Next Steps, and primary-source links. Use when asked for the SEO news brief, monthly SEO recap, news items for the deck, or the news deck. Not for evergreen SEO how-to content.
+description: Produce the monthly SEO News Brief as a PowerPoint deck or plain text - 5 to 7 sourced news items from the prior calendar month, each with Summary, Impact, Next Steps, and primary-source links. Use when asked for the SEO news brief, monthly SEO recap, news items for the deck, or the news deck. Not for evergreen SEO how-to content.
 ---
 
 # SEO News Brief
@@ -14,8 +14,8 @@ The trade press mostly restates platform announcements. This skill traces every 
 its primary source and adds original analysis.
 
 ## Connectors used
-- **Playwright** (bundled) — for fetching primary source pages during the trace-back step
-- **Firecrawl** (optional) — backup for content extraction from source articles
+- **Playwright** (bundled) - for fetching primary source pages during the trace-back step
+- **Firecrawl** (optional) - backup for content extraction from source articles
 
 See `CONNECTORS.md` for setup.
 
@@ -31,8 +31,8 @@ deliver as plain copyable text in the chat reply, items separated by a horizonta
 
 ## Template support
 The skill checks for templates in this order:
-1. **Client template:** `templates/reporting/news-brief-template.pptx` — client-branded
-2. **Company template:** `templates/reporting/company-news-brief-template.pptx` — internal
+1. **Client template:** `templates/reporting/news-brief-template.pptx` - client-branded
+2. **Company template:** `templates/reporting/company-news-brief-template.pptx` - internal
    team template (the "master" deck that gets uploaded into client decks)
 3. **No template:** Build a clean deck from scratch with professional formatting
 
@@ -79,7 +79,7 @@ Classify each candidate using the evidence tiers (see `references/sourcing-rules
 - **Tier 1 (statement):** Platform spokesperson quote given to press
 - **Tier 2:** Original research/analysis with published methodology
 - **Tier 3:** Trade press coverage interpreting a primary source
-- **Tier 4:** Speculation, opinion, anecdotal — never a source for the brief
+- **Tier 4:** Speculation, opinion, anecdotal - never a source for the brief
 
 ### Pass 3: Cut to 5-7
 Rank by client impact, not by coverage volume. Prefer a mix:
@@ -129,7 +129,7 @@ Impact: [one sentence]
 Action: [one sentence starting with a verb]
 ```
 
-No Summary/Impact/Next Steps sections — just the compact format above.
+No Summary/Impact/Next Steps sections - just the compact format above.
 
 ## Execution rules
 - **Don't narrate Pass 1-4.** The operator sees the finished brief,

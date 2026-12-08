@@ -41,9 +41,9 @@ official secondary coverage (Search Engine Journal, Search Engine Land, Botify) 
 - Balances speed against useful user experience
 
 ## Things to avoid (from Bing)
-- Thin content — sites mostly showing ads won't rank well
+- Thin content - sites mostly showing ads won't rank well
 - Foul language and offensive statements can lead to demotion
-- Cloaking — showing different content to Bing than to users
+- Cloaking - showing different content to Bing than to users
 - Link schemes and manipulative link building
 - Duplicate content across domains
 

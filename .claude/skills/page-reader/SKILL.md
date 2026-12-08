@@ -1,6 +1,6 @@
 ---
 name: page-reader
-description: Visual page analysis — renders pages in a real browser to see what users see, catches JS-rendered content, identifies bot vs. user rendering gaps, and performs SEO-focused page inspection. Called by other skills when a page needs to be viewed.
+description: Visual page analysis - renders pages in a real browser to see what users see, catches JS-rendered content, identifies bot vs. user rendering gaps, and performs SEO-focused page inspection. Called by other skills when a page needs to be viewed.
 ---
 
 # Page Reader
@@ -8,14 +8,14 @@ description: Visual page analysis — renders pages in a real browser to see wha
 ## Trigger
 
 ### Called by other skills
-- **schema-generator** — Audit existing schema on a live page
-- **technical-audit** — Inspect rendering, CWV indicators, mobile layout, interstitials
-- **content-brief** — Analyze competitor pages for layout, content structure, SERP
+- **schema-generator** - Audit existing schema on a live page
+- **technical-audit** - Inspect rendering, CWV indicators, mobile layout, interstitials
+- **content-brief** - Analyze competitor pages for layout, content structure, SERP
   feature targeting
-- **serp-analysis** — View actual SERP results for a query
-- **title-meta-optimizer** — See how current titles/descriptions render in the browser
-- **cannibalization-audit** — Compare page layouts and content overlap visually
-- **monthly-report / template-learn** — View dashboards, pull visual context
+- **serp-analysis** - View actual SERP results for a query
+- **title-meta-optimizer** - See how current titles/descriptions render in the browser
+- **cannibalization-audit** - Compare page layouts and content overlap visually
+- **monthly-report / template-learn** - View dashboards, pull visual context
 
 ### Called directly by operator
 - "Look at [URL]"
@@ -25,10 +25,10 @@ description: Visual page analysis — renders pages in a real browser to see wha
 - "Is there JS-rendered content on this page?"
 
 ## Inputs
-- **Playwright** (bundled) — default for headless rendering, screenshots, DOM reading
-- **Built-in browser** (Claude Desktop) — preferred for interactive visual inspection
-- **Firecrawl** (optional) — backup for content extraction when other methods fail
-- **PageSpeed Insights API** (optional) — for CWV and performance data alongside
+- **Playwright** (bundled) - default for headless rendering, screenshots, DOM reading
+- **Built-in browser** (Claude Desktop) - preferred for interactive visual inspection
+- **Firecrawl** (optional) - backup for content extraction when other methods fail
+- **PageSpeed Insights API** (optional) - for CWV and performance data alongside
   visual inspection
 
 See `CONNECTORS.md` for setup. If a key connector is missing, recommend it and fall
@@ -38,16 +38,16 @@ back to the next available method.
 
 Page-reader uses whatever rendering tools are available, in this order:
 
-1. **Playwright** (bundled) — default for batch work. Headless Chromium, renders JS,
+1. **Playwright** (bundled) - default for batch work. Headless Chromium, renders JS,
    takes screenshots, reads full DOM. Look for Playwright MCP tools.
-2. **Built-in browser** (Claude Desktop) — preferred for interactive inspection.
+2. **Built-in browser** (Claude Desktop) - preferred for interactive inspection.
    Renders JS, takes screenshots, reads rendered DOM. Look for
    `mcp__Claude_Browser__*` or `mcp__remote-devices__Claude_Browser__*` tools.
-3. **Claude in Chrome** — alternative. Same capabilities through the Chrome extension.
+3. **Claude in Chrome** - alternative. Same capabilities through the Chrome extension.
    Look for `mcp__claude-in-chrome__*` tools.
-4. **Firecrawl** — content extraction fallback. Returns clean markdown with JS
+4. **Firecrawl** - content extraction fallback. Returns clean markdown with JS
    rendering but no screenshots or visual layout.
-5. **No rendering available** — last resort. Fetch raw HTML only. Flag everything that
+5. **No rendering available** - last resort. Fetch raw HTML only. Flag everything that
    cannot be verified without rendering:
    - JS-rendered content (unknown)
    - Visual layout (unknown)
@@ -61,14 +61,14 @@ HTML or markdown extraction was available.
 ## Process
 
 The process is split into two parts: a **mechanical extraction** (data
-collection — fill the checklist) and a **gap analysis** (reasoning about
+collection - fill the checklist) and a **gap analysis** (reasoning about
 what the data means for crawlers). The extraction is structured to be
 fast and efficient on any model. The gap analysis is where model
 reasoning adds real value.
 
 ---
 
-### Part A: Mechanical extraction (checklist — fill every field)
+### Part A: Mechanical extraction (checklist - fill every field)
 
 **Step 1. Open the page**
 - Navigate to the URL using the best available browser tool
@@ -78,7 +78,7 @@ reasoning adds real value.
 **Step 2. Fill the SEO elements checklist**
 
 Extract each field from the **rendered DOM** (not source HTML). Fill
-every row — no skips, no "see above."
+every row - no skips, no "see above."
 
 ```
 | # | Element | Rendered value | In source HTML? | Match? |
@@ -114,23 +114,23 @@ every row — no skips, no "see above."
 | 1 | [type] | JSON-LD / Microdata | [yes/no] | [yes / JS-injected] | [required fields present?] |
 ```
 
-If no structured data found, write "None detected" — one line.
+If no structured data found, write "None detected" - one line.
 
 **Step 5. Fill the visual inspection checklist**
 
-Only report items that are true. Don't describe the page layout —
+Only report items that are true. Don't describe the page layout -
 just flag the SEO-relevant conditions.
 
 ```
 | # | Check | Result | SEO impact |
 |---|---|---|---|
-| 1 | Content above the fold? | [yes / partial / no — ads push content down] | [High if no] |
-| 2 | Interstitial/popup blocks content? | [yes — type / no] | [Medium if yes] |
-| 3 | Mobile viewport renders correctly? | [yes / no — issue / not tested] | [High if no] |
+| 1 | Content above the fold? | [yes / partial / no - ads push content down] | [High if no] |
+| 2 | Interstitial/popup blocks content? | [yes - type / no] | [Medium if yes] |
+| 3 | Mobile viewport renders correctly? | [yes / no - issue / not tested] | [High if no] |
 | 4 | Tap targets sized correctly? | [yes / no / not tested] | [Medium if no] |
-| 5 | Content in tabs/accordions? | [yes — in DOM / yes — JS-injected / no] | [Medium if JS] |
-| 6 | Infinite scroll? | [yes — has pagination links / yes — no links / no] | [High if no links] |
-| 7 | Empty JS containers visible? | [yes — count / no] | [High if yes] |
+| 5 | Content in tabs/accordions? | [yes - in DOM / yes - JS-injected / no] | [Medium if JS] |
+| 6 | Infinite scroll? | [yes - has pagination links / yes - no links / no] | [High if no links] |
+| 7 | Empty JS containers visible? | [yes - count / no] | [High if yes] |
 | 8 | Layout shifts visible? | [yes / no / not tested] | [Medium if yes] |
 ```
 
@@ -144,10 +144,10 @@ skill calls), stop here and return the checklists. Part B runs when:
 
 ---
 
-### Part B: Bot vs. user gap analysis (reasoning — this is where model judgment matters)
+### Part B: Bot vs. user gap analysis (reasoning - this is where model judgment matters)
 
 This section interprets the data from Part A. It identifies what
-crawlers will miss and why it matters. This is not a checklist — it's
+crawlers will miss and why it matters. This is not a checklist - it's
 analysis.
 
 **What to reason about:**
@@ -161,10 +161,10 @@ analysis.
      schema) or peripheral (comments, related posts)?
 
 2. **Rendering architecture.** What is the site using?
-   - Server-side rendering (SSR) — content in source HTML
-   - Client-side rendering (CSR) — content injected by JS
-   - Dynamic rendering — different versions for bots vs. users
-   - Hybrid — some pages SSR, some CSR
+   - Server-side rendering (SSR) - content in source HTML
+   - Client-side rendering (CSR) - content injected by JS
+   - Dynamic rendering - different versions for bots vs. users
+   - Hybrid - some pages SSR, some CSR
    - Evidence: `<meta name="fragment">`, `__NEXT_DATA__`,
      `window.__INITIAL_STATE__`, framework markers in source
 
@@ -172,7 +172,7 @@ analysis.
    content based on user agent?
    - User-agent detection in source JS
    - Conditional rendering logic
-   - Note: suspicion only — confirmation requires multiple UA tests
+   - Note: suspicion only - confirmation requires multiple UA tests
 
 4. **Crawler accessibility gaps.** For each gap found:
    - What is not accessible to crawlers?
@@ -193,7 +193,7 @@ analysis.
 
 Then one paragraph of synthesis: the overall rendering health of this
 page and whether crawlers are getting what they need. This is the one
-place where narrative adds value — connecting the dots between the
+place where narrative adds value - connecting the dots between the
 individual gaps.
 
 ## Lite mode
@@ -206,7 +206,7 @@ checklist and all of Part B. Add a one-line rendering summary:
 **Method:** [method] | **JS content:** [delta/total = %] | **Bot risk:** [L/M/H]
 ```
 
-Bot risk rating (mechanical — no reasoning needed):
+Bot risk rating (mechanical - no reasoning needed):
 - **Low:** Word count delta < 5% AND all SEO elements match
 - **Medium:** Word count delta 5-20% OR 1-2 SEO elements differ
 - **High:** Word count delta > 20% OR title/H1/canonical differs OR
@@ -224,7 +224,7 @@ Bot risk rating (mechanical — no reasoning needed):
   When called directly by the operator, include recommendations.
 
 ## Rules
-- **Always state the method.** "HTML only — visual rendering not
+- **Always state the method.** "HTML only - visual rendering not
   verified" when no browser is available.
 - **Never claim visual verification without a browser.**
 - **Rendered DOM is truth.** When source and rendered differ, report rendered.

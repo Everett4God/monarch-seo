@@ -1,6 +1,6 @@
 ---
 name: search-status
-description: Freshness and accuracy middleware — verifies recency-sensitive information against primary sources, propagates updates to reference files, and flags affected skills. Called before any time-sensitive operation, and by monarch-tasks to process weekly findings.
+description: Freshness and accuracy middleware - verifies recency-sensitive information against primary sources, propagates updates to reference files, and flags affected skills. Called before any time-sensitive operation, and by monarch-tasks to process weekly findings.
 ---
 
 # Search Status
@@ -23,8 +23,8 @@ description: Freshness and accuracy middleware — verifies recency-sensitive in
 - "Run a freshness check"
 
 ## Inputs
-- **Playwright** (bundled) — for fetching and rendering primary source pages
-- **Firecrawl** (optional) — backup for content extraction from source pages
+- **Playwright** (bundled) - for fetching and rendering primary source pages
+- **Firecrawl** (optional) - backup for content extraction from source pages
 
 See `CONNECTORS.md` for setup.
 
@@ -38,7 +38,7 @@ See `CONNECTORS.md` for setup.
 - Structured data gallery: https://developers.google.com/search/docs/appearance/structured-data/search-gallery
 
 ### Bing
-- Bing Webmaster Blog (check via web search — JS-rendered site)
+- Bing Webmaster Blog (check via web search - JS-rendered site)
 
 ### AI search platforms
 - OpenAI announcements (check via web search)
@@ -73,16 +73,16 @@ reference file currently states.
 - **Minor update:** Wording changed but meaning is the same. Update reference file.
 - **Significant change:** A feature, policy, or behavior has changed. This triggers the
   full update process.
-- **Source unavailable:** Cannot reach the primary source. Flag as unverified — do not
+- **Source unavailable:** Cannot reach the primary source. Flag as unverified - do not
   treat the reference as current.
 
 ### 4. Update affected references (if change found)
 When a significant change is confirmed:
 
-1. **Draft the reference file update** — What specifically changes in which file
-2. **Check the dependency map** — Read `references/dependency-map.md` to identify every
+1. **Draft the reference file update** - What specifically changes in which file
+2. **Check the dependency map** - Read `references/dependency-map.md` to identify every
    skill that reads from the affected file
-3. **Assess impact** — For each affected skill, describe how the change would affect
+3. **Assess impact** - For each affected skill, describe how the change would affect
    its output or behavior
 4. **Present to operator:**
    ```
@@ -101,8 +101,8 @@ When a significant change is confirmed:
    ### Recommended action
    [approve update / needs further verification / no action needed]
    ```
-5. **Wait for approval** — Never auto-apply changes to reference files
-6. **Apply and log** — On approval, update the reference file(s), update the "Last
+5. **Wait for approval** - Never auto-apply changes to reference files
+6. **Apply and log** - On approval, update the reference file(s), update the "Last
    reviewed" date, and log the change in `references/changelog/weekly-reviews.md` or
    `references/changelog/article-reviews.md`
 
@@ -134,16 +134,16 @@ When asked to run a full freshness check:
    sources
 4. Present a report:
    ```
-   ## Freshness audit — [date]
+   ## Freshness audit - [date]
    
    ### Current (reviewed within 90 days)
    - [file]: last reviewed [date]
    
    ### Aging (90-180 days)
-   - [file]: last reviewed [date] — recommend review
+   - [file]: last reviewed [date] - recommend review
    
    ### Stale (180+ days)
-   - [file]: last reviewed [date] — verification attempted:
+   - [file]: last reviewed [date] - verification attempted:
      [results of spot-check against primary source]
    
    ### Skills affected by stale references
@@ -167,7 +167,7 @@ specific change, they'll ask.
 - **Don't narrate the verification process.** Don't say "I'm now checking
   the Search Central blog." Just check it and report the result.
 - **Report results as a batch.** If checking multiple topics, present all
-  results at once — not one at a time.
+  results at once - not one at a time.
 - **Cache hit = silence.** If a topic was verified this session and nothing
   changed, don't mention it unless the operator asked about it specifically.
 

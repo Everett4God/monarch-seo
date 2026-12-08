@@ -1,20 +1,20 @@
 ---
 name: content-brief
-description: Produce a writer-ready content brief from a target keyword or topic. Analyzes search intent, reads top-ranking competitor pages, builds a full outline with section-level guidance, and defines what "done" looks like — so a writer with no SEO knowledge produces something that ranks on the first draft.
+description: Produce a writer-ready content brief from a target keyword or topic. Analyzes search intent, reads top-ranking competitor pages, builds a full outline with section-level guidance, and defines what "done" looks like - so a writer with no SEO knowledge produces something that ranks on the first draft.
 ---
 
 # Content Brief
 
 Build a brief that a writer can follow to produce a piece that ranks
 without needing SEO knowledge themselves. All the SEO thinking happens
-here — the writer just writes.
+here - the writer just writes.
 
 ## Trigger
 
 - "Write a content brief for [keyword/topic]"
-- "Brief me on [topic] — I need to write a piece"
+- "Brief me on [topic] - I need to write a piece"
 - "Create a brief for [URL to rewrite/expand]"
-- "We need content for [keyword] — start with the brief"
+- "We need content for [keyword] - start with the brief"
 - Following a content-gap recommendation: "Build the brief for that
   first gap"
 
@@ -30,7 +30,7 @@ here — the writer just writes.
   check for cannibalization risk)
 
 **Optional:**
-- Content-gap output (if the brief is for a gap already identified —
+- Content-gap output (if the brief is for a gap already identified -
   skip the competitor analysis that was already done)
 - Specific competitor URLs to analyze (instead of searching)
 - Existing page URL (if rewriting or expanding rather than creating)
@@ -45,14 +45,14 @@ here — the writer just writes.
 
 ```
 Primary keyword: [keyword]
-Search volume: [from operator or tool data — never invented]
+Search volume: [from operator or tool data - never invented]
 Intent: [informational / commercial / transactional]
 Content type needed: [blog post / guide / landing page / comparison /
   how-to / resource hub / tool page]
 ```
 
 If intent or content type is ambiguous, determine it from the SERP
-in A2. Don't guess — let the ranking pages tell you what Google
+in A2. Don't guess - let the ranking pages tell you what Google
 wants.
 
 **A2. Analyze top-ranking pages**
@@ -68,22 +68,22 @@ page-reader. For each, extract:
 
 Then extract the structural pattern across all of them:
 
-**Common sections** — H2/H3 topics that appear in 3+ of the top 5:
+**Common sections** - H2/H3 topics that appear in 3+ of the top 5:
 ```
-- [topic] — appears in [n]/5 pages
-- [topic] — appears in [n]/5 pages
+- [topic] - appears in [n]/5 pages
+- [topic] - appears in [n]/5 pages
 ```
 
-**Gaps** — topics that none or few cover but the searcher likely
+**Gaps** - topics that none or few cover but the searcher likely
 wants:
 ```
-- [topic] — [why the searcher would want this]
+- [topic] - [why the searcher would want this]
 ```
 
-**Unique elements** — things only 1-2 pages have that give them an
+**Unique elements** - things only 1-2 pages have that give them an
 edge:
 ```
-- [element] on [url] — [why it helps]
+- [element] on [url] - [why it helps]
 ```
 
 **A3. Check for cannibalization risk**
@@ -97,7 +97,7 @@ If a site crawl or keyword mapping is available:
 ```
 Cannibalization check:
 - Existing page: [URL or "none"]
-- Risk: [none / low — different intent / high — same intent, needs
+- Risk: [none / low - different intent / high - same intent, needs
   consolidation decision]
 ```
 
@@ -109,8 +109,8 @@ that creates a cannibalization problem.
 From the site crawl or sitemap, find pages that should be linked
 from this content:
 ```
-- [URL] — link when mentioning [topic/phrase]
-- [URL] — link when mentioning [topic/phrase]
+- [URL] - link when mentioning [topic/phrase]
+- [URL] - link when mentioning [topic/phrase]
 ```
 
 Cap at 5-8. These go into the brief as requirements, not
@@ -128,7 +128,7 @@ Assemble the research into a writer-ready document.
 ## Content Brief: [descriptive title for the piece]
 
 **Target keyword:** [keyword]
-**Search volume:** [MSV, or "not provided" — never invented]
+**Search volume:** [MSV, or "not provided" - never invented]
 **Intent:** [what the searcher wants to accomplish]
 **Content type:** [blog post / guide / comparison / how-to / etc.]
 **Target word count:** [range based on competitor average, e.g.
@@ -139,7 +139,7 @@ Assemble the research into a writer-ready document.
 **B2. What this piece needs to accomplish**
 
 2-3 sentences: what the reader should know, believe, or do after
-reading. This is the brief's north star — every section should serve
+reading. This is the brief's north star - every section should serve
 this goal.
 
 ```
@@ -155,29 +155,29 @@ The core deliverable. Each section gets:
 ```
 ### [H2: Section title]
 
-**Purpose:** [what this section does for the reader — one sentence]
+**Purpose:** [what this section does for the reader - one sentence]
 **Cover:**
 - [specific point to include]
 - [specific point to include]
 - [specific point to include]
-**Don't cover:** [scope boundary — what belongs in a different
+**Don't cover:** [scope boundary - what belongs in a different
   section or page]
 **Approx. length:** [word count range for this section]
-**Notes:** [any writer guidance — tone shift, data to include,
+**Notes:** [any writer guidance - tone shift, data to include,
   example type to use]
 ```
 
 Build the outline from:
-1. Common sections from competitor analysis (the table stakes —
+1. Common sections from competitor analysis (the table stakes -
    must include)
-2. Gap sections (the differentiator — what competitors miss)
+2. Gap sections (the differentiator - what competitors miss)
 3. Logical flow for the reader (not just what competitors do, but
    what order makes sense)
 
 **B4. Differentiator**
 
 What makes this piece worth ranking over what's already there.
-Not "be more comprehensive" — specific:
+Not "be more comprehensive" - specific:
 
 ```
 **Differentiator:**
@@ -186,7 +186,7 @@ Not "be more comprehensive" — specific:
 ```
 
 This is the reason to publish. If there's no differentiator, say
-so — the operator may decide the piece isn't worth writing.
+so - the operator may decide the piece isn't worth writing.
 
 **B5. SEO requirements**
 
@@ -196,27 +196,27 @@ so — the operator may decide the piece isn't worth writing.
 - **Meta description:** [suggested, under 155 chars]
 - **H1:** [suggested, can differ from title tag]
 - **Primary keyword placement:** title, H1, first 100 words, one H2
-- **Secondary keywords:** [3-5 related terms to include naturally —
+- **Secondary keywords:** [3-5 related terms to include naturally -
   not a density target, just "mention these where relevant"]
 - **Internal links (required):**
   - "[anchor text]" → [URL]
   - "[anchor text]" → [URL]
-- **Schema recommendation:** [Article / HowTo / FAQ / none —
+- **Schema recommendation:** [Article / HowTo / FAQ / none -
   with reason]
-- **Images:** [n] minimum, [specific suggestions if applicable —
+- **Images:** [n] minimum, [specific suggestions if applicable -
   "comparison table as image", "process diagram", "screenshot of X"]
 ```
 
 **B6. What NOT to write**
 
-Scope boundaries — these prevent the writer from drifting into topics
+Scope boundaries - these prevent the writer from drifting into topics
 that belong on other pages or that dilute the piece:
 
 ```
 **Out of scope:**
-- [topic] — covered by [other page URL or "planned separate piece"]
-- [topic] — too tangential, would dilute focus
-- [topic] — different intent than this piece serves
+- [topic] - covered by [other page URL or "planned separate piece"]
+- [topic] - too tangential, would dilute focus
+- [topic] - different intent than this piece serves
 ```
 
 **B7. Reference material**
@@ -225,9 +225,9 @@ Links or notes for the writer:
 
 ```
 **References:**
-- [competitor URL] — good example of [specific thing]
-- [internal resource] — use for [data/context]
-- [source] — cite for [claim/statistic]
+- [competitor URL] - good example of [specific thing]
+- [internal resource] - use for [data/context]
+- [source] - cite for [claim/statistic]
 ```
 
 ---
@@ -235,7 +235,7 @@ Links or notes for the writer:
 ## Output format
 
 **Full mode:** The complete brief as structured above (B1-B7). This
-is the deliverable — ready to hand to a writer.
+is the deliverable - ready to hand to a writer.
 
 **Lite mode:**
 
@@ -243,9 +243,9 @@ is the deliverable — ready to hand to a writer.
 **Brief:** [title] | **Keyword:** [kw] | **Type:** [content type] | **Words:** [target]
 
 **Outline:**
-1. [H2] — [one-line purpose] ([word count])
-2. [H2] — [one-line purpose] ([word count])
-3. [H2] — [one-line purpose] ([word count])
+1. [H2] - [one-line purpose] ([word count])
+2. [H2] - [one-line purpose] ([word count])
+3. [H2] - [one-line purpose] ([word count])
 
 **Differentiator:** [one sentence]
 **Internal links:** [n] required

@@ -1,6 +1,6 @@
 ---
 name: monarch-tasks
-description: Date-aware maintenance scheduler — surfaces what's due, runs Monday search news review, and manages self-improving reference updates.
+description: Date-aware maintenance scheduler - surfaces what's due, runs Monday search news review, and manages self-improving reference updates.
 ---
 
 # Monarch Tasks
@@ -13,8 +13,8 @@ date and surfaces recurring tasks.
 
 ### Recurring schedule
 
-### Weekly — Monday: Search news review
-1. **Search for the week's search news** — Query for Google algorithm updates, Search
+### Weekly - Monday: Search news review
+1. **Search for the week's search news** - Query for Google algorithm updates, Search
    Central blog posts, Bing updates, AI search platform changes, and significant
    industry developments from the past 7 days.
 2. **Classify each finding** using the evidence tiers below.
@@ -27,12 +27,12 @@ date and surfaces recurring tasks.
 5. **Wait for operator approval** before any reference file changes are applied.
 6. **Log the review** in `references/changelog/weekly-reviews.md`.
 
-### Monthly — 1st of the month
+### Monthly - 1st of the month
 - Remind: Monthly client reports are due (trigger `monthly-report` skill)
 - Check: Any reference files older than 90 days? Flag for review.
 
 ### Quarterly
-- Full reference file audit — check every file's "Last reviewed" date
+- Full reference file audit - check every file's "Last reviewed" date
 - Flag any files not reviewed in 6+ months as potentially stale
 - Suggest which files to prioritize for refresh based on known changes
 
@@ -57,7 +57,7 @@ Studies, experiments, and data-driven findings from credible sources.
 - **Sources:** Peer-reviewed research, large-scale correlation studies from reputable
   SEO research firms (with methodology disclosed), official case studies
 - **Standard:** Must have published methodology, sample size, and limitations. The
-  source's methodology must be assessable — if you can't evaluate how they reached the
+  source's methodology must be assessable - if you can't evaluate how they reached the
   conclusion, it doesn't qualify.
 - **Action:** Can be added to reference files as a **research note** (clearly labeled as
   research, not confirmed platform guidance). Cite source, date, methodology summary,
@@ -70,7 +70,7 @@ Studies, experiments, and data-driven findings from credible sources.
   > Limitation: [key caveat]
   ```
 - **Examples:** "Analysis of 10M URLs found pages with FAQ schema had 12% higher CTR"
-  — this is a research finding, not a confirmed ranking factor
+  - this is a research finding, not a confirmed ranking factor
 
 ### Tier 3: Industry reporting
 Third-party coverage of platform changes or industry developments.
@@ -89,7 +89,7 @@ Unverified claims, individual observations, forum discussions, single-site exper
 opinions from SEO practitioners.
 - **Sources:** Twitter/X threads, Reddit discussions, individual blog posts without
   methodology, conference talks (unless by platform employees making official statements)
-- **Standard:** None — these are unverified by definition.
+- **Standard:** None - these are unverified by definition.
 - **Action:** Cannot update reference files. Log in weekly review only if the topic is
   worth watching. Never cite as evidence.
 - **Note:** A claim doesn't become Tier 2 just because a well-known person said it.
@@ -128,7 +128,7 @@ When lite mode is active:
 ```
 
 - Skip monthly/quarterly reminders unless the operator asked for them.
-- No "No changes needed" narrative — an empty table says it.
+- No "No changes needed" narrative - an empty table says it.
 
 ## Execution rules
 - **Start with the findings.** Don't narrate your search process.

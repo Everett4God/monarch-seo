@@ -6,7 +6,7 @@ Last reviewed: 2026-12-07
 - Core Web Vitals: LCP (Largest Contentful Paint), INP (Interaction to Next Paint),
   CLS (Cumulative Layout Shift)
 - Performance score: 0-100 Lighthouse performance rating
-- Field data: real user data from Chrome UX Report (CrUX) — 28-day rolling average
+- Field data: real user data from Chrome UX Report (CrUX) - 28-day rolling average
 - Lab data: simulated Lighthouse test results
 - Accessibility score and audit
 - SEO audit checklist (basic)
@@ -15,23 +15,23 @@ Last reviewed: 2026-12-07
 ## Connection methods (in order of preference)
 
 ### API (free)
-PageSpeed Insights API — free, no auth required for basic use. API key
+PageSpeed Insights API - free, no auth required for basic use. API key
 recommended for higher rate limits.
 
 **Endpoint:**
 `https://www.googleapis.com/pagespeedonline/v5/runPagespeed?url={url}&strategy={mobile|desktop}`
 
 **Parameters:**
-- `url` — page to test (required)
-- `strategy` — `mobile` or `desktop` (default: mobile)
-- `category` — `performance`, `accessibility`, `seo`, `best-practices` (can pass multiple)
-- `key` — API key (optional, increases rate limits)
+- `url` - page to test (required)
+- `strategy` - `mobile` or `desktop` (default: mobile)
+- `category` - `performance`, `accessibility`, `seo`, `best-practices` (can pass multiple)
+- `key` - API key (optional, increases rate limits)
 
 ### MCP connector
 Check Claude Desktop MCP marketplace for PageSpeed or Lighthouse connectors.
 
 ### Manual
-Run at pagespeed.web.dev — results include a shareable URL.
+Run at pagespeed.web.dev - results include a shareable URL.
 
 **For batch testing:** Chrome UX Report (CrUX) API provides origin-level and
 URL-level field data for sites with sufficient traffic:
@@ -50,6 +50,6 @@ URL-level field data for sites with sufficient traffic:
   which is which.
 - Field data requires the page/origin to have sufficient Chrome traffic. New or
   low-traffic pages may only have lab data.
-- Always test both mobile and desktop — scores often differ significantly.
+- Always test both mobile and desktop - scores often differ significantly.
 - CrUX data updates monthly. The API returns a 28-day rolling window.
 - INP replaced FID (First Input Delay) as a Core Web Vital in March 2024.

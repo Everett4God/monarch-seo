@@ -16,20 +16,20 @@ Sources:
 - Anonymized queries (low-volume, privacy-filtered) are excluded from query-level data
   but included in page-level and total data
 - This means: query-level totals will be lower than page-level or property-level totals
-- Position data is averaged — a page may rank at different positions for the same query
+- Position data is averaged - a page may rank at different positions for the same query
   across different searches
 
 ## Filtering
 - Regex filtering uses RE2 syntax (see `technical:gsc-regex` skill for full details)
 - One regex filter per dimension (queries, pages)
 - Case-insensitive matching by default
-- Partial match by default — anchor with `^` and `$` for exact matching
+- Partial match by default - anchor with `^` and `$` for exact matching
 
 ## Index Coverage / Pages report
 - Shows which pages Google has indexed and any issues found
 - Statuses: Valid, Valid with warnings, Excluded, Error
-- "Excluded" is not always bad — may be intentional (noindex, canonical to another page)
-- Review errors and "Excluded — Crawled, currently not indexed" regularly
+- "Excluded" is not always bad - may be intentional (noindex, canonical to another page)
+- Review errors and "Excluded - Crawled, currently not indexed" regularly
 
 ## Core updates
 - Google recommends waiting at least a full week after a core update completes before

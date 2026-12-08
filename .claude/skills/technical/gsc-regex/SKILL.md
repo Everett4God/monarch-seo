@@ -1,15 +1,15 @@
 ---
 name: gsc-regex
-description: Build and validate regex patterns for Google Search Console filtering — queries, URLs, or pages. Uses RE2 syntax only.
+description: Build and validate regex patterns for Google Search Console filtering - queries, URLs, or pages. Uses RE2 syntax only.
 ---
 
 # GSC Regex Builder
 
 ## When to use
-When the user needs a regex pattern for filtering in Google Search Console — in the
+When the user needs a regex pattern for filtering in Google Search Console - in the
 Performance report UI, the Search Analytics API, or any tool that passes regex to GSC.
 ## Connectors used
-- **Google Search Console** — for testing patterns against live data when connected
+- **Google Search Console** - for testing patterns against live data when connected
 
 See `CONNECTORS.md` for setup.
 
@@ -29,7 +29,7 @@ not available and provide an RE2-compatible alternative.
 - Literals and escaping: `\.`, `\/`, `\?`, `\&`, `\=`
 - Wildcards: `.` (any character)
 - Character classes: `[abc]`, `[a-z]`, `[^abc]`, `[[:alpha:]]`
-- Shorthand classes: `\d` (digit), `\D` (non-digit), `\s` (whitespace), `\S` (non-whitespace), `\w` (word char), `\W` (non-word char) — all ASCII-only
+- Shorthand classes: `\d` (digit), `\D` (non-digit), `\s` (whitespace), `\S` (non-whitespace), `\w` (word char), `\W` (non-word char) - all ASCII-only
 - Quantifiers: `*` (0+), `+` (1+), `?` (0 or 1), `{n}`, `{n,}`, `{n,m}`
 - Lazy quantifiers: `*?`, `+?`, `??`, `{n,m}?`
 - Alternation: `|` (OR)
@@ -39,16 +39,16 @@ not available and provide an RE2-compatible alternative.
 - Literal quoting: `\Q...\E` (treat everything between as literal text)
 
 ### What RE2 does NOT support (never use)
-- **Lookaheads:** `(?=...)`, `(?!...)` — NOT available
-- **Lookbehinds:** `(?<=...)`, `(?<!...)` — NOT available
-- **Backreferences:** `\1`, `\2`, `(?P=name)` — NOT available
-- **Possessive quantifiers:** `*+`, `++`, `?+` — NOT available
-- **Atomic groups:** `(?>...)` — NOT available
-- **Conditionals:** `(?(cond)...)` — NOT available
-- **Recursion/subroutines:** `(?R)`, `(?1)` — NOT available
-- **Comments:** `(?#...)` — NOT available
-- **Backtracking control:** `(*FAIL)`, `(*SKIP)`, etc. — NOT available
-- **\K, \G, \Z** — NOT available
+- **Lookaheads:** `(?=...)`, `(?!...)` - NOT available
+- **Lookbehinds:** `(?<=...)`, `(?<!...)` - NOT available
+- **Backreferences:** `\1`, `\2`, `(?P=name)` - NOT available
+- **Possessive quantifiers:** `*+`, `++`, `?+` - NOT available
+- **Atomic groups:** `(?>...)` - NOT available
+- **Conditionals:** `(?(cond)...)` - NOT available
+- **Recursion/subroutines:** `(?R)`, `(?1)` - NOT available
+- **Comments:** `(?#...)` - NOT available
+- **Backtracking control:** `(*FAIL)`, `(*SKIP)`, etc. - NOT available
+- **\K, \G, \Z** - NOT available
 
 If a user's goal requires any of the above, provide a workaround using supported syntax
 (usually alternation, character classes, or splitting into multiple filters).
@@ -63,7 +63,7 @@ If a user's goal requires any of the above, provide a workaround using supported
   "Doesn't match regex" for exclusions rather than trying to build a negative pattern.
 - **One regex filter per dimension.** You get one regex filter on queries and one on
   pages. Pack multiple conditions into one pattern using alternation: `(term1|term2|term3)`.
-- **Invalid patterns return no results.** GSC won't warn you — it just shows zero data.
+- **Invalid patterns return no results.** GSC won't warn you - it just shows zero data.
   Always validate syntax before pasting.
 - **Counted repetition capped at 1000.** `{0,1000}` is the max.
 
@@ -149,8 +149,8 @@ quotes (GSC doesn't use them).
 2. **Missing anchors.** `/blog/` without `^` matches `/old-blog/archive/` too.
 3. **Spaces in alternation.** `(term1 | term2)` matches " term2" (with leading space).
    Use `(term1|term2)` with no spaces inside the parentheses.
-4. **Trying to negate inside the pattern.** Don't build complex negative patterns — use
+4. **Trying to negate inside the pattern.** Don't build complex negative patterns - use
    "Doesn't match regex" instead. It's what it's there for.
 5. **Case sensitivity surprise.** If you need exact case, prefix `(?-i)`.
 6. **Pipe without parentheses.** `blog|news` works, but `^blog|news$` means
-   "starts with blog OR contains news" — probably not intended. Use `^(blog|news)$`.
+   "starts with blog OR contains news" - probably not intended. Use `^(blog|news)$`.
