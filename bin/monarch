@@ -1,0 +1,78 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+# monarch -- Launch Claude Code in a Monarch client project
+#
+# Usage:
+#   monarch <client-name>    Start Claude Code in that client's directory
+#   monarch                  List available clients
+#   monarch --new <name>     Create a new client and start Claude Code in it
+
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+MONARCH_ROOT="$(cd "$SCRIPT_DIR/.." && pwd)"
+CLIENTS_DIR="$MONARCH_ROOT/clients"
+
+# No args: list clients
+if [ $# -eq 0 ]; then
+    echo "Monarch SEO -- client launcher"
+    echo ""
+    if [ -d "$CLIENTS_DIR" ] && [ "$(ls -A "$CLIENTS_DIR" 2>/dev/null)" ]; then
+        echo "Clients:"
+        for dir in "$CLIENTS_DIR"/*/; do
+            [ -d "$dir" ] || continue
+            name="$(basename "$dir")"
+            echo "  $name"
+        done
+        echo ""
+        echo "Usage: monarch <client-name>"
+    else
+        echo "No clients yet. Create one with:"
+        echo "  monarch --new <client-name>"
+    fi
+    echo ""
+    echo "Options:"
+    echo "  monarch <name>        Open client in Claude Code"
+    echo "  monarch --new <name>  Create a new client and open it"
+    echo "  monarch --root        Open Monarch without a client context"
+    exit 0
+fi
+
+# --root: open from repo root (no client context)
+if [ "$1" = "--root" ]; then
+    cd "$MONARCH_ROOT"
+    exec claude
+fi
+
+# --new: create and open
+if [ "$1" = "--new" ]; then
+    if [ $# -lt 2 ]; then
+        echo "Usage: monarch --new <client-name>"
+        exit 1
+    fi
+    "$SCRIPT_DIR/init-client" "$2"
+    cd "$CLIENTS_DIR/$2"
+    exec claude
+fi
+
+# Named client: open it
+CLIENT_NAME="$1"
+PROJECT_DIR="$CLIENTS_DIR/$CLIENT_NAME"
+
+if [ ! -d "$PROJECT_DIR" ]; then
+    echo "No client named '$CLIENT_NAME'."
+    echo ""
+    # Suggest close matches
+    if [ -d "$CLIENTS_DIR" ]; then
+        matches=$(ls "$CLIENTS_DIR" 2>/dev/null | grep -i "${CLIENT_NAME:0:3}" || true)
+        if [ -n "$matches" ]; then
+            echo "Did you mean:"
+            echo "$matches" | while read -r m; do echo "  $m"; done
+            echo ""
+        fi
+    fi
+    echo "Create it with: monarch --new $CLIENT_NAME"
+    exit 1
+fi
+
+cd "$PROJECT_DIR"
+exec claude
