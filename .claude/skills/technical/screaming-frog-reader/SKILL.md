@@ -143,15 +143,26 @@ When the operator doesn't have Screaming Frog but needs a crawl:
 - Or use Playwright to crawl a smaller site manually (flag: limited vs. full crawl)
 - Or accept a Firecrawl site map export as an alternative input
 
+## Lite mode
+
+When lite mode is active, return a prioritized issues table only:
+
+```
+| # | Issue | Severity | Count | Example URL |
+|---|---|---|---|---|
+| 1 | [issue] | High | 47 | [url] |
+```
+
+No narrative. No "what this means." No deeper-dive offers.
+
+## Execution rules
+- **Start with the findings table.** Don't describe the export format
+  or what columns are present.
+- **Don't explain what Screaming Frog is.** Parse and report.
+
 ## Rules
-- **Never invent data.** Report only what the export contains. If a column is
-  missing, say "this export doesn't include [data] — export the [tab] tab to
-  get it."
-- **Prioritize by impact, not by count.** 3 broken links on high-traffic pages
-  matter more than 50 broken links on orphan pages.
-- **Show examples, not everything.** The report shows 3-5 examples per issue.
-  Offer to export the full list if needed.
-- **Date the crawl.** If the export has a date, state it. If not, ask. Crawl
-  data is a snapshot — stale data produces stale recommendations.
-- **Flag what's missing.** If the export is a single tab, say what can't be
-  assessed from it and suggest which additional tabs to export.
+- **Never invent data.** Report only what the export contains.
+- **Prioritize by impact, not by count.**
+- **Show examples, not everything.** 3-5 per issue. Full list on request.
+- **Date the crawl.** Stale data = stale recommendations.
+- **Flag what's missing.** Single tab = limited assessment.

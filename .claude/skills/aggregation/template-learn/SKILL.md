@@ -313,17 +313,19 @@ For monthly/quarterly reports, template-learn and report-setup work together:
 
 For non-report deliverables (briefs, audits, decks), template-learn works alone.
 
+## Execution rules
+- **Start analyzing the document immediately.** Don't explain what
+  template-learn does. The operator invoked it — they know.
+- **Present the blueprint, not the analysis process.** The operator
+  sees the finished blueprint and reviews it. They don't need a
+  play-by-play of what you noticed.
+- **Batch your questions.** If multiple aspects are ambiguous, ask
+  about all of them at once.
+
 ## Rules
-- **Never alter the learned format.** The whole point is format fidelity. If a section
-  seems unnecessary, note it but keep it.
-- **A filled example beats an empty template.** Always prefer analyzing a completed
-  deliverable over a blank skeleton. The filled version shows real data presentation
-  patterns.
-- **Capture exact wording.** Section names, standard phrases, and boilerplate are
-  reproduced verbatim. "Key Takeaways" is not "Key Findings" is not "Summary."
-- **Ask when unsure.** If a formatting choice could be intentional or accidental (e.g.,
-  inconsistent bullet styles), ask the operator rather than guessing.
-- **One blueprint per deliverable type.** Don't combine the monthly report blueprint
-  with the content brief blueprint. Each gets its own file.
-- **Blueprints are project knowledge.** They live in the Claude Desktop project, not
-  in the Monarch repo. The repo provides the skills; the project provides the templates.
+- **Never alter the learned format.** Format fidelity is the point.
+- **A filled example beats an empty template.**
+- **Capture exact wording.** "Key Takeaways" ≠ "Key Findings" ≠ "Summary."
+- **Ask when unsure.** Don't guess at intentional vs. accidental formatting.
+- **One blueprint per deliverable type.**
+- **Blueprints are project knowledge.** They live in the project, not the repo.

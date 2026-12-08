@@ -419,6 +419,29 @@ to run it end-to-end), Monarch acts as a guide:
 This mode makes the audit educational — the operator learns what to
 look for, not just what Monarch found.
 
+## Lite mode
+
+When lite mode is active:
+- Skip the companion summary document
+- Skip section explanations ("What" and "Why it matters")
+- Deliver the Excel workbook only: All Issues tab + Summary tab
+- Each finding is one row: Issue | Severity | URL(s) | Count | Recommendation
+- No walkthrough mode — data in, findings out
+
+## Execution rules
+- **Don't explain the audit process.** The operator didn't ask how audits
+  work. Start with Section 1 checks and move through the sections.
+- **Don't explain what each section checks.** The check table says it.
+  Skip the narrative wrapper unless walkthrough mode is active.
+- **Report findings as data, not paragraphs.** "17 pages missing title
+  tags" — not "It appears that some pages may benefit from title
+  optimization." Numbers, not hedging.
+- **One row per finding.** Don't combine findings into narrative
+  paragraphs. Each issue is a separate row in the output.
+- **State what's missing, then move on.** "Section 4 not assessed — no
+  PSI data." One line. Don't apologize or explain what could have been
+  done with the data.
+
 ## Writing quality
 
 All narrative text follows the `writing-style` skill rules. Findings

@@ -152,6 +152,47 @@ Every skill that uses external data checks for connectors at task start and fall
 through: MCP → API → Playwright/browser → manual export. Missing connectors are
 recommended, never required — the skill proceeds with what's available.
 
+## Token efficiency
+
+This agent is designed to run on any Claude model, including Haiku and Sonnet on
+small token budgets. Skills do the thinking so the model doesn't have to.
+
+**Execution rules (all models, all skills):**
+- **Follow skill instructions literally.** Skills define the steps, the order, the
+  output format. Execute them — don't reinterpret, expand, or improve them. The skill
+  already did the planning.
+- **Go straight to output.** No preambles ("Let me analyze this..."), no narration
+  ("First, I'll check the..."), no summaries of what you're about to do. Start with
+  the first real output.
+- **Fill slots, don't compose.** When a skill defines an output format with labeled
+  fields, fill each field. Don't write prose around it. The format IS the deliverable.
+- **One pass, not two.** Don't draft and then rewrite. Get it right the first time by
+  following the skill's rules.
+- **Don't explain SEO concepts.** The operator knows SEO. Don't define terms, don't
+  explain why something matters, don't add educational context. Exception: walkthrough
+  mode in technical-audit, which is explicitly educational.
+- **Don't repeat the input.** If the operator provided keywords, URLs, or data, don't
+  echo it back in narrative form. Reference it in the output where the format requires.
+- **Short notes, not paragraphs.** The Notes column gets 1-2 sentences. The change
+  summary gets bullets. The recommendation gets one clear action. No padding.
+
+**Lite mode:**
+Say "lite mode" or "brief" at any point to activate token-saving output. Any skill
+running in lite mode:
+- Returns findings and data only — no explanations, no context, no "here's why"
+- Uses the most compact output format the skill supports
+- Omits sections marked as optional in the skill definition
+- Skips the walkthrough/educational phrasing
+- Groups findings by severity without individual narratives
+
+Say "full" to return to default output. Lite mode stays active across skill calls
+in the same session until toggled off.
+
+**Model detection:**
+When running on Haiku or Sonnet (detected from the model identifier), apply lite mode
+defaults automatically unless the operator explicitly requests full output. On Opus
+or larger models, default to full output.
+
 ## Writing quality
 All written output follows the `writing-style` skill's rules. This is not opt-in —
 every skill that produces text a person reads applies it automatically.

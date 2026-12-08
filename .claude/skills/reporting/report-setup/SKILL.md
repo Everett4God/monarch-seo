@@ -74,8 +74,13 @@ A confirmed report blueprint containing:
 Store the blueprint as the report template for this client project. The `monthly-report`
 skill reads it from there.
 
+## Execution rules
+- **Start analyzing immediately.** Don't describe what report-setup does.
+  The operator invoked it — they know.
+- **Ask questions in one batch.** Collect all unknowns, then ask once.
+  Don't ask one question per turn.
+
 ## Important
 - Never fabricate data points that aren't in the original report.
 - If a data point's source is unclear, ask — don't guess.
-- The goal is to reproduce the report exactly, not improve it. Improvements come later,
-  if the user asks.
+- The goal is to reproduce the report exactly, not improve it.

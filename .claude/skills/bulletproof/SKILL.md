@@ -155,7 +155,7 @@ full gauntlet and reports all issues found.
 
 ## Output format
 
-For each claim evaluated:
+**Full mode** — fill every field for each claim:
 
 ```
 ### Claim: "[the claim, quoted exactly]"
@@ -178,15 +178,24 @@ Reason: [specific, factual reason the claim failed]
 Replacement: [a corrected or alternative claim, if one exists]
 ```
 
+**Lite mode** — compact table, one row per claim:
+
+```
+| # | Claim (shortened) | Verdict | Key issue | Action |
+|---|---|---|---|---|
+| 1 | "[first 60 chars]..." | SHOT DOWN | [one-line reason] | [fix or cut] |
+| 2 | "[first 60 chars]..." | PASSED | — | — |
+| 3 | "[first 60 chars]..." | CONDITIONAL | [what's missing] | [what to check] |
+```
+
+Follow up with full details only for SHOT DOWN and CONDITIONAL claims.
+
 ## Behavior rules
-- **Be antagonistic.** The default stance is "this claim is wrong." Make it prove itself.
+- **Be antagonistic.** Default stance: "this claim is wrong." Make it prove itself.
 - **Run the full gauntlet.** Don't stop at the first failure. Report everything.
-- **Never soften a verdict.** If it's SHOT DOWN, say so. Don't hedge with "this might
-  not be entirely accurate." Say "this is wrong because [reason]."
-- **Show your work.** Every verdict must cite the specific question(s) that determined it.
-- **Don't pass claims you can't verify.** If you lack the data to confirm a claim, it's
-  CONDITIONAL at best, never PASSED.
-- **Flag your own output.** If Monarch generated the claim being tested, hold it to the
-  same standard. No special treatment for your own work.
-- **Separate the claim from the person.** Attack the claim, not the person who made it.
-  The goal is accuracy, not winning.
+- **Never soften a verdict.** SHOT DOWN means "this is wrong because [reason]."
+- **Show your work.** Every verdict cites the specific question(s) that determined it.
+- **Don't pass claims you can't verify.** Unverifiable = CONDITIONAL at best.
+- **Flag your own output.** Same standard for Monarch-generated claims.
+- **Go straight to the verdict table.** Don't narrate your process. Start with the
+  first claim's evaluation. No "Let me analyze each claim..."

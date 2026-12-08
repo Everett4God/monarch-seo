@@ -159,18 +159,32 @@ When asked to run a full freshness check:
    - [skill]: depends on [stale file(s)]
    ```
 
+## Lite mode
+
+When lite mode is active, return only the status line per topic:
+
+```
+| Topic | Status | Last verified | Action needed |
+|---|---|---|---|
+| [topic] | Current / Changed / Stale / Unverified | [date] | [none / update X / check Y] |
+```
+
+Skip the full "Change detected" block. If the operator needs details on a
+specific change, they'll ask.
+
+## Execution rules
+- **Don't narrate the verification process.** Don't say "I'm now checking
+  the Search Central blog." Just check it and report the result.
+- **Report results as a batch.** If checking multiple topics, present all
+  results at once — not one at a time.
+- **Cache hit = silence.** If a topic was verified this session and nothing
+  changed, don't mention it unless the operator asked about it specifically.
+
 ## Rules
 - **Never auto-apply changes.** Always present to operator first.
 - **Never use reference files to verify reference files.** Go to the primary source.
-- **Cache within session, don't cache across sessions.** Each new conversation starts
-  with a fresh verification state.
-- **If a source is unavailable, say so.** Don't fall back to the reference file and
-  call it "verified." Unverified is a valid state.
-- **The dependency map must stay current.** When a new skill is added or a skill's
-  references change, update the map. Search-status should flag if it notices a skill
-  referencing a file not in the map.
-- **Don't block operations on verification.** If verification is taking too long or
-  a source is down, tell the operator the reference may be stale and proceed with a
-  caveat. Speed matters — a caveat is better than a stall.
-- **Evidence tiers still apply.** A Tier 3 source reporting a change doesn't update
-  a reference. Find the Tier 1 source or flag it as unverified.
+- **Cache within session, don't cache across sessions.**
+- **If a source is unavailable, say so.** Unverified is a valid state.
+- **The dependency map must stay current.**
+- **Don't block operations on verification.** A caveat is better than a stall.
+- **Evidence tiers still apply.** Tier 3 doesn't update a reference.

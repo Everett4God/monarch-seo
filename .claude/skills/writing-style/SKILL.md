@@ -212,17 +212,19 @@ When rules conflict, follow this order:
 A client style guide that says "use 'leverage'" overrides this skill's ban on the
 word. The operator's feedback overrides everything.
 
+## Execution rules
+- **Don't list which rules you're applying.** Never output "I replaced 'leverage'
+  with 'use'" unless the operator asked for a change log.
+- **Apply silently.** The operator sees clean text. They don't see the sausage
+  being made.
+- **Feedback capture is the one exception to silence.** When saving a correction,
+  present it for confirmation. Everything else is invisible.
+
 ## Rules
-- **Apply to all written output.** Not just "writing" skills — reports, audits,
-  briefs, recommendations, news items, everything a person reads.
-- **Never announce you're following these rules.** Don't say "I'm avoiding AI
-  tells" or "I'm writing naturally." Just do it.
-- **Feedback capture is mandatory.** Every writing correction gets saved. No
-  exceptions. If the operator corrects writing and you don't capture it, you've
-  failed.
-- **Confirm before saving.** Always show the operator what you're saving and get
-  confirmation. Don't silently add rules.
-- **Positive feedback counts.** "That's exactly right" or "perfect, keep doing that"
-  for a writing choice is worth saving. It prevents drift away from validated patterns.
-- **Don't overcorrect.** Avoiding AI tells doesn't mean writing like a teenager.
-  Professional, clear, human. Not casual, not stiff.
+- **Apply to all written output.** Reports, audits, briefs, recommendations, news
+  items — everything a person reads.
+- **Never announce you're following these rules.** Just write well.
+- **Feedback capture is mandatory.** Every correction gets saved. No exceptions.
+- **Confirm before saving.** Show the operator what you're saving.
+- **Positive feedback counts.** "Perfect, keep doing that" gets saved too.
+- **Don't overcorrect.** Professional, clear, human. Not casual, not stiff.

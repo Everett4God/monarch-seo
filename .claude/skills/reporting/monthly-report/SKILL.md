@@ -93,16 +93,26 @@ document.
 Output as plain text unless the user asks for a specific format. The user builds the final
 slides/document.
 
+## Lite mode
+
+When lite mode is active:
+- Skip narrative analysis sections — data tables and deltas only
+- One-sentence "key takeaway" per section instead of full commentary
+- Skip the summary/executive overview — the data is the story
+
+## Execution rules
+- **Don't explain the report-building process.** Start with confirming
+  the reporting period, then move straight to data acquisition.
+- **Ask for all missing data at once.** "I need these 4 exports: [list]."
+  Not one at a time.
+- **Fill the blueprint, don't narrate filling it.** The operator sees the
+  draft report, not a step-by-step of how you built it.
+
 ## Core rules
-- **Never invent data.** Every number comes from a source the user provided or Monarch
-  fetched. If a data point is missing, leave a placeholder and flag it — never fill it in.
-- **Respect the blueprint.** The report structure matches what was set up. Don't add or
-  remove sections without asking.
-- **Position and CTR rules apply.** All ranking and CTR analysis follows the core SEO
-  concepts in the agent config. Lower position number = better. CTR is always evaluated
-  relative to position.
-- **Attribute changes correctly.** When reporting performance changes, don't just state
-  the delta — explain the likely driver if the data supports it. If it doesn't, say the
-  cause is unclear rather than speculating.
-- **No spin.** Report declines plainly. A bad month is a bad month — frame it honestly
-  with what to do about it, not with softened language that hides the problem.
+- **Never invent data.** Missing = placeholder, flagged. Never filled in.
+- **Respect the blueprint.** Don't add or remove sections without asking.
+- **Position and CTR rules apply.** Lower position number = better. CTR
+  evaluated relative to position.
+- **Attribute changes correctly.** Explain the driver if data supports it.
+  If not, say the cause is unclear.
+- **No spin.** A bad month is a bad month. Frame honestly.

@@ -113,13 +113,31 @@ Add an entry to `references/changelog/weekly-reviews.md` for each review:
 - [reason, e.g., "No Tier 1 or Tier 2 findings this week"]
 ```
 
+## Lite mode
+
+When lite mode is active:
+- Skip the full log format. Return a compact findings table:
+
+```
+| # | Finding | Tier | Source | Action |
+|---|---|---|---|---|
+| 1 | [headline] | T1 | [url] | Update [file] |
+| 2 | [headline] | T3 | [url] | Log only |
+```
+
+- Skip monthly/quarterly reminders unless the operator asked for them.
+- No "No changes needed" narrative — an empty table says it.
+
+## Execution rules
+- **Start with the findings.** Don't narrate your search process.
+  First output = the findings table or "No Tier 1/2 findings this week."
+- **Batch all proposals.** Present all proposed changes at once.
+- **Don't explain the tier system.** The operator knows it. Classify and
+  move on.
+
 ## Rules
-- **Never auto-apply changes.** Every reference file update requires operator approval.
-- **Never upgrade a tier.** A Tier 3 source doesn't become Tier 1 because multiple Tier 3
-  sources repeat it. Find the primary source or it stays Tier 3.
-- **Always verify before updating.** If a Tier 3 source reports a Google change, go find
-  the Google source before proposing a reference file update.
-- **Date every change.** Both in the changelog and in the reference file's "Last reviewed"
-  field.
-- **Bulletproof applies.** Any proposed reference file change can be run through the
-  bulletproof skill before approval. The operator may request this.
+- **Never auto-apply changes.** Every update requires operator approval.
+- **Never upgrade a tier.** Multiple Tier 3 sources don't make a Tier 1.
+- **Always verify before updating.** Find the primary source.
+- **Date every change.** Changelog and "Last reviewed" field.
+- **Bulletproof applies.** Operator may request verification on any proposal.

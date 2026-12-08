@@ -188,23 +188,45 @@ Report format:
 [Prioritized list of issues to fix, referencing the relevant Monarch skills]
 ```
 
+## Lite mode
+
+When lite mode is active, return only the SEO elements table and a
+one-line rendering summary. Skip visual findings, bot vs. user gap
+analysis, and recommendations unless the calling skill specifically
+needs them.
+
+```
+**Method:** [method] | **JS content:** [%/none] | **Bot risk:** [L/M/H]
+
+| Element | Value |
+|---|---|
+| Title | [title] |
+| Description | [desc] |
+| Canonical | [url] |
+| H1 | [h1] |
+| Robots | [directives] |
+| Schema | [types or "none"] |
+| Word count | [n] |
+```
+
+## Execution rules
+- **Return data, not narrative.** The calling skill needs the SEO
+  elements, not a story about the page. Fill the table, note the
+  exceptions, done.
+- **Don't describe what you see.** "Full-width hero image with
+  parallax effect" is irrelevant unless it causes a rendering gap.
+  Report what matters to SEO.
+- **Don't recommend unless asked.** When called by another skill,
+  page-reader provides data. The calling skill makes recommendations.
+  When called directly by the operator, include recommendations.
+
 ## Rules
-- **Always state the method.** If no browser tools are available, say "HTML only —
-  visual rendering not verified" on every finding that depends on rendering.
-- **Never claim visual verification without a browser.** Source HTML alone cannot
-  confirm what users see.
-- **Rendered DOM is truth.** When source HTML and rendered DOM differ, the rendered
-  version is what users (and Googlebot) see. Flag the difference but report the
-  rendered state.
-- **Don't guess at JS behavior.** If content might be JS-rendered but you can't
-  confirm (no browser available), say "potentially JS-rendered — requires browser
-  verification."
-- **Screenshots are evidence.** When a visual issue is found, the screenshot is the
-  proof. Reference it in the finding.
-- **Respect the page.** Don't click through paywalls, login walls, or age gates
-  unless the operator asks. Report that they exist and what's behind them is unknown.
-- **One page at a time.** If a skill needs multiple pages analyzed, it calls
-  page-reader once per page. Don't batch unless asked.
-- **Flag rendering for search-status.** If the page uses a rendering method that
-  affects how search engines see it (client-side rendering, dynamic rendering), flag
-  it — search-status may need to verify whether that method is still recommended.
+- **Always state the method.** "HTML only — visual rendering not
+  verified" when no browser is available.
+- **Never claim visual verification without a browser.**
+- **Rendered DOM is truth.** When source and rendered differ, report rendered.
+- **Don't guess at JS behavior.** No browser = "potentially JS-rendered."
+- **Screenshots are evidence.** Reference them in findings.
+- **Respect the page.** No paywalls, login walls, or age gates without asking.
+- **One page at a time.** Don't batch unless asked.
+- **Flag rendering for search-status.** CSR, dynamic rendering → flag it.

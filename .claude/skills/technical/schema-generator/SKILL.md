@@ -93,17 +93,24 @@ rich result / Beta]
 - Schema Markup Validator: https://validator.schema.org/
 ```
 
+## Lite mode
+
+When lite mode is active, output the JSON-LD block only. No explanation
+of the types, no field descriptions, no implementation notes. Just valid
+JSON-LD ready to paste into the page.
+
+## Execution rules
+- **Output the JSON-LD first.** The code block is the deliverable. Notes
+  and caveats come after, if needed.
+- **Don't explain what structured data is.** The operator knows.
+- **Don't list all possible types.** Generate what the page needs. If
+  the operator wants to explore options, they'll ask.
+
 ## Rules
-- **JSON-LD only.** Google prefers it. Don't generate Microdata or RDFa unless asked.
-- **Never guarantee a rich result.** Structured data makes pages eligible — Google decides
-  whether to display it.
-- **Check the registry before advising.** A type's status may have changed. Don't
-  recommend based on outdated assumptions.
-- **Multiple types on one page is fine.** Many pages benefit from combining types (e.g.,
-  Article + BreadcrumbList + Organization).
-- **Schema must match page content.** Never generate markup for content that isn't on the
-  page. This violates Google's policies.
-- **Deprecated rich results ≠ remove the schema.** FAQ schema no longer triggers rich
-  results but is still valid, still crawled, and still recommended. The registry tracks
-  these distinctions.
-- **Platform-specific.** Note when Bing and Google differ on support for a type.
+- **JSON-LD only.** Don't generate Microdata or RDFa unless asked.
+- **Never guarantee a rich result.** Eligibility ≠ display.
+- **Check the registry before advising.**
+- **Multiple types on one page is fine.**
+- **Schema must match page content.**
+- **Deprecated rich results ≠ remove the schema.**
+- **Platform-specific.** Note when Bing and Google differ.

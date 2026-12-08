@@ -115,6 +115,30 @@ Run before delivering. Any failed check means fix it, not caveat it.
 - [ ] Closing note flags any item sourced only to a press statement or social post
 - [ ] No quote longer than 15 words, and no more than one quote per source
 
+## Lite mode
+
+When lite mode is active:
+- Deliver as plain text only (skip PowerPoint build)
+- Skip the closing note
+- Compact item format:
+
+```
+**[n]. [Headline]** (Tier [n])
+Source: [primary URL] ([date])
+Impact: [one sentence]
+Action: [one sentence starting with a verb]
+```
+
+No Summary/Impact/Next Steps sections — just the compact format above.
+
+## Execution rules
+- **Don't narrate Pass 1-4.** The operator sees the finished brief,
+  not a play-by-play of your research process.
+- **Don't explain why you chose these items.** The mix speaks for itself.
+  Save the meta-commentary for the closing note (full mode only).
+- **Start with the first item.** No introduction, no "Here's your
+  November news brief." The title slide or the first item IS the brief.
+
 ## Closing note
 Every brief ends with a short note:
 - Flag any item whose only source is a statement to the press or a social post

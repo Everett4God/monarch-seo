@@ -201,6 +201,24 @@ a workbook where any recommended title exceeds 60 or description exceeds
 155 characters. If a rewrite lands at exactly 60 or 155, note "at limit"
 in the Notes column.
 
+## Lite mode
+
+When lite mode is active, skip the Summary tab and Notes column.
+Deliver the workbook with columns A-J only (no Notes). Group all
+URLs on one tab unless there are 3+ distinct page types.
+
+## Execution rules
+- **Go straight to reading pages.** Don't narrate the plan. First output
+  the operator sees is the finished workbook.
+- **Don't explain character limits.** The operator knows. Just stay
+  within them.
+- **Don't explain why a rewrite is better.** The Notes column gets
+  "Changed: [what changed]" — not why title tags matter.
+- **One rewrite per URL.** Don't offer alternatives or options unless
+  the operator asks.
+- **Fill every column for every row.** No "see above" or "same as
+  previous." Each row is self-contained.
+
 ## Writing quality
 
 All output follows the `writing-style` skill rules. Meta descriptions

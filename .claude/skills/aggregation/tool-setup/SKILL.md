@@ -97,13 +97,15 @@ GSC + GA4 + SEMrush or Ahrefs + Screaming Frog
 ### Small team / in-house
 GSC + GA4 + Screaming Frog (free tier)
 
+## Execution rules
+- **Check what's connected first.** Scan for available MCPs and APIs
+  before asking the operator anything.
+- **Present as a checklist.** Connected = checkmark. Missing = one-line
+  setup step. One list, not a walkthrough.
+- **Batch the questions.** "Which of these do you have?" — not one at a time.
+
 ## Rules
-- **Never store credentials in project files.** API keys and passwords go in environment
-  variables or the user's secure storage.
-- **Test before trusting.** Always verify a connection works with real data before marking
-  it as configured.
-- **Document the manual fallback.** Even for tools with MCP/API, document the manual
-  export steps in case the connection breaks.
-- **Don't assume tools are available.** A skill that needs SEMrush data should gracefully
-  handle the case where SEMrush isn't connected — ask the user to provide the data
-  manually or suggest alternatives.
+- **Never store credentials in project files.**
+- **Test before trusting.** Verify with real data.
+- **Document the manual fallback.** Export steps for every tool.
+- **Don't assume tools are available.** Graceful fallback always.

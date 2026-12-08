@@ -87,14 +87,32 @@ Date: [publication date if available]
 [for each Tier 1/2 claim: verified ✓ / source not found ✗ / misrepresented ⚠]
 ```
 
+## Lite mode
+
+When lite mode is active, return a compact table only:
+
+```
+| # | Claim | Tier | Verified | Action |
+|---|---|---|---|---|
+| 1 | [claim] | T1 | ✓ source matches | Update [file] |
+| 2 | [claim] | T3 | ✗ no primary source | None |
+```
+
+Skip the full output template. Propose updates inline in the table's
+Action column.
+
+## Execution rules
+- **Start with the claim table.** Don't narrate reading the article.
+  First output = extracted claims with tiers.
+- **Don't summarize the article.** The operator read it. Extract claims
+  and classify them.
+- **Batch all proposals.** Present all proposed reference updates at once,
+  not one at a time.
+
 ## Rules
-- **Same evidence standards as monarch-tasks.** The tiers are the same. The rules are
-  the same. An article does not get special treatment because the user provided it.
-- **Never upgrade a tier based on the user's enthusiasm.** If the user is excited about
-  an article, evaluate it the same way. The evidence determines the tier, not the
-  user's interest.
-- **Flag misrepresentation.** If the article claims "Google confirmed X" but the Google
-  source says something different, say so clearly. This is a common pattern in SEO
-  coverage.
-- **Log the review.** Add an entry to `references/changelog/article-reviews.md` with
-  the article title, date reviewed, claims found, and actions taken.
+- **Same evidence standards as monarch-tasks.** An article doesn't get
+  special treatment because the user provided it.
+- **Never upgrade a tier based on enthusiasm.** Evidence determines tier.
+- **Flag misrepresentation.** "Google confirmed X" when the source says
+  otherwise — say so clearly.
+- **Log the review.** Entry in `references/changelog/article-reviews.md`.

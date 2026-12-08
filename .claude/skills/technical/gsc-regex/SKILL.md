@@ -137,6 +137,13 @@ quotes (GSC doesn't use them).
 - PDFs: `\.pdf$`
 - Paginated: `(/|\?)page=\d+`
 
+## Execution rules
+- **Output the pattern first.** Don't explain regex syntax. Pattern →
+  what it matches → gotcha warnings if applicable. That's it.
+- **One pattern per request** unless the operator asks for alternatives.
+- **Don't teach RE2.** The operator needs the pattern, not a regex
+  tutorial. Only explain syntax when a gotcha is non-obvious.
+
 ## Gotchas to always check
 1. **Unescaped dots in URLs.** `example.com` matches `exampleXcom` too. Use `example\.com`.
 2. **Missing anchors.** `/blog/` without `^` matches `/old-blog/archive/` too.

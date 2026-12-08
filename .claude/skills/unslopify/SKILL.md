@@ -164,24 +164,37 @@ These need follow-up with the author. Each claim below is incorrect or unverifia
 ...
 ```
 
+## Lite mode
+
+When lite mode is active, skip the change summary. Deliver:
+1. Clean version only (no tracked-changes narrative)
+2. Flagged inaccuracies table (compact):
+
+```
+| # | Original claim | Problem | Correct fact |
+|---|---|---|---|
+| 1 | "[quote]" | [wrong because] | [actual fact + source] |
+```
+
+Inaccuracy flags are never skipped, even in lite mode.
+
+## Execution rules
+- **Start with the clean version.** Don't narrate what you're about to
+  do. First output = the cleaned document.
+- **Don't list every filler word you removed.** The change summary names
+  the significant cuts (sections removed, claims rewritten). It doesn't
+  itemize "removed 'Furthermore' on line 12."
+- **Don't explain what slop is.** The operator knows. Just fix it.
+- **One pass through the document.** Don't describe passes 1-5 to the
+  operator. They see the result, not the process.
+
 ## Rules
-- **Accuracy flags are non-negotiable.** Every factual claim gets checked. An
-  inaccuracy that survives unslopify is a failure.
+- **Accuracy flags are non-negotiable.** Every factual claim gets checked.
 - **Never fix inaccuracies silently.** They go in the flagged section with proof.
-  The operator needs ammunition for the follow-up conversation.
-- **Preserve the author's actual voice.** Under the slop there's usually a real
-  person. Clean up the filler but don't replace their style with Monarch's.
-- **Don't add content.** Unslopify removes and tightens. If something is missing
-  from the original, note it in the summary — don't insert it.
-- **Keep the structure unless it's broken.** Don't reorganize a document just
-  because you'd structure it differently. Only restructure when slop removal
+- **Preserve the author's actual voice.** Clean the filler, don't replace their style.
+- **Don't add content.** Note what's missing in the summary — don't insert it.
+- **Keep the structure unless it's broken.** Only restructure when slop removal
   leaves gaps.
-- **State what was cut and why.** The change summary is evidence. "Removed filler"
-  isn't enough — say what the filler was so the operator can judge.
-- **Don't be precious.** Some documents are 70% slop. That's fine. Cut 70% and
-  hand back the 30% that matters. A shorter, honest document beats a long,
-  padded one.
-- **Check style-feedback.md.** The operator's saved writing preferences apply here
-  too. If they've said "never use X" and the incoming doc uses X, fix it.
-- **Search-status for verification.** When checking SEO-specific claims, use
-  search-status to verify against primary sources. Don't verify from memory.
+- **State what was cut and why.** "Removed filler" isn't enough — say what it was.
+- **Check style-feedback.md.** The operator's corrections apply here too.
+- **Search-status for verification.** Verify SEO claims against primary sources.
