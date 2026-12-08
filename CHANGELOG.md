@@ -6,6 +6,44 @@ Versions follow [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [1.1.0] - 2026-12-08
+
+Client projects now live inside the Monarch repo tree, so every client
+inherits all skills, the root CLAUDE.md, and shared learnings automatically.
+No more isolated directories with missing config. CLI is the recommended
+install path.
+
+### Added
+
+- **Client projects inside the repo.** `bin/init-client` creates clients
+  under `monarch-seo/clients/`. Skills, persona, and core instructions
+  cascade down automatically. No symlinks, no path config, no duplication.
+- **`monarch` launcher.** `monarch acme-corp` opens Claude Code in the
+  right client directory. `monarch --new <name>` creates and opens.
+  `monarch` lists all clients. Add `monarch-seo/bin` to your PATH once
+  and daily usage is one command.
+- **monarch-schedule skill (#34).** Set up recurring SEO tasks: monthly
+  reports, weekly rank checks, content audits, competitor monitoring,
+  auto-updates, and news briefs. Six pre-built templates plus custom tasks.
+  Uses Claude Code scheduled tasks.
+- **Prerequisites section in README.** Git, Python 3.10+, and Claude Code
+  listed up front. Windows users warned away from the Microsoft Store
+  Python (use python.org or winget instead).
+- **Version tracking.** CLAUDE.md carries the version number, CHANGELOG.md
+  documents every release, `monarch-update` shows the version after pulling,
+  and GitHub Releases are tagged.
+
+### Changed
+
+- `bin/init-client` no longer accepts a parent directory argument. Clients
+  are always created under `clients/`.
+- `clients/` is gitignored -- client data stays local, never hits the
+  public repo.
+- README quick start rewritten around the `monarch` launcher.
+- Skill count: 33 -> 34 (updated in README, docs, and generator).
+
+---
+
 ## [1.0.2] - 2026-12-08
 
 ### Fixed
@@ -76,5 +114,7 @@ writing-style, unslopify, monarch-help, monarch, monarch-update
 - Monarch house style (gunmetal/teal industrial branding)
 - Website: landing page, setup guide, help page at everett4god.com/monarch-seo/
 
+[1.1.0]: https://github.com/Everett4God/monarch-seo/releases/tag/v1.1.0
+[1.0.2]: https://github.com/Everett4God/monarch-seo/releases/tag/v1.0.2
 [1.0.1]: https://github.com/Everett4God/monarch-seo/releases/tag/v1.0.1
 [1.0.0]: https://github.com/Everett4God/monarch-seo/releases/tag/v1.0.0
