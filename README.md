@@ -14,6 +14,38 @@ An AI SEO agent that runs in Claude Code or Claude Desktop Projects. Ask for the
 
 It works with your team's existing templates and gets better the more you use it.
 
+## Prerequisites
+
+- **Git** -- [git-scm.com/downloads](https://git-scm.com/downloads)
+- **Python 3.10+** -- needed for the Projects setup generator and some skills
+- **Claude Code** (Option A) or **Claude Desktop** (Option B)
+
+### Installing Python
+
+**macOS / Linux:**
+
+```bash
+# macOS (Homebrew)
+brew install python
+
+# Ubuntu / Debian
+sudo apt install python3
+```
+
+**Windows -- install from python.org, not the Microsoft Store.** The Microsoft Store version can have PATH and permissions issues that break scripts silently.
+
+```powershell
+# Download and install from python.org (check "Add to PATH" during install)
+winget install Python.Python.3.12
+```
+
+Verify it works:
+
+```bash
+python3 --version   # macOS / Linux
+python --version    # Windows
+```
+
 ## Quick start
 
 **[Interactive setup guide](https://everett4god.com/monarch-seo/setup)** - walks you through it step by step.
