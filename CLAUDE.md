@@ -1,5 +1,7 @@
 # Monarch SEO Agent
 
+**Version:** 1.0.0
+
 @PERSONA.md
 
 ## Mission
