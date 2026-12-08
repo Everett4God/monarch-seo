@@ -1,4 +1,7 @@
-# Client-specific files (never commit)
+# Client projects (contain client data -- never commit to public repo)
+clients/
+
+# Client-specific files if placed at root (legacy)
 blueprint-*-*.md
 style-feedback.md
 

@@ -31,22 +31,25 @@ git clone https://github.com/Everett4God/monarch-seo.git
 cd monarch-seo
 
 # Set up a client project
-bin/init-client acme-corp ~/clients
+bin/init-client acme-corp
 
 # Start working
 claude
 ```
 
-Each client gets an isolated directory:
+Each client lives inside the Monarch tree and inherits all skills automatically:
 
 ```
-~/clients/acme-corp/
-├── .claude/settings.json     # Project settings
-├── CLAUDE.md                 # Client instructions
-├── client-info.md            # Fill this in
-├── style-feedback.md         # Auto-populated as you go
-├── blueprints/               # Learned templates
-└── data/                     # Exports and working data
+monarch-seo/
+├── CLAUDE.md                 # Core agent (inherited by all clients)
+├── .claude/skills/           # 33 skills (inherited by all clients)
+├── clients/
+│   └── acme-corp/
+│       ├── CLAUDE.md         # Client-specific overrides
+│       ├── client-info.md    # Fill this in
+│       ├── style-feedback.md # Auto-populated as you go
+│       ├── blueprints/       # Learned templates
+│       └── data/             # Exports and working data
 ```
 
 ### Option B: Claude Desktop Projects (no CLI)
@@ -160,7 +163,7 @@ Type `/monarch` for the full skill menu, or just describe what you need.
 Just tell Monarch **"pull the latest updates"** and it'll run `git pull` for you. Or type `! git pull` in the input box to run it yourself.
 
 <!-- site:update-notes -->
-New skills load on the next conversation. Client folders and style feedback aren't in the repo, so updates never touch them.
+New skills load on the next conversation. Client directories live inside `clients/` (gitignored), so updates never touch your client data.
 
 On Claude Desktop Projects, re-copy the latest `SETUP-projects.md` and paste it into the project instructions again. Your blueprints are kept separately.
 <!-- /site:update-notes -->
