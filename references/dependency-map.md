@@ -130,6 +130,7 @@ and flags them.
 
 ### screaming-frog-reader (called by)
 - technical:technical-audit (crawl data for most audit sections)
+- content:cannibalization-audit (titles, H1s, word counts, URL structure, internal links)
 
 ### title-meta-optimizer (called by)
 - technical:technical-audit (handoff: fix on-page issues found in audit)
