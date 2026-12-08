@@ -98,6 +98,8 @@ will select the right one. Skills are organized by category.
 | `writing-style` | Natural writing quality + persistent feedback capture - avoids AI tells, saves every correction permanently |
 | `unslopify` | Strip filler, AI slop, and formatting bloat from existing deliverables - flags inaccuracies with proof |
 | `monarch-help` | Capability guide - lists what Monarch can do, with examples and skill names |
+| `monarch` | Main launcher - full skill menu grouped by category |
+| `monarch-update` | Pull the latest skills and improvements from the repo |
 
 ### Technical
 | Skill | What it does |

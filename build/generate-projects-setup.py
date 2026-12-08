@@ -36,6 +36,8 @@ SKILL_MAP = [
         ("writing-style", "Writing Style - Anti-AI Quality Rules"),
         ("unslopify", "Unslopify - Deliverable Cleanup"),
         ("monarch-help", "Monarch Help - Capability Guide"),
+        ("monarch", "Monarch - Skill Launcher"),
+        ("monarch-update", "Monarch Update - Pull Latest Version"),
     ]),
     # Technical
     ("technical", "Technical Skills", [

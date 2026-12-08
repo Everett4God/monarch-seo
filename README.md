@@ -6,7 +6,7 @@
 
 # Monarch SEO
 
-An AI SEO agent that actually knows what it's doing. Keyword research, content strategy, technical audits, reporting - 31 skills that handle real SEO work, not just generic advice. Tell it what you need in plain English and it picks the right workflow.
+An AI SEO agent that actually knows what it's doing. Keyword research, content strategy, technical audits, reporting - 33 skills that handle real SEO work, not just generic advice. Tell it what you need in plain English and it picks the right workflow.
 
 It works with your team's existing templates and gets better the more you use it.
 
@@ -115,13 +115,13 @@ You don't need everything connected on day one. Monarch adapts.
 
 | Category | Skills |
 |---|---|
-| **Core** | bulletproof, search-status, monarch-tasks, feed-update, page-reader, writing-style, unslopify, monarch-help |
+| **Core** | bulletproof, search-status, monarch-tasks, feed-update, page-reader, writing-style, unslopify, monarch-help, monarch, monarch-update |
 | **Technical** | gsc-regex, schema-generator, redirect-mapper, technical-audit, screaming-frog-reader, backlink-analysis, log-file-analysis, hreflang |
 | **Content** | keyword-research, serp-analysis, competitor-analysis, content-brief, title-meta-optimizer, content-gap, internal-linking, cannibalization-audit, local-seo |
 | **Reporting** | monthly-report, seo-news-brief, seo-report, algorithm-update |
 | **Aggregation** | tool-setup, template-learn |
 
-Type **"monarch help"** in any conversation for the full guide.
+Type `/monarch` for the full skill menu, or just describe what you need.
 
 ## Updating
 

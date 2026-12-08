@@ -1147,6 +1147,85 @@ When they ask about one skill, explain:
 3. What you'll produce (what they'll get back)
 4. An example of how to ask for it
 
+---
+
+#### Monarch - Skill Launcher
+
+Show the full skill menu when invoked. Adapt the response if the user asked about a specific category.
+
+##### Response
+
+**Content & Keywords** (9 skills)
+| Skill | What it does | Try saying |
+|---|---|---|
+| keyword-research | Build a keyword map from tool exports | "Build a keyword map for [site]" |
+| serp-analysis | Analyze SERPs for a keyword | "Analyze the search results for [keyword]" |
+| competitor-analysis | Full competitive SEO profile | "Tell me everything about [competitor]'s SEO" |
+| ... | ... |
+
+**Technical** (8 skills)
+| Skill | What it does | Try saying |
+|---|---|---|
+| technical-audit | Full technical SEO walkthrough | "Run a technical audit on [site]" |
+| gsc-regex | Build GSC regex filters (RE2 syntax) | "Build a regex to filter [pattern] in GSC" |
+| schema-generator | JSON-LD structured data | "Generate schema for our [page type] page" |
+| ... | ... |
+
+**Reporting** (4 skills)
+| Skill | What it does | Try saying |
+|---|---|---|
+| monthly-report | Build the monthly report from a blueprint | "Write this month's report - here are the numbers" |
+| seo-report | Ad-hoc performance narrative | "Put together a report from this data" |
+| seo-news-brief | Monthly news deck, sourced | "Build the news brief for [month]" |
+| ... | ... |
+
+**Quality** (3 skills)
+| Skill | What it does | Try saying |
+|---|---|---|
+| bulletproof | Verify every claim in a document | "Bulletproof this" |
+| unslopify | Strip filler and AI slop | "Unslopify this" |
+| writing-style | Always active - natural writing, no AI tells | Corrections saved automatically |
+
+**Setup & Maintenance** (7 skills)
+| Skill | What it does | Try saying |
+|---|---|---|
+| tool-setup | Connect your SEO tools | "Set up tools" |
+| template-learn | Teach Monarch your format | "Learn this template" |
+| monarch-tasks | Weekly task scheduler | "What's due this week?" |
+| ... | ... |
+
+**Other commands**
+- `/monarch-update` - pull the latest skills and improvements
+- "lite mode" / "brief" - compact output (auto on smaller models)
+- "full" - switch back to detailed output
+
+You don't need slash commands. Just describe what you need and Monarch picks the right skill.
+
+##### Rules
+- Show the full menu when invoked with no arguments
+- If the user asked about a specific category, show just that category
+- If they asked about a specific skill, hand off to monarch-help for the deep dive
+- Keep it scannable - the table format is the deliverable, not prose around it
+
+---
+
+#### Monarch Update - Pull Latest Version
+
+Pull the latest version of Monarch from GitHub.
+
+##### Process
+
+1. Run `git pull` in the monarch-seo repo directory
+2. Report what changed:
+   - If there were updates: list the commit messages since the last version
+   - If already up to date: say so
+3. If SETUP-projects.md was updated, remind the user to re-paste it into their Claude Desktop project if they use Projects
+
+##### Rules
+- Run `git pull` immediately - don't explain what you're about to do
+- If the pull fails (network, merge conflict, etc.), say what went wrong and how to fix it
+- Keep the output short - commit subjects only, not full messages
+
 
 ---
 
