@@ -50,7 +50,7 @@ Each client gets an isolated directory:
 3. Paste into the project instructions
 4. Fill in the **Your Client** section at the top
 
-That's it. All 31 skills are baked into the instructions.
+That's it. All 33 skills are baked into the instructions.
 
 If the repo updates, re-run `python3 build/generate-projects-setup.py` and re-paste.
 
@@ -115,7 +115,7 @@ You don't need everything connected on day one. Monarch adapts.
 
 **One client per project.** Always. Never mix client data across projects or directories.
 
-## The skills (all 31)
+## The skills (all 33)
 
 | Category | Skills |
 |---|---|

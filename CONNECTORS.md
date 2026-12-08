@@ -7,7 +7,7 @@ When starting a new project, check which connectors are available and recommend
 setting up any that are missing. The tool-setup skill walks through this
 interactively - say "set up tools" to start.
 
-## Bundled (ships with Monarch)
+## Default browser (set up once)
 
 ### Playwright
 - **What it does:** Headless browser for rendering pages, crawling, taking
@@ -15,12 +15,35 @@ interactively - say "set up tools" to start.
   for on-page audits and rendered-page checks.
 - **Used by:** page-reader, technical-audit, serp-analysis, content-brief,
   schema-generator (live audits), title-meta-optimizer, cannibalization-audit
-- **Setup:** Included automatically. No configuration needed.
-- **MCP:** `@anthropic-ai/mcp-server-playwright` - install via Claude Desktop
-  MCP settings or `npx @anthropic-ai/mcp-server-playwright`
+- **Setup:** Add it once per machine. Needs Node.js 20 or newer.
+  - Claude Code: `claude mcp add playwright npx @playwright/mcp@latest`
+  - Claude Desktop: add an `mcpServers` entry named `playwright` with
+    `"command": "npx"` and `"args": ["@playwright/mcp@latest"]`
+- **MCP:** `@playwright/mcp` - Microsoft's official Playwright MCP server
+  (github.com/microsoft/playwright-mcp).
 - **Notes:** Runs headless Chromium by default. Can render JavaScript, capture
   screenshots, read full DOM. Preferred over manual browser navigation for
   batch work.
+
+## Recommended - documents & email
+
+### Microsoft 365
+- **What it does:** Lets Claude search and read files and messages across
+  SharePoint, OneDrive, Outlook, and Teams. Read-only by default. Write tools
+  (email, calendar, files, Teams messages) work only if an admin turns them on.
+- **Useful for:** handing template-learn a completed deliverable that lives in
+  SharePoint or OneDrive, and finding client briefs, decks, and email threads
+  without downloading them first.
+- **Priority:** High for teams that work in Microsoft 365.
+- **Setup:** Anthropic's official Claude connector, not an MCP you install.
+  - Team and Enterprise plans: an Owner enables it in Organization settings →
+    Connectors, and a Microsoft Entra Global Administrator approves it for the
+    tenant.
+  - Each user: Customize → Connectors → Microsoft 365 → Connect, then sign in
+    with the work account.
+  - Claude Code: claude.ai connectors show up automatically in `/mcp` when
+    Claude Code is signed in with a claude.ai account (not an API key).
+- **Docs:** https://support.claude.com/en/articles/12542951-set-up-the-microsoft-365-connector
 
 ## Recommended - search & ranking data
 
@@ -43,9 +66,12 @@ interactively - say "set up tools" to start.
   attribution, landing page performance, audience data.
 - **Used by:** monthly-report, template-learn, content-gap, serp-analysis
 - **Priority:** High - traffic data is foundational for reporting.
-- **MCP options:** No official Google MCP server exists for GA4. Community
-  options: search for "Google Analytics" or "GA4" in the Claude Desktop MCP
-  marketplace or on GitHub.
+- **MCP options:** Google publishes an official, read-only Google Analytics MCP
+  server: `analytics-mcp` on PyPI (source: github.com/googleanalytics/google-analytics-mcp).
+  It needs Python 3.10+ with pipx or uv, a Google Cloud project with the Google
+  Analytics Admin API and Data API enabled, Viewer access to the GA4 property, and
+  Application Default Credentials with the `analytics.readonly` scope. Setup guide:
+  https://developers.google.com/analytics/devguides/MCP
 - **API alternative:** GA4 Data API via service account. Requires a Google Cloud
   project with the Analytics Data API enabled.
 - **Manual export:** Reports → Export (CSV, PDF, or Google Sheets). Explorations

@@ -6,6 +6,25 @@ Versions follow [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [Unreleased]
+
+### Fixed
+
+- CONNECTORS.md named a Playwright MCP package that doesn't exist
+  (`@anthropic-ai/mcp-server-playwright`). It now points to Microsoft's
+  `@playwright/mcp`, with the one-time setup command, since the repo doesn't
+  install it automatically.
+- CONNECTORS.md said Google has no official MCP for GA4. Google publishes one
+  (`analytics-mcp`, read-only); the GA4 entry now describes it. Search Console
+  still has community options only.
+- README said 31 skills in two places; there are 33.
+
+### Added
+
+- Microsoft 365 connector entry in CONNECTORS.md.
+
+---
+
 ## [1.0.1] - 2026-12-08
 
 ### Fixed
