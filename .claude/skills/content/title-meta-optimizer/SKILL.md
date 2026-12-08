@@ -136,7 +136,8 @@ metadata and on-page content, or paste a Screaming Frog export.
 
 ## Output format — Excel workbook (.xlsx)
 
-Deliver as an Excel file. Each tab is a page type.
+Deliver as an Excel file via the Microsoft connector (expected to be
+available). Each tab is a page type.
 
 ### Tab naming
 
@@ -149,23 +150,23 @@ characters.
 | Column | Content |
 |---|---|
 | A: URL | Full URL |
-| B: Keywords | Assigned keywords for this URL, comma-separated |
-| C: Monthly Avg Search Volume | Search volume for each keyword, matching order in column B |
-| D: Original Meta Title | Current title tag, verbatim |
-| E: Recommended Meta Title | Rewritten title |
-| F: Recommended Meta Title Characters | `=LEN(E2)` formula — not a hardcoded number |
-| G: Original Meta Description | Current meta description, verbatim |
-| H: Recommended Meta Description | Rewritten description |
-| I: Recommended Meta Description Characters | `=LEN(H2)` formula |
-| J: Original H1 | Current H1 tag, verbatim |
-| K: Recommended H1 | Rewritten H1 |
-| L: Notes | Brief explanation of changes (1-2 sentences): what changed and why |
+| B: Keywords | All assigned keywords in a single cell, one per line, each formatted as `keyword - X,XXX MSV` (monthly search volume unless otherwise indicated). Use in-cell line breaks (Alt+Enter in Excel). Primary keyword first. |
+| C: Original Meta Title | Current title tag, verbatim |
+| D: Recommended Meta Title | Rewritten title |
+| E: Recommended Meta Title Characters | `=LEN(D2)` formula — not a hardcoded number |
+| F: Original Meta Description | Current meta description, verbatim |
+| G: Recommended Meta Description | Rewritten description |
+| H: Recommended Meta Description Characters | `=LEN(G2)` formula |
+| I: Original H1 | Current H1 tag, verbatim |
+| J: Recommended H1 | Rewritten H1 |
+| K: Notes | Brief explanation of changes (1-2 sentences): what changed and why |
 
 ### Formula requirements
 
-Character count columns **must use `=LEN()` formulas**, not static
-numbers. This lets the operator edit a recommendation and see the
-character count update live.
+Character count columns **must use `=LEN()` formulas** (title chars:
+`=LEN(D2)`, description chars: `=LEN(G2)`), not static numbers. This
+lets the operator edit a recommendation and see the character count
+update live.
 
 ### Conditional formatting
 
