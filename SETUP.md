@@ -48,13 +48,17 @@ and flag when a request falls outside it.
 - **KPIs / success metrics:** [what you're measured on — e.g., organic traffic growth,
   keyword positions, conversion rate from organic]
 
-### Output templates — teach Monarch your formats
+### Output templates — teach Monarch your formats (do this first)
 
-You don't need to describe your templates — just upload a completed example of any
-deliverable you produce (monthly report, content brief, audit, deck, etc.) and say
-**"learn this template."** Monarch analyzes it and produces a blueprint that captures
-the exact format: section order, naming, data layout, writing style, visual conventions,
-everything.
+**This is the most important step.** Monarch is designed to work with your team's
+existing templates — not replace them with its own. Before asking Monarch to produce
+anything, feed it the deliverables your team already uses. Think of it like onboarding
+a new associate: they study your formats before writing anything.
+
+Upload a completed example of any deliverable you produce (monthly report, content
+brief, audit, deck, etc.) and say **"learn this template."** Monarch analyzes it and
+produces a blueprint that captures the exact format: section order, naming, data
+layout, writing style, visual conventions, everything.
 
 **How it works:**
 1. Upload a completed deliverable (not a blank template — filled is better)
@@ -77,7 +81,14 @@ format exactly. No format shift.
 
 **Multiple formats are fine.** You can teach Monarch your monthly report format, your
 content brief format, your audit checklist, your news deck — each gets its own blueprint.
-When no blueprint exists for a deliverable type, Monarch uses its built-in format.
+If you don't have a template for something yet, Monarch will use its built-in format as
+a starting point.
+
+**Templates get better over time.** As Monarch works with your blueprints, it notices
+patterns — sections you always edit after delivery, data that consistently gets
+reformatted, sections that never get used. Say **"improve this template"** and Monarch
+will propose specific changes based on what it's observed. You approve or reject each
+one. Your formats improve gradually without anyone having to audit them manually.
 
 ---
 
@@ -238,10 +249,12 @@ language using the guide below.
   Screaming Frog, PageSpeed Insights, and optionally DataForSEO or Firecrawl. Playwright
   is bundled as the default browser for page rendering. Monarch finds the best connection
   method for each tool (MCP → API → browser → manual export) and gives you exact steps.
-- **Template learn** — Upload any existing deliverable and say "learn this template."
-  Monarch analyzes the format and builds a blueprint. Save it to the project and every
-  future run matches that format exactly. Works with reports, briefs, decks, audits —
-  anything you produce more than once.
+- **Template learn** — The first thing to do when setting up. Upload any existing
+  deliverable and say "learn this template." Monarch analyzes the format and builds a
+  blueprint. Save it to the project and every future run matches that format exactly.
+  Works with reports, briefs, decks, audits — anything you produce more than once. Say
+  "improve this template" later and Monarch proposes evidence-backed improvements based
+  on how the template has been used.
 - Organize and interpret data exports from SEO tools.
 - Structure raw data into usable formats for other tasks.
 

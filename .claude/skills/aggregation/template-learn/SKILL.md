@@ -14,13 +14,27 @@ The goal is automation without format shift. Output produced from a blueprint sh
 look like it came from the same person who built the original.
 
 ## When to use
+
+**First priority during setup.** This is the first skill to run when onboarding
+a new team or client. Before producing any deliverable, learn the team's existing
+templates. The agent should work like an associate who studies how the team does
+things before producing anything on their own.
+
 - "Learn this template" / "learn this format"
 - "Here's our [report/brief/deck/audit] — use this format going forward"
 - When uploading any existing deliverable to a Claude Desktop project for the first time
 - When a skill's built-in output format doesn't match the team's established format
+- **Proactive:** When asked to produce a deliverable and no blueprint exists, ask:
+  "Do you have an existing template or a past example I can learn from? I'll match
+  your format exactly." Only fall back to the built-in format if the operator says
+  there is no existing template.
 
 Run once per deliverable type. The blueprint it produces is saved to the project and
 used by every future session.
+
+**To improve an existing blueprint:** Run `template-learn improve` — the agent reviews
+the blueprint against observed usage patterns and proposes specific, evidence-backed
+improvements. See "Improving blueprints" below.
 
 ## What it can learn from
 
@@ -210,6 +224,86 @@ When a template changes:
 - Compare the new blueprint against the existing one
 - Present the differences to the operator
 - On approval, replace the old blueprint
+
+## Improving blueprints
+
+Trigger: `template-learn improve` or "how can we improve this template?"
+
+Over time, the agent notices patterns in how deliverables are used and
+modified after production. This mode reviews a blueprint and proposes
+improvements based on observed evidence.
+
+### What it looks for
+
+**Structural patterns:**
+- Sections that the operator always removes or skips — may not be needed,
+  or may need to be conditional instead of required
+- Sections that always get rewritten after delivery — the blueprint's
+  description of that section may not match what the team actually wants
+- Sections that are always expanded beyond their blueprint length — the
+  blueprint may underspecify
+- Section order that the operator consistently rearranges — the blueprint
+  order may not match the audience's reading flow
+
+**Data presentation:**
+- Numbers or comparisons that the operator always reformats — the
+  blueprint's formatting rules may not match the team's preference
+- Tables that always get additional columns — the data contract may be
+  missing fields the audience expects
+- Charts that get replaced with a different type — the blueprint's chart
+  spec may not fit the data
+- Metric thresholds that always trigger manual annotation — could be
+  built into the blueprint as conditional formatting rules
+
+**Writing and style:**
+- Tone corrections that repeat across deliverables — the voice spec may
+  need adjustment
+- Jargon that the operator always simplifies or expands — the audience
+  jargon level may be wrong
+- Recommendation framing that always gets reworded — the blueprint's
+  recommendation style may not match how the team presents action items
+
+**Efficiency:**
+- Boilerplate sections that could be fully automated (methodology notes,
+  disclaimers, data source descriptions)
+- Data points that are always manually calculated — could be added to the
+  data contract for automatic acquisition
+- Cross-references between sections that could be linked automatically
+
+### How it proposes changes
+
+Each improvement is presented as:
+
+```
+## Proposed improvement: [short name]
+
+**What:** [specific change to the blueprint]
+**Evidence:** [what was observed — be specific: "In the last 3 monthly
+reports, the operator removed the 'Methodology' section every time"]
+**Why it helps:** [expected benefit — time saved, better audience fit,
+fewer post-delivery edits]
+**Risk:** [what could go wrong if this change is wrong]
+
+Apply? [yes / no / modify]
+```
+
+### Rules for improvements
+
+- **Every proposal needs evidence.** No speculative improvements. "This
+  section seems unnecessary" is not evidence. "This section was removed
+  in 3 of the last 4 deliverables" is.
+- **Propose, never apply.** The operator approves every change. The
+  blueprint is the team's document — the agent suggests, the team decides.
+- **Small changes over big rewrites.** One improvement at a time is easier
+  to evaluate than a full blueprint overhaul. Batch related changes (e.g.,
+  "these three sections are always skipped") but don't mix unrelated ones.
+- **Preserve what works.** If a section or format has never been modified
+  after delivery, it's working. Don't propose changes to it just because
+  a "better" format exists in theory.
+- **Track accepted and rejected proposals.** When an improvement is
+  rejected, note it so the agent doesn't propose the same change again.
+  When accepted, update the blueprint and note the change date and reason
+  in a `## Change log` section at the bottom of the blueprint.
 
 ## Integration with report-setup
 For monthly/quarterly reports, template-learn and report-setup work together:

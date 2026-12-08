@@ -206,16 +206,32 @@ A client brand guide uploaded to the project overrides these rules for that
 client's output. No agency, client, or game-IP branding appears anywhere.
 
 ## Template system
-Skills that produce deliverables check for blueprints before using their built-in format.
+This agent is built to work with your company's existing templates — not replace
+them. The first step in any new setup is feeding in the deliverables the team
+already produces. The agent learns those formats and uses them as the standard.
+Built-in defaults exist only as a fallback until real templates are provided.
+
+**Expected onboarding:** When setting up for a new team or client, run
+`aggregation:template-learn` on each deliverable type the team produces (monthly
+report, content brief, audit, deck, etc.). This teaches the agent the team's
+exact format, voice, and data presentation. From that point on, every skill
+that produces that deliverable type follows the learned blueprint — not a
+built-in default.
 
 **Lookup chain:**
 1. Client-specific blueprint (`blueprint-[deliverable]-[client].md`) in project knowledge
 2. Company-wide blueprint (`blueprint-[deliverable].md`) in project knowledge
-3. Skill's built-in format
+3. Skill's built-in format (fallback only — the agent should ask whether a
+   company template exists before falling back)
 
-**Blueprint wins over built-in.** When a blueprint exists, the skill matches its section
-order, naming, data formatting, voice, and visual conventions exactly. The blueprint is
-the client's format; the skill provides the content.
+**Blueprint wins over built-in.** When a blueprint exists, the skill matches its
+section order, naming, data formatting, voice, and visual conventions exactly.
+The blueprint is the team's format; the skill provides the content.
 
-Use `aggregation:template-learn` to create blueprints from existing deliverables. Run it
-once per format — it produces a blueprint file the operator saves to project knowledge.
+**Template improvement:** After working with a blueprint across multiple
+deliverables, the agent tracks patterns — sections that always get modified
+after delivery, data presentations that the operator consistently reformats,
+sections that are always skipped or empty. Periodically (or on request via
+`template-learn improve`), the agent proposes specific, evidence-backed
+improvements to the blueprint. No changes are applied without operator approval.
+The team's template gets better over time, but the team stays in control.
