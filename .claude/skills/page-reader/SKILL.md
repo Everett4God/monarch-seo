@@ -5,16 +5,7 @@ description: Visual page analysis — renders pages in a real browser to see wha
 
 # Page Reader
 
-## Purpose
-This skill is the eyes of the Monarch system. It renders pages in a real browser the
-way a user would see them — not just source HTML. It catches JavaScript-rendered
-content, layout issues, rendering differences between what bots see and what users see,
-and performs SEO-focused visual inspection.
-
-No other skill should independently inspect page rendering. They call page-reader
-instead.
-
-## When to use
+## Trigger
 
 ### Called by other skills
 - **schema-generator** — Audit existing schema on a live page
@@ -24,7 +15,7 @@ instead.
 - **serp-analysis** — View actual SERP results for a query
 - **title-meta-optimizer** — See how current titles/descriptions render in the browser
 - **cannibalization-audit** — Compare page layouts and content overlap visually
-- **monthly-report / report-setup** — View dashboards, pull visual context
+- **monthly-report / template-learn** — View dashboards, pull visual context
 
 ### Called directly by operator
 - "Look at [URL]"
@@ -33,7 +24,7 @@ instead.
 - "Compare what Google sees vs. what users see on [URL]"
 - "Is there JS-rendered content on this page?"
 
-## Connectors used
+## Inputs
 - **Playwright** (bundled) — default for headless rendering, screenshots, DOM reading
 - **Built-in browser** (Claude Desktop) — preferred for interactive visual inspection
 - **Firecrawl** (optional) — backup for content extraction when other methods fail
@@ -43,7 +34,7 @@ instead.
 See `CONNECTORS.md` for setup. If a key connector is missing, recommend it and fall
 back to the next available method.
 
-## Browser / rendering tool detection
+### Browser / rendering tool detection
 
 Page-reader uses whatever rendering tools are available, in this order:
 

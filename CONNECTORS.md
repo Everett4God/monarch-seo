@@ -27,7 +27,7 @@ interactively — say "set up tools" to start.
 ### Google Search Console
 - **What it does:** Rankings, impressions, clicks, CTR, index coverage, Core Web
   Vitals, manual actions, sitemaps, links, rich result performance.
-- **Used by:** monthly-report, report-setup, gsc-regex, technical-audit,
+- **Used by:** monthly-report, template-learn, gsc-regex, technical-audit,
   serp-analysis, content-gap, cannibalization-audit
 - **Priority:** High — most skills need GSC data.
 - **MCP options:**
@@ -41,7 +41,7 @@ interactively — say "set up tools" to start.
 ### Google Analytics 4
 - **What it does:** Traffic, sessions, users, conversions, engagement, channel
   attribution, landing page performance, audience data.
-- **Used by:** monthly-report, report-setup, content-gap, serp-analysis
+- **Used by:** monthly-report, template-learn, content-gap, serp-analysis
 - **Priority:** High — traffic data is foundational for reporting.
 - **MCP options:**
   - Google's first-party connector (check Claude Desktop MCP marketplace)

@@ -39,8 +39,8 @@ improvements. See "Improving blueprints" below.
 ## What it can learn from
 
 ### Document types
-- **Monthly/quarterly reports** — hand off to `report-setup` for data-source-aware
-  blueprint (template-learn handles format; report-setup adds the data pipeline)
+- **Monthly/quarterly reports** — includes the full data pipeline: sources, filters,
+  date logic, acquisition steps, in addition to format/style
 - **Content briefs** — section structure, keyword placement, metadata fields
 - **Technical audits** — checklist structure, severity scales, finding format
 - **SEO news briefs / decks** — slide structure, item format, sourcing display
@@ -105,6 +105,22 @@ Read the entire deliverable and extract:
 - Table of contents (yes/no, format)
 - Appendix structure
 - Disclaimer or methodology notes
+
+### 2b. Report-specific: data pipeline
+
+When the deliverable is a recurring report (monthly, quarterly, etc.), also
+identify for each data point:
+- **How to access it** — MCP connector, API, manual export, web UI, or provided by user
+- **Filters and segments** — branded vs. non-branded, landing pages, device, country, etc.
+- **Settings and configurations** — report view, attribution model, date granularity,
+  property/profile selection
+- **Date range logic** — how the reporting period is determined (last full calendar month,
+  rolling 30 days, etc.) and what comparison period is used (MoM, YoY, vs. target)
+- **Acquisition split** — what Monarch can fetch via connectors vs. what the user must
+  provide manually, with exact export steps for each manual item
+
+This information feeds into the data contract (step 3) and produces the acquisition
+checklist that `monthly-report` follows.
 
 ### 3. Identify the data contract
 Map where each piece of data comes from and how it gets into the deliverable:
@@ -305,13 +321,26 @@ Apply? [yes / no / modify]
   When accepted, update the blueprint and note the change date and reason
   in a `## Change log` section at the bottom of the blueprint.
 
-## Integration with report-setup
-For monthly/quarterly reports, template-learn and report-setup work together:
-- **template-learn** captures the format, style, and structure
-- **report-setup** adds the data pipeline: sources, filters, date logic, acquisition steps
-- Together they produce a complete blueprint + data contract
+## Report data pipeline
 
-For non-report deliverables (briefs, audits, decks), template-learn works alone.
+For monthly/quarterly reports, template-learn produces a complete blueprint that
+includes both the format/style specification and the full data pipeline. The
+blueprint's data contract section is extended with:
+
+- **Acquisition checklist** grouped by source — what Monarch can fetch (via MCP, API,
+  browser) vs. what the user provides (exports, screenshots, manual lookups)
+- **Export instructions** — for each manual item, exact steps: where to go, what to
+  click, what filters to set, what format to export
+- **Date logic** — how to calculate the reporting period and comparison periods for
+  each data point, so `monthly-report` can determine the correct windows automatically
+- **Connector mapping** — which MCP connectors or APIs serve each data point, with
+  fallback to manual export when unavailable
+
+The `monthly-report` skill reads this blueprint to know what to fetch, what to ask
+for, and how to present each data point.
+
+For non-report deliverables (briefs, audits, decks), the data pipeline steps are
+skipped and template-learn produces a format-only blueprint.
 
 ## Execution rules
 - **Start analyzing the document immediately.** Don't explain what

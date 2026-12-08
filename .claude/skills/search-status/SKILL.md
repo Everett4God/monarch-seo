@@ -5,16 +5,7 @@ description: Freshness and accuracy middleware — verifies recency-sensitive in
 
 # Search Status
 
-## Purpose
-This skill is the accuracy layer for the entire Monarch system. It ensures that any
-recency-sensitive claim, recommendation, or data point is verified against current
-primary sources before being used. When it finds changes, it updates the affected
-reference files and flags every skill that depends on those files.
-
-No other skill should independently verify recency-sensitive information or update
-reference files during normal operation. They call search-status instead.
-
-## When to use
+## Trigger
 
 ### Automatically (called by other skills)
 - **Before any recency-sensitive operation:** When a skill is about to make a claim about
@@ -31,13 +22,13 @@ reference files during normal operation. They call search-status instead.
 - "Update the references for [topic]"
 - "Run a freshness check"
 
-## Connectors used
+## Inputs
 - **Playwright** (bundled) — for fetching and rendering primary source pages
 - **Firecrawl** (optional) — backup for content extraction from source pages
 
 See `CONNECTORS.md` for setup.
 
-## Primary sources (checked directly, not from reference files)
+### Primary sources (checked directly, not from reference files)
 
 ### Google
 - Search Status Dashboard: https://status.search.google.com/products/rGHU1u87FJnkP6W2GwMi/history
@@ -118,13 +109,13 @@ When a significant change is confirmed:
 ### 5. Update the verification cache
 Record what was checked and when, so subsequent calls in this session don't repeat work.
 
-## Verification cache format
+### Verification cache format
 Maintained in-session only (not persisted to files). Track:
 ```
 [topic] | [source checked] | [result: current/updated/unavailable] | [timestamp]
 ```
 
-## Integration with Monday review pipeline
+### Integration with Monday review pipeline
 
 When monarch-tasks hands off findings:
 1. Receive the finding with its preliminary tier classification
@@ -134,7 +125,7 @@ When monarch-tasks hands off findings:
    and proceed; if not found, return to monarch-tasks as "unverified Tier 3"
 5. Present all verified changes as a batch to the operator for approval
 
-## Freshness check (full audit)
+### Freshness check (full audit)
 
 When asked to run a full freshness check:
 1. Read every reference file's "Last reviewed" date

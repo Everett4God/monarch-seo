@@ -5,24 +5,16 @@ description: Natural writing quality layer — avoids AI tells, writes like a hu
 
 # Writing Style
 
-## Purpose
-This skill governs all written output across the Monarch system. Every skill that
-produces text the operator or a client will read applies these rules. The goal is
-writing that reads like it came from a senior SEO professional — not a chatbot, not
-a template filler, not a thesaurus.
-
-It also serves as the permanent home for style feedback. When the operator corrects
-writing, the correction is saved to a persistent style feedback file that loads into
-every future session. Feedback is never lost.
-
-## When to use
+## Trigger
 - **Always.** Every skill that produces written output follows these rules.
 - **Explicitly** when the operator says "rewrite this", "make this sound better",
   "clean up the writing", or flags AI-sounding text.
 - **For feedback capture** when the operator corrects any writing choice — word,
   phrase, structure, tone, or style.
 
-## Anti-AI-tell rules
+## Process
+
+### Anti-AI-tell rules
 
 ### Words to avoid (replace with plain alternatives)
 These words flag text as AI-generated. Never use them unless the operator's own
@@ -119,7 +111,7 @@ options). Use paragraphs for reasoning and explanation.
 **Header overuse:** A three-sentence section doesn't need an H3. Headers organize;
 they don't decorate.
 
-## What good writing sounds like
+### What good writing sounds like
 
 Good SEO writing is:
 - **Direct.** First sentence carries the finding, recommendation, or point.
@@ -132,7 +124,7 @@ Good SEO writing is:
 
 Read the output aloud. If it sounds like a corporate email from nobody, rewrite it.
 
-## Feedback capture system
+### Feedback capture system
 
 ### How it works
 When the operator corrects any writing choice, the correction is captured and saved
@@ -183,25 +175,25 @@ When feedback is captured:
 Persistent record of writing corrections and preferences. Loaded every session.
 Every entry applies to all future output unless marked as client-specific.
 
-## Word choice
+### Word choice
 ### 2026-12-02 — word-choice
 **Rule:** Never use "synergy" — say what the actual combined benefit is.
 
 ### 2026-12-02 — word-choice
 **Rule:** Use "rankings" not "search visibility" when talking about position data.
 
-## Tone
+### Tone
 ### 2026-12-02 — tone
 **Rule:** Monthly reports should sound consultative, not academic. Write like
 you're briefing a colleague, not submitting a paper.
 
-## Client-specific
+### Client-specific
 ### 2026-12-02 — audience ([client name])
 **Rule:** This client calls their blog "Resource Center" — always match their
 terminology.
 ```
 
-## Priority order for style rules
+### Priority order for style rules
 When rules conflict, follow this order:
 1. **Operator's direct feedback** (style-feedback.md) — highest
 2. **Client style guide** (uploaded to project) — overrides defaults for that client

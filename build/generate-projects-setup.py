@@ -62,7 +62,6 @@ SKILL_MAP = [
     ]),
     # Reporting
     ("reporting", "Reporting Skills", [
-        ("reporting/report-setup", "Report Setup"),
         ("reporting/monthly-report", "Monthly Report"),
         ("reporting/seo-news-brief", "SEO News Brief"),
         ("reporting/seo-report", "SEO Report"),

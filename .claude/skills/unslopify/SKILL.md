@@ -5,16 +5,7 @@ description: Strip AI slop, filler, inaccuracies, and formatting bloat from exis
 
 # Unslopify
 
-## Purpose
-Take a deliverable someone else produced — report, brief, deck, strategy doc, email,
-whatever — and strip it down to substance. Remove the filler, fix the slop, flag the
-inaccuracies, and hand back something a professional would actually send.
-
-This is a cleanup tool for incoming work, not a style guide for new output. The
-writing-style skill governs what Monarch writes. Unslopify fixes what other people
-wrote.
-
-## When to use
+## Trigger
 - "Unslopify this"
 - "Clean this up"
 - "This is sloppy — fix it"
@@ -22,7 +13,7 @@ wrote.
 - When handed any deliverable that reads like AI filler, overproduced fluff, or
   lazy padding
 
-## Input
+## Inputs
 Anything with words in it:
 - Pasted text
 - Uploaded document (DOCX, PDF, PPTX, MD)
@@ -123,7 +114,7 @@ Rebuild the document from what survived:
 - Don't over-Monarch it — this is their deliverable cleaned up, not rewritten
   in Monarch's voice
 
-## Output
+## Output format
 
 Two sections, always in this order:
 

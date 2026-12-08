@@ -126,7 +126,6 @@ will select the right one. Skills are organized by category.
 ### Reporting
 | Skill | What it does |
 |---|---|
-| `reporting:report-setup` | Analyze an existing report to build a reusable blueprint (run once per client) |
 | `reporting:monthly-report` | Build a fresh monthly report from the blueprint — fetch, guide, draft |
 | `reporting:seo-news-brief` | Monthly news deck: 5-7 sourced items as PowerPoint (or text), primary-source traced |
 | `reporting:seo-report` | Ad-hoc performance narrative from raw numbers |
@@ -139,7 +138,7 @@ reference what aggregation pulls in rather than sourcing their own data.
 | Skill | What it does |
 |---|---|
 | `aggregation:tool-setup` | Discover and configure SEO tool connections — MCP, API, browser, or export |
-| `aggregation:template-learn` | Ingest an existing deliverable and produce a reusable blueprint — run once per format |
+| `aggregation:template-learn` | Ingest an existing deliverable and produce a reusable blueprint — includes report data pipeline for recurring reports |
 
 Tool reference files in `references/tools/` document each tool's connection methods,
 export steps, and which skills use their data.

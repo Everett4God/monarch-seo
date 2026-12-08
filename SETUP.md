@@ -263,9 +263,6 @@ language using the guide below.
   multilingual/multi-regional sites. Implementation method recommendations.
 
 ### Reporting skills
-- **Report setup** — Give Monarch an existing monthly report and it learns the structure,
-  data sources, filters, date logic, and template. Run this once per client — it builds
-  the blueprint that monthly reports are generated from.
 - **Monthly report** — Build this month's report from the blueprint. Monarch fetches what
   it can, walks you through pulling the rest step by step, validates the data, and writes
   the first draft. Every number comes from a real source — nothing invented.
@@ -288,7 +285,9 @@ language using the guide below.
 - **Template learn** — The first thing to do when setting up. Upload any existing
   deliverable and say "learn this template." Monarch analyzes the format and builds a
   blueprint. Save it to the project and every future run matches that format exactly.
-  Works with reports, briefs, decks, audits — anything you produce more than once. Say
+  Works with reports, briefs, decks, audits — anything you produce more than once. For
+  monthly/quarterly reports, it also builds the full data pipeline: sources, filters,
+  date logic, acquisition steps — everything the monthly-report skill needs. Say
   "improve this template" later and Monarch proposes evidence-backed improvements based
   on how the template has been used.
 - Organize and interpret data exports from SEO tools.

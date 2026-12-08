@@ -5,12 +5,12 @@ description: Analyze a provided article or news item and propose reference file 
 
 # Feed Update
 
-## When to use
+## Trigger
 When the user provides an article, blog post, announcement, or news item and wants
 Monarch to evaluate it for reference file updates. This is the manual counterpart to the
 Monday weekly review — same evidence standards, applied to a single piece of content.
 
-## Required input
+## Inputs
 - An article (URL, pasted text, or uploaded document)
 
 ## Process

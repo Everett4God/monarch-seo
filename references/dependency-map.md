@@ -51,7 +51,7 @@ and flags them.
 ### references/google/search-console.md
 - technical:gsc-regex
 - reporting:monthly-report
-- reporting:report-setup
+- aggregation:template-learn (report data pipeline)
 
 ### references/bing/webmaster-guidelines.md
 - content:serp-analysis (Bing-specific)
@@ -109,7 +109,7 @@ and flags them.
 
 ### references/tools/*.md
 - aggregation:tool-setup
-- reporting:report-setup
+- aggregation:template-learn (report data pipeline)
 - reporting:monthly-report
 
 ---

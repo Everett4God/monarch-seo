@@ -52,7 +52,7 @@ If neither MCP nor API is available:
 | Skill | Data needed | Typical source |
 |---|---|---|
 | monthly-report | Organic traffic, conversions, landing page performance | Traffic acquisition, Pages report |
-| report-setup | All metrics used in existing reports | Various reports |
+| template-learn | All metrics used in existing reports (report data pipeline) | Various reports |
 | content-gap | Landing page performance to identify underperforming content | Pages report |
 | seo-report | Channel performance, YoY comparisons | Traffic acquisition |
 

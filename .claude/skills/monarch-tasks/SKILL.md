@@ -5,11 +5,13 @@ description: Date-aware maintenance scheduler — surfaces what's due, runs Mond
 
 # Monarch Tasks
 
-## When to use
+## Trigger
 Run at the start of a conversation, or when the user asks what's due. Checks the current
 date and surfaces recurring tasks.
 
-## Recurring schedule
+## Process
+
+### Recurring schedule
 
 ### Weekly — Monday: Search news review
 1. **Search for the week's search news** — Query for Google algorithm updates, Search
@@ -34,7 +36,7 @@ date and surfaces recurring tasks.
 - Flag any files not reviewed in 6+ months as potentially stale
 - Suggest which files to prioritize for refresh based on known changes
 
-## Evidence tiers
+### Evidence tiers
 
 All findings and proposed updates must be classified into one of these tiers. Each tier
 has different rules for how it can change reference files.
@@ -93,7 +95,7 @@ opinions from SEO practitioners.
 - **Note:** A claim doesn't become Tier 2 just because a well-known person said it.
   Authority comes from evidence, not reputation.
 
-## Weekly review log format
+### Weekly review log format
 
 Add an entry to `references/changelog/weekly-reviews.md` for each review:
 

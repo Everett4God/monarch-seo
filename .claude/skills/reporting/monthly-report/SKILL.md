@@ -7,7 +7,7 @@ description: Build a fresh monthly SEO report from the client's report blueprint
 
 ## When to use
 When the user wants to build this month's SEO report. Requires a report blueprint from
-the `report-setup` skill (or a report template uploaded to the project).
+the `template-learn` skill (or a report template uploaded to the project).
 
 ## Required input
 - A confirmed report blueprint or template in the project
