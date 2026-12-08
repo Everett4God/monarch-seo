@@ -1,16 +1,80 @@
 # Monarch SEO Agent
 
-An AI-powered SEO assistant for Claude Desktop. Monarch handles keyword research, content
-strategy, technical SEO, reporting, and more — all through plain conversation.
+An AI-powered SEO assistant that handles keyword research, content strategy, technical
+SEO, reporting, and more — all through plain conversation. Works with your team's
+existing templates and improves them over time.
 
 ---
 
-## Setup (5 minutes, no technical knowledge needed)
+## Two ways to install
 
-### Step 1: Download the repo
+Monarch works in **Claude Code** (CLI, desktop app, or IDE extensions) and in
+**Claude Desktop Projects** (the chat-only interface). Pick whichever your team uses.
 
-Click the green **Code** button at the top of this page, then click **Download ZIP**.
-Unzip it somewhere you'll remember (like your Desktop or Documents folder).
+---
+
+## Option A: Claude Code (recommended)
+
+Best for: power users, CLI workflows, teams with technical comfort. Full skill
+invocation, file access, and tool connectors.
+
+### Step 1: Clone the repo
+
+```bash
+git clone <repo-url> monarch-seo
+```
+
+### Step 2: Create a client project directory
+
+For each client, create a project directory that points to the Monarch repo:
+
+```bash
+mkdir ~/projects/acme-seo
+cd ~/projects/acme-seo
+```
+
+Add a `.claude/settings.json` that includes the Monarch skills path, or symlink
+the skills directory. The simplest approach: work inside the cloned `monarch-seo/`
+directory and use separate branches or subdirectories per client.
+
+### Step 3: Teach it your templates
+
+Upload a completed example of any deliverable you produce — monthly report, content
+brief, audit, deck — and say **"learn this template."** Monarch analyzes the format
+and builds a blueprint it follows exactly from then on.
+
+This is the most important step. Do it before producing any deliverables.
+
+### Step 4: Connect your tools
+
+Say **"set up tools"** and Monarch walks you through connecting your SEO tools.
+Recommended: Google Search Console, GA4, SEMrush or Ahrefs, Screaming Frog,
+PageSpeed Insights. Playwright is bundled for page rendering.
+
+### Step 5: Start working
+
+Skills are available automatically. Ask for what you need in plain English, or
+invoke a skill by name (e.g., `/technical:technical-audit`).
+
+---
+
+## Option B: Claude Desktop Projects (no CLI needed)
+
+Best for: non-technical users, teams that only use the Claude Desktop chat interface.
+All skill logic is provided as project instructions — no file system access needed.
+
+### Step 1: Generate the Projects setup file
+
+If you have Claude Code available (even just once), run:
+
+```bash
+cd monarch-seo
+python3 build/generate-projects-setup.py
+```
+
+This produces `SETUP-projects.md` — a single file with all skill logic inlined.
+If you don't have CLI access, use the pre-generated `SETUP-projects.md` included
+in the repo.
 
 ### Step 2: Create a new project in Claude Desktop
 
@@ -21,94 +85,97 @@ Unzip it somewhere you'll remember (like your Desktop or Documents folder).
 
 ### Step 3: Add Monarch to the project
 
-1. Open the `SETUP.md` file from the folder you downloaded (open it with any text
-   editor — TextEdit, Notepad, or even right-click → Open With → your browser)
+1. Open `SETUP-projects.md` with any text editor (TextEdit, Notepad, or your browser)
 2. Select all the text and copy it
 3. In your Claude project, click **Set project instructions**
-4. Paste the entire contents of `SETUP.md`
-5. Find the section at the top labeled **Your Client** and fill in the blanks — your
-   company name, website, competitors, etc. Delete any lines that don't apply.
+4. Paste the entire contents
+5. Find the **Your Client** section at the top and fill in the blanks
 6. Save
 
 ### Step 4: Add your style guide, templates, and scope (optional but recommended)
 
-In your project, you'll see sections for:
+In your project instructions, you'll see sections for:
 
-- **Brand & style guide** — Fill in voice, terminology, formatting rules. If the client
-  has a brand guide document, upload it to the project.
+- **Brand & style guide** — Fill in voice, terminology, formatting rules. If the
+  client has a brand guide document, upload it to the project.
 - **Scope of work** — Fill in what's in scope, out of scope, deliverables, and KPIs.
-  Monarch will stay within these boundaries and flag when something falls outside.
-- **Output templates** — If you have existing formats for reports, briefs, or audits,
-  upload them to the project. Name them like `template-monthly-report.md`. Monarch will
-  use them instead of its defaults.
-
-You don't need all of these on day one. Add what you have now and fill in the rest later.
+- **Output templates** — Upload a completed deliverable and say "learn this template."
+  Monarch analyzes the format and builds a blueprint. Save the blueprint file back to
+  the project.
 
 ### Step 5: Connect your tools
 
-In a new conversation inside your project, say **"set up tools"** and Monarch will walk
-you through connecting your SEO tools.
-
-It will check for the best connection method for each tool:
+Say **"set up tools"** and Monarch walks you through connecting whatever SEO tools
+you have:
 - **Live connectors** (MCP) — automatic data when available
-- **API access** — for tools with APIs your plan supports
-- **Browser access** — for tools with web interfaces
-- **Manual export** — Monarch gives you exact click-by-click steps
+- **API access** — for tools with APIs
+- **Manual export** — Monarch gives you exact click-by-click steps to pull the data
 
-Common tools to connect: Google Search Console, Google Analytics (GA4), SEMrush, Ahrefs,
-Screaming Frog. You don't need all of these to start — Monarch adapts to what's available.
+You don't need all tools on day one. Monarch adapts to what's available.
 
 ### Step 6: Start working
 
-Monarch is ready. Just ask for what you need in plain English.
+Just ask for what you need. Monarch knows all its skills and will select the right
+one based on your request. Type **"monarch help"** for a full capability guide.
+
+---
+
+## Keeping Projects in sync
+
+When skills are updated in the repo, re-run the generator to update the Projects
+version:
+
+```bash
+python3 build/generate-projects-setup.py
+```
+
+Then replace the project instructions in Claude Desktop with the new
+`SETUP-projects.md`. Your client info, blueprints, and style feedback are stored
+separately in the project and won't be lost.
 
 ---
 
 ## What can Monarch do?
 
-You don't need to memorize commands. Just describe what you need. But if you want a quick
-reference, type **"monarch help"** in any conversation and Monarch will walk you through
-everything it can do.
-
-Here are some examples of things you can ask:
+Type **"monarch help"** in any conversation for the full guide. Quick examples:
 
 ### Content
 - "Analyze the search results for [keyword]"
 - "Write a content brief for a blog post about [topic]"
 - "Optimize these page titles and meta descriptions: [list]"
 - "What content gaps do we have compared to [competitor]?"
-- "Suggest internal links for our [topic] pages"
-- "Are any of our pages cannibalizing each other for [keyword]?"
 
 ### Technical
+- "Run a technical audit on [site]"
 - "Generate schema markup for our [page type] page"
 - "Build a redirect map — here are the old URLs and new URLs"
-- "Run through a technical SEO checklist for [site]"
 
 ### Reporting
 - "Write this month's SEO report — here are the numbers"
+- "Build the news brief for [month]"
 - "Break down the latest Google algorithm update"
 
-### Data
-- "Pull together the keyword data from [source]"
-- "Organize this export from [tool]"
+### Quality
+- "Bulletproof this" — verify every claim in a document
+- "Unslopify this" — clean up a sloppy deliverable
+- "Learn this template" — teach Monarch your format
+- "Improve this template" — suggest evidence-based improvements
 
 ---
 
 ## Customizing Monarch
 
 ### Change the persona
-Monarch has a default personality — strategic, confident, concise. If you'd rather have a
-different style, edit the **Persona** section in your project instructions. Or delete it
-entirely for a neutral assistant voice.
+Monarch has a default personality — strategic, confident, concise. Edit `PERSONA.md`
+(Claude Code) or the Persona section in your project instructions (Projects) to change
+the voice. Keep the five sections: Identity / Voice / Habits / Never / Override.
 
-### Add templates
-The `templates/` folder has subfolders for each skill category. Drop your own output
-templates there and Monarch will use them instead of the defaults.
+### One client per project
+Keep client data isolated. In Claude Code, use separate project directories. In
+Projects, create one project per client. Never mix client data across projects.
 
 ---
 
 ## Need help?
 
-Type **"monarch help"** in any Monarch conversation. It knows what it can do and will
-explain it in plain language.
+Type **"monarch help"** in any Monarch conversation.

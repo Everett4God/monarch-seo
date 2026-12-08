@@ -1,0 +1,329 @@
+#!/usr/bin/env python3
+"""
+Generate SETUP-projects.md for Claude Desktop Projects.
+
+Reads SETUP.md (the base) and each SKILL.md, then produces a single
+file with all skill logic inlined as behavioral instructions. This is
+the Projects-compatible version — no .claude/skills/ directory needed.
+
+Usage:
+    python3 build/generate-projects-setup.py
+
+Output:
+    SETUP-projects.md in the repo root
+"""
+
+import os
+import re
+import sys
+from pathlib import Path
+
+REPO_ROOT = Path(__file__).resolve().parent.parent
+SKILLS_DIR = REPO_ROOT / ".claude" / "skills"
+SETUP_SRC = REPO_ROOT / "SETUP.md"
+SETUP_OUT = REPO_ROOT / "SETUP-projects.md"
+CLAUDE_MD = REPO_ROOT / "CLAUDE.md"
+
+# Skill ordering and display names — controls output section order
+SKILL_MAP = [
+    # Core
+    ("core", "Core Skills", [
+        ("bulletproof", "Bulletproof — Claim Verification"),
+        ("search-status", "Search Status — Freshness Verification"),
+        ("monarch-tasks", "Monarch Tasks — Weekly Maintenance"),
+        ("feed-update", "Feed Update — Article Ingestion"),
+        ("page-reader", "Page Reader — Visual Page Analysis"),
+        ("writing-style", "Writing Style — Anti-AI Quality Rules"),
+        ("unslopify", "Unslopify — Deliverable Cleanup"),
+        ("monarch-help", "Monarch Help — Capability Guide"),
+    ]),
+    # Technical
+    ("technical", "Technical Skills", [
+        ("technical/gsc-regex", "GSC Regex Builder"),
+        ("technical/schema-generator", "Schema Markup Generator"),
+        ("technical/screaming-frog-reader", "Screaming Frog Export Reader"),
+        ("technical/technical-audit", "Technical SEO Audit"),
+        ("technical/redirect-mapper", "Redirect Mapper"),
+    ]),
+    # Content
+    ("content", "Content Skills", [
+        ("content/title-meta-optimizer", "Title & Meta Description Optimizer"),
+        ("content/serp-analysis", "SERP Analysis"),
+        ("content/content-brief", "Content Brief"),
+        ("content/content-gap", "Content Gap Analysis"),
+        ("content/internal-linking", "Internal Linking"),
+        ("content/cannibalization-audit", "Cannibalization Audit"),
+    ]),
+    # Reporting
+    ("reporting", "Reporting Skills", [
+        ("reporting/report-setup", "Report Setup"),
+        ("reporting/monthly-report", "Monthly Report"),
+        ("reporting/seo-news-brief", "SEO News Brief"),
+        ("reporting/seo-report", "SEO Report"),
+        ("reporting/algorithm-update", "Algorithm Update Briefing"),
+    ]),
+    # Aggregation
+    ("aggregation", "Data & Aggregation Skills", [
+        ("aggregation/tool-setup", "Tool Setup"),
+        ("aggregation/template-learn", "Template Learn"),
+    ]),
+]
+
+
+def read_file(path: Path) -> str:
+    if path.exists():
+        return path.read_text(encoding="utf-8")
+    return ""
+
+
+def strip_frontmatter(text: str) -> str:
+    """Remove YAML frontmatter (--- ... ---) from skill files."""
+    if text.startswith("---"):
+        end = text.find("---", 3)
+        if end != -1:
+            text = text[end + 3:].lstrip("\n")
+    return text
+
+
+def condense_skill(text: str) -> str:
+    """Condense a SKILL.md for inline inclusion.
+
+    Keeps the essential behavioral rules and process steps.
+    Removes verbose examples, ASCII diagrams, and redundant headers.
+    Bumps all headings down so skill internals don't clash with the
+    document's heading hierarchy (## → #####, ### → ######).
+    """
+    text = strip_frontmatter(text)
+
+    # Remove the top-level H1 (we add our own heading)
+    text = re.sub(r"^# .+\n+", "", text)
+
+    # Remove "Check connectors" sections (Projects users won't have MCPs)
+    # but keep the export fallback info
+    text = re.sub(
+        r"### \d+\. Check connectors.*?(?=\n### \d+\.|\n## |\n---|\Z)",
+        "",
+        text,
+        flags=re.DOTALL,
+    )
+
+    # Remove standalone "## Connectors" sections
+    text = re.sub(
+        r"## Connectors\n.*?(?=\n## |\n---|\Z)",
+        "",
+        text,
+        flags=re.DOTALL,
+    )
+
+    # Bump headings: ## → #####, ### → ###### (keeps them under #### skill name)
+    # Process longer prefixes first to avoid double-bumping
+    text = re.sub(r"^### ", "###### ", text, flags=re.MULTILINE)
+    text = re.sub(r"^## ", "##### ", text, flags=re.MULTILINE)
+
+    # Collapse multiple blank lines
+    text = re.sub(r"\n{3,}", "\n\n", text)
+
+    return text.strip()
+
+
+def extract_core_seo_concepts(claude_md: str) -> str:
+    """Extract the core SEO concepts section from CLAUDE.md."""
+    match = re.search(
+        r"(## Core SEO concepts.*?)(?=\n## )",
+        claude_md,
+        flags=re.DOTALL,
+    )
+    return match.group(1).strip() if match else ""
+
+
+def extract_sourcing_standards(claude_md: str) -> str:
+    """Extract sourcing standards from CLAUDE.md."""
+    match = re.search(
+        r"(## Sourcing standards.*?)(?=\n## )",
+        claude_md,
+        flags=re.DOTALL,
+    )
+    return match.group(1).strip() if match else ""
+
+
+def extract_template_system(claude_md: str) -> str:
+    """Extract template system section from CLAUDE.md."""
+    match = re.search(
+        r"(## Template system.*?)(?=\n## )",
+        claude_md,
+        flags=re.DOTALL,
+    )
+    return match.group(1).strip() if match else ""
+
+
+def extract_export_fallback(claude_md: str) -> str:
+    """Extract export fallback section from CLAUDE.md."""
+    match = re.search(
+        r"(## Export fallback.*?)(?=\n## )",
+        claude_md,
+        flags=re.DOTALL,
+    )
+    return match.group(1).strip() if match else ""
+
+
+def extract_writing_quality(claude_md: str) -> str:
+    """Extract writing quality section from CLAUDE.md."""
+    match = re.search(
+        r"(## Writing quality.*?)(?=\n## )",
+        claude_md,
+        flags=re.DOTALL,
+    )
+    return match.group(1).strip() if match else ""
+
+
+def build_skill_sections() -> str:
+    """Build the inlined skill instruction sections."""
+    sections = []
+
+    for category_key, category_name, skills in SKILL_MAP:
+        category_skills = []
+
+        for skill_path, display_name in skills:
+            skill_file = SKILLS_DIR / skill_path / "SKILL.md"
+            if not skill_file.exists():
+                category_skills.append(
+                    f"#### {display_name}\n\n"
+                    f"*Not yet built — placeholder for future development.*\n"
+                )
+                continue
+
+            content = read_file(skill_file)
+            condensed = condense_skill(content)
+
+            category_skills.append(
+                f"#### {display_name}\n\n{condensed}\n"
+            )
+
+        section = f"### {category_name}\n\n" + "\n---\n\n".join(category_skills)
+        sections.append(section)
+
+    return "\n\n---\n\n".join(sections)
+
+
+def build_projects_setup() -> str:
+    """Assemble the full SETUP-projects.md."""
+    setup_src = read_file(SETUP_SRC)
+    claude_md = read_file(CLAUDE_MD)
+
+    # Extract the client info and style sections from SETUP.md
+    # (everything before "## Agent: Monarch")
+    client_section_match = re.search(
+        r"(---\n\n## Your Client.*?)(?=## Agent: Monarch)",
+        setup_src,
+        flags=re.DOTALL,
+    )
+    client_section = client_section_match.group(1).strip() if client_section_match else ""
+
+    # Extract the persona/agent identity section
+    agent_section_match = re.search(
+        r"(## Agent: Monarch.*?)(?=## What you can do)",
+        setup_src,
+        flags=re.DOTALL,
+    )
+    agent_section = agent_section_match.group(1).strip() if agent_section_match else ""
+
+    # Build the output
+    output_parts = [
+        "# Monarch SEO — Project Instructions",
+        "",
+        "This file was generated by `build/generate-projects-setup.py` from the",
+        "Monarch SEO skill files. Do not edit this file directly — edit the source",
+        "SKILL.md files and re-run the generator.",
+        "",
+        f"Generated: {__import__('datetime').date.today().isoformat()}",
+        "",
+        "Copy everything below this line into your Claude Desktop project instructions.",
+        "",
+        "---",
+        "",
+        client_section,
+        "",
+        "---",
+        "",
+        agent_section,
+        "",
+        "---",
+        "",
+        "## Skill Instructions",
+        "",
+        "The following sections define how to handle each type of task. When the user",
+        "asks for something that matches a skill, follow that skill's instructions.",
+        "These are behavioral rules — follow them as written.",
+        "",
+        "When a skill references another skill (e.g., \"use page-reader\"), follow",
+        "that skill's instructions inline — they are all in this document.",
+        "",
+        "When a skill mentions connectors or MCP tools, those apply to Claude Code",
+        "setups. In Projects, use the export fallback: ask the user to paste or",
+        "upload the data. Every skill accepts manual data input.",
+        "",
+        build_skill_sections(),
+        "",
+        "---",
+        "",
+        "## Reference Rules",
+        "",
+        extract_core_seo_concepts(claude_md) or "*(See CLAUDE.md for core SEO concepts)*",
+        "",
+        extract_sourcing_standards(claude_md) or "",
+        "",
+        extract_writing_quality(claude_md) or "",
+        "",
+        extract_export_fallback(claude_md) or "",
+        "",
+        extract_template_system(claude_md) or "",
+        "",
+        "---",
+        "",
+        "## Templates",
+        "",
+        "If the user has added template files to this project, use them as the output",
+        "scaffold for the matching skill. When asked to produce a deliverable and no",
+        "blueprint exists, ask: \"Do you have an existing template or a past example I",
+        "can learn from?\" Only fall back to the built-in format if the user says there",
+        "is no existing template.",
+    ]
+
+    return "\n".join(output_parts) + "\n"
+
+
+def main():
+    output = build_projects_setup()
+
+    SETUP_OUT.write_text(output, encoding="utf-8")
+
+    # Stats
+    line_count = output.count("\n")
+    char_count = len(output)
+    skill_count = sum(
+        1 for _, _, skills in SKILL_MAP
+        for skill_path, _ in skills
+        if (SKILLS_DIR / skill_path / "SKILL.md").exists()
+    )
+    empty_count = sum(
+        1 for _, _, skills in SKILL_MAP
+        for skill_path, _ in skills
+        if not (SKILLS_DIR / skill_path / "SKILL.md").exists()
+    )
+
+    print(f"Generated: {SETUP_OUT.relative_to(REPO_ROOT)}")
+    print(f"  {line_count:,} lines, {char_count:,} characters")
+    print(f"  {skill_count} skills inlined, {empty_count} placeholders")
+    print()
+
+    if char_count > 200_000:
+        print(f"  WARNING: {char_count:,} chars exceeds typical Projects limit (~200K).")
+        print(f"  Consider condensing skill instructions further.")
+    elif char_count > 150_000:
+        print(f"  NOTE: {char_count:,} chars is large. Monitor for context issues.")
+    else:
+        print(f"  Size is within comfortable range for Projects.")
+
+
+if __name__ == "__main__":
+    main()
