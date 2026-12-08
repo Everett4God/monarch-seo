@@ -1,0 +1,6 @@
+# Keep shell scripts LF so Git Bash can run them on Windows checkouts,
+# and Windows batch files CRLF so cmd.exe parses labels reliably.
+bin/* text eol=lf
+*.sh text eol=lf
+*.py text eol=lf
+bin/*.cmd text eol=crlf

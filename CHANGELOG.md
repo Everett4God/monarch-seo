@@ -6,6 +6,16 @@ Versions follow [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [Unreleased]
+
+### Added
+
+- `bin/monarch.cmd`: Windows launcher for PowerShell and Command Prompt with the
+  same commands as `bin/monarch`. `monarch --new` creates the client through Git
+  Bash. README shows the one-line PowerShell PATH setup.
+- `.gitattributes`: keeps `bin/` scripts and Python files LF on Windows
+  checkouts so Git Bash can run them, and `.cmd` files CRLF.
+
 ## [1.2.0] - 2026-12-08
 
 ### Added

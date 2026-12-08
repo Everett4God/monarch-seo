@@ -69,6 +69,8 @@ echo 'export PATH="$HOME/monarch-seo/bin:$PATH"' >> ~/.bashrc
 source ~/.bashrc
 # macOS (zsh is the default shell), use ~/.zshrc instead:
 # echo 'export PATH="$HOME/monarch-seo/bin:$PATH"' >> ~/.zshrc && source ~/.zshrc
+# Windows PowerShell (user PATH, no admin needed), then open a new terminal:
+# [Environment]::SetEnvironmentVariable("Path", [Environment]::GetEnvironmentVariable("Path", "User") + ";$env:USERPROFILE\monarch-seo\bin", "User")
 
 # Create a client and start working
 monarch --new acme-corp
