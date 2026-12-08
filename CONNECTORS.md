@@ -30,9 +30,9 @@ interactively - say "set up tools" to start.
 - **Used by:** monthly-report, template-learn, gsc-regex, technical-audit,
   serp-analysis, content-gap, cannibalization-audit
 - **Priority:** High - most skills need GSC data.
-- **MCP options:**
-  - Google's first-party connector (check Claude Desktop MCP marketplace)
-  - Community: search for "Google Search Console MCP" in the marketplace
+- **MCP options:** No official Google MCP server exists for Search Console.
+  Community options: search for "Google Search Console MCP" in the Claude
+  Desktop MCP marketplace or on GitHub.
 - **API alternative:** Google Search Console API via OAuth 2.0 service account.
   Requires a Google Cloud project with the Search Console API enabled.
 - **Manual export:** Performance → Export (CSV or Google Sheets). Coverage →
@@ -43,9 +43,9 @@ interactively - say "set up tools" to start.
   attribution, landing page performance, audience data.
 - **Used by:** monthly-report, template-learn, content-gap, serp-analysis
 - **Priority:** High - traffic data is foundational for reporting.
-- **MCP options:**
-  - Google's first-party connector (check Claude Desktop MCP marketplace)
-  - Community: search for "Google Analytics" or "GA4" in the marketplace
+- **MCP options:** No official Google MCP server exists for GA4. Community
+  options: search for "Google Analytics" or "GA4" in the Claude Desktop MCP
+  marketplace or on GitHub.
 - **API alternative:** GA4 Data API via service account. Requires a Google Cloud
   project with the Analytics Data API enabled.
 - **Manual export:** Reports → Export (CSV, PDF, or Google Sheets). Explorations
