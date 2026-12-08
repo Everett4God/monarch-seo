@@ -26,7 +26,23 @@ Versions follow [Semantic Versioning](https://semver.org/).
 - template-learn and writing-style now say where blueprints and
   style-feedback.md live in Claude Code (the client folder) as well as in
   Claude Desktop (project knowledge).
+- monarch-schedule now runs client tasks on this computer (Claude Code
+  desktop app, "Only on this computer") by default. Cloud tasks from
+  `/schedule` work from a fresh clone, so they can't see the gitignored
+  `clients/` folder, local MCP servers or local files; the skill now says so
+  and keeps the cloud for work that needs no client data. The auto-update
+  template runs locally.
+- README: launcher setup covers macOS (`~/.zshrc`) and says to clone into your
+  home folder; Windows notes cover running `monarch` from Git Bash and opening a
+  client from PowerShell.
+- README Python prerequisite now names what uses Python (the Projects generator
+  and Python-based MCP servers such as the GA4 MCP).
 - SETUP-projects.md regenerated.
+
+### Fixed
+
+- README skills table said "all 33" and left out monarch-schedule. CLAUDE.md
+  and the `/monarch` menu now list monarch-schedule too.
 
 ---
 

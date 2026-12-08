@@ -1190,7 +1190,7 @@ Show the full skill menu when invoked. Adapt the response if the user asked abou
 | unslopify | Strip filler and AI slop | "Unslopify this" |
 | writing-style | Always active - natural writing, no AI tells | Corrections saved automatically |
 
-**Setup & Maintenance** (7 skills)
+**Setup & Maintenance** (8 skills)
 | Skill | What it does | Try saying |
 |---|---|---|
 | tool-setup | Connect your SEO tools | "Set up tools" |
@@ -1253,13 +1253,35 @@ Create, list, and manage scheduled tasks for recurring SEO work.
 
 1. Identify the task type from the list below
 2. Confirm the schedule (frequency, day, time) and any parameters
-3. Use the Claude Code `/schedule` command or the `schedule` skill to create
-   the cloud scheduled task
-4. Confirm it was created and explain when it will first run
+3. Pick where it runs (see "Where a task runs" below). Anything that reads
+   or writes client files runs on this computer.
+4. Create it:
+   - **On this computer:** walk the user through the Claude Code desktop
+     app: Code tab > Scheduled > New task, choose "Only on this computer",
+     and pick the client folder (`monarch-seo/clients/<name>`) as the
+     working folder. Paste the prompt from the template.
+   - **In the cloud:** use the Claude Code `/schedule` command or the
+     `schedule` skill.
+5. Confirm it was created and explain when it will first run
+
+###### Where a task runs
+
+| | On this computer (desktop app) | In the cloud (`/schedule`) |
+|---|---|---|
+| Works from | Your client folder, with your files and exports | A fresh clone of the repo's default branch |
+| Sees `clients/` | Yes | No. `clients/` is gitignored, so the clone doesn't have it |
+| MCP servers | Your local ones (`claude mcp add`) | claude.ai connectors only |
+| ... | ... |
+
+Default to **on this computer** for every client task. Use the cloud only
+for work that needs no client files, such as a general news brief. For a
+repeat that only needs to run while the user is working, `/loop` repeats a
+prompt inside the current session.
 
 ###### When the user wants to list or manage tasks
 
-1. Use the `schedule` skill to list existing scheduled tasks
+1. List local tasks from the Scheduled page in the desktop app's Code tab,
+   and cloud tasks with `/schedule` or the `schedule` skill
 2. Show each task's name, schedule, and status
 3. Offer to update, pause, or delete any task
 
@@ -1303,7 +1325,8 @@ Create, list, and manage scheduled tasks for recurring SEO work.
   changed. If SETUP-projects.md was updated, note that Projects users
   should re-paste it."
 - **Notes:** This updates all client projects at once since they live
-  inside the repo tree.
+  inside the repo tree. Run it on this computer with the monarch-seo folder
+  as the working folder: a cloud task would only update its own clone.
 
 ###### News brief
 - **What:** Generate a weekly SEO news digest

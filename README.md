@@ -17,7 +17,7 @@ It works with your team's existing templates and gets better the more you use it
 ## Prerequisites
 
 - **Git** -- [git-scm.com/downloads](https://git-scm.com/downloads)
-- **Python 3.10+** -- needed for the Projects setup generator and some skills
+- **Python 3.10+** -- needed for the Projects setup generator and for Python-based MCP servers such as Google's GA4 MCP
 - **Claude Code** (Option A) or **Claude Desktop** (Option B)
 
 ### Installing Python
@@ -59,12 +59,16 @@ CLI, desktop app or IDE extension. Clone the repo, create a client project, run 
 <!-- /site:option-a -->
 
 ```bash
+cd ~   # clone into your home folder; the PATH line below expects ~/monarch-seo
 git clone https://github.com/Everett4God/monarch-seo.git
 cd monarch-seo
 
 # Add the launcher to your PATH (one-time setup)
+# Linux, or Git Bash on Windows:
 echo 'export PATH="$HOME/monarch-seo/bin:$PATH"' >> ~/.bashrc
 source ~/.bashrc
+# macOS (zsh is the default shell), use ~/.zshrc instead:
+# echo 'export PATH="$HOME/monarch-seo/bin:$PATH"' >> ~/.zshrc && source ~/.zshrc
 
 # Create a client and start working
 monarch --new acme-corp
@@ -117,8 +121,12 @@ monarch-seo/
   Then check it with `claude --version` and `where.exe claude`.
 
 - Install [Git for Windows](https://git-scm.com/downloads/win) for `git clone` and
-  Git Bash. `bin/init-client` is a bash script: run it from Git Bash, or ask Claude
-  Code to run it.
+  Git Bash. `monarch` and `bin/init-client` are bash scripts, so PowerShell can't
+  run them: use Git Bash (the `~/.bashrc` PATH line above works there), or ask
+  Claude Code to run them. To open an existing client from PowerShell, `cd` into
+  `monarch-seo\clients\<name>` and run `claude`.
+- If `python` isn't found after installing it, use the same user PATH command with
+  Python's install folder in place of `.local\bin`.
 - Python on Windows runs as `python` or `py`, not `python3`.
 
 
@@ -216,11 +224,11 @@ The persona is commentary, never content. When voice and accuracy pull apart, th
 **One client per project.** Each client gets an isolated folder with its own client info, blueprints, style feedback and data, so client work never mixes.
 <!-- /site:one-client -->
 
-## The skills (all 33)
+## The skills (all 34)
 
 | Category | Skills |
 |---|---|
-| **Core** | bulletproof, search-status, monarch-tasks, feed-update, page-reader, writing-style, unslopify, monarch-help, monarch, monarch-update |
+| **Core** | bulletproof, search-status, monarch-tasks, feed-update, page-reader, writing-style, unslopify, monarch-help, monarch, monarch-update, monarch-schedule |
 | **Technical** | gsc-regex, schema-generator, redirect-mapper, technical-audit, screaming-frog-reader, backlink-analysis, log-file-analysis, hreflang |
 | **Content** | keyword-research, serp-analysis, competitor-analysis, content-brief, title-meta-optimizer, content-gap, internal-linking, cannibalization-audit, local-seo |
 | **Reporting** | monthly-report, seo-news-brief, seo-report, algorithm-update |

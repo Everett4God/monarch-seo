@@ -102,6 +102,7 @@ will select the right one. Skills are organized by category.
 | `monarch-help` | Capability guide - lists what Monarch can do, with examples and skill names |
 | `monarch` | Main launcher - full skill menu grouped by category |
 | `monarch-update` | Pull the latest skills and improvements from the repo |
+| `monarch-schedule` | Set up recurring SEO work (reports, rank checks, audits, news briefs) as scheduled tasks |
 
 ### Technical
 | Skill | What it does |

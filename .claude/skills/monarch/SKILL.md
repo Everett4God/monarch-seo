@@ -49,7 +49,7 @@ Show the full skill menu when invoked. Adapt the response if the user asked abou
 | unslopify | Strip filler and AI slop | "Unslopify this" |
 | writing-style | Always active - natural writing, no AI tells | Corrections saved automatically |
 
-**Setup & Maintenance** (7 skills)
+**Setup & Maintenance** (8 skills)
 | Skill | What it does | Try saying |
 |---|---|---|
 | tool-setup | Connect your SEO tools | "Set up tools" |
@@ -59,6 +59,7 @@ Show the full skill menu when invoked. Adapt the response if the user asked abou
 | feed-update | Evaluate an article for reference updates | "Here's an article - should we update anything?" |
 | page-reader | Render and analyze a live page | "Look at [url]" |
 | monarch-help | Detailed help on any specific skill | "How does [skill] work?" |
+| monarch-schedule | Run SEO work on a schedule | "Schedule a monthly report" |
 
 **Other commands**
 - `/monarch-update` - pull the latest skills and improvements
