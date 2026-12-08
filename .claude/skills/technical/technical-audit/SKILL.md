@@ -45,19 +45,64 @@ If data for a section isn't available, the audit notes it as
 "Not assessed — [data source] not available" and moves on. A partial
 audit is better than no audit.
 
-## Check connectors first
+## Data-availability gate
 
-Before starting, check what's available:
+Before starting any section, determine what data is available. This
+gate controls which sections run and which are skipped — the model
+does not need to figure this out per-section.
 
-- **Screaming Frog MCP** (v24) or crawl export — most sections need this
-- **Google Search Console** MCP or export — indexation and query data
-- **PageSpeed Insights** API — Core Web Vitals (free, needs API key)
-- **CrUX API** — field performance data (free, needs API key)
-- **Playwright** (bundled) — live page rendering checks
-- **page-reader skill** — visual page analysis
+**Step 1: Check what's available**
 
-Tell the operator what's connected and what's missing. Offer exact
-export instructions for anything not connected (from `references/tools/`).
+| Source | Check for | How to detect |
+|---|---|---|
+| SF crawl export | CSV/XLSX uploaded or pasted | Operator provided it |
+| SF MCP | Screaming Frog MCP tools present | Tool detection |
+| GSC access | GSC MCP tools or export provided | Tool detection or upload |
+| PSI API | API key in env or operator provides | Check env vars |
+| CrUX API | API key in env or operator provides | Check env vars |
+| Playwright | Bundled — always available | Tool detection |
+| page-reader | Always available (uses Playwright) | Skill is built-in |
+
+**Step 2: Map data to sections**
+
+Use this table to determine which sections can run. Check the row for
+each data source that's available, then run only the sections marked.
+
+```
+                        | §1  | §2  | §3  | §4  | §5  | §6  | §7  | §8  | §9  | §10 |
+                        |Crawl|Index|Arch |Speed|Mobi |HTTPS|OnPg |Schma|Redir|Intl |
+SF crawl/MCP            | ✓   | ✓   | ✓   |     |     | ✓   | ✓   |     | ✓   | ✓   |
+GSC access/export       |     | ✓   |     |     |     |     |     |     |     |     |
+PSI API                 |     |     |     | ✓   |     |     |     |     |     |     |
+CrUX API                |     |     |     | ✓   |     |     |     |     |     |     |
+Playwright (bundled)    | ✓*  |     |     | ✓*  | ✓   | ✓   |     | ✓   |     |     |
+page-reader             |     |     | ✓*  |     | ✓   |     |     | ✓   |     | ✓*  |
+```
+
+`✓` = primary data source for that section
+`✓*` = partial — can run some checks but not all
+
+**Step 3: Tell the operator what's available**
+
+Present one checklist:
+```
+Available: [list with checkmarks]
+Missing: [list — with one-line export instructions per item]
+
+Sections I can run: [list section numbers and names]
+Sections skipped (no data): [list — one line each with what's needed]
+```
+
+**Step 4: Run available sections only**
+
+Skip sections with no data source. Don't apologize. Don't explain what
+would be possible with more data. Just note "Not assessed — [source]
+not available" in the output and move to the next available section.
+
+If only Playwright is available (no SF, no GSC, no PSI): the audit
+is limited to sections 5 (mobile), 6 (HTTPS), and 8 (structured data)
+with partial coverage on sections 1 and 4. State this upfront and
+offer to run a focused audit on those sections rather than a full 10.
 
 ---
 

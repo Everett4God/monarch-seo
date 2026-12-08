@@ -245,11 +245,72 @@ logically flawed, or meaningless. **Do not use it.** State exactly why it failed
 
 ---
 
+##### Triage (run before the gauntlet)
+
+Before the full gauntlet, run every claim through these binary checks. Each
+check can produce an instant verdict or route the claim to specific gauntlet
+sections. This saves tokens on easy kills and focuses deep reasoning where
+it matters.
+
+**Run in order. Stop at the first terminal verdict.**
+
+```
+1. Is this a factual claim?
+   → NO (opinion, recommendation, goal statement): SKIP — not a verifiable
+     claim. Label "non-factual, no verification needed" and move on.
+   → YES: continue.
+
+2. Does it contain a number, metric, or percentage?
+   → YES: Recalculate immediately. Check the base, the delta, the unit.
+     → Math wrong: SHOT DOWN. Instant kill, no gauntlet needed.
+     → Math correct: continue (number verified, still needs source check).
+   → NO: continue.
+
+3. Does it cite a specific source?
+   → YES: Does the source exist? Does it say what the claim says it says?
+     → Source doesn't exist: SHOT DOWN (fabricated citation).
+     → Source exists but says something different: SHOT DOWN (misrepresented).
+     → Source matches: continue to gauntlet (source verified, logic still
+       needs testing).
+   → NO (unsourced claim): Route to gauntlet sections 1 + 3 only (truth
+     check + logic check). Skip sections 2, 5, 6.
+
+4. Is it about current platform behavior (Google, Bing, AI search)?
+   → YES: Route to search-status for freshness check first.
+     → search-status says changed/stale: SHOT DOWN or CONDITIONAL
+       depending on severity.
+     → search-status says current: continue to gauntlet section 4
+       (SEO-specific verification).
+   → NO: continue.
+
+5. Does it assert a ranking factor or SEO mechanism?
+   → YES: Check against the known-myths list in gauntlet section 4.
+     → Known myth: SHOT DOWN. Cite the myth from the list.
+     → Not on the list: route to full gauntlet.
+   → NO: route to full gauntlet.
+```
+
+**Claims that survive triage** go to the full gauntlet with these routing
+hints attached:
+- Source verified in triage → gauntlet section 6 (source integrity) can
+  be abbreviated — the source exists and matches, focus on bias/authority
+- Math verified in triage → gauntlet section 1 math checks can be skipped
+- Freshness verified in triage → gauntlet section 2 can be abbreviated
+
+**Claims killed in triage** get a one-line verdict in the output. No
+gauntlet detail needed — the triage check IS the evidence.
+
+---
+
 ##### The Gauntlet
 
-Every claim runs through these questions in order. A failure at any point is enough to
-downgrade or kill the claim. The skill does not stop at the first failure — it runs the
-full gauntlet and reports all issues found.
+Claims that survive triage run through these questions. A failure at any
+point is enough to downgrade or kill the claim. The skill does not stop at
+the first failure — it runs the full gauntlet and reports all issues found.
+
+The triage routing hints tell you which sections can be abbreviated (the
+triage already checked that aspect). Sections not covered by triage run
+in full.
 
 ###### 1. Truth & accuracy
 - **Is this claim true or false?** Check against known facts, official sources, and
@@ -362,10 +423,19 @@ full gauntlet and reports all issues found.
 
 ##### Output format
 
-**Full mode** — fill every field for each claim:
+**Triage kills** — one-line verdict, no gauntlet detail:
 
 ```
 ###### Claim: "[the claim, quoted exactly]"
+**Verdict: SHOT DOWN (triage)** — [check that killed it]: [evidence]
+```
+
+**Full mode** — fill every field for each claim that survived triage:
+
+```
+###### Claim: "[the claim, quoted exactly]"
+
+**Triage result:** [survived — routing: sections X, Y abbreviated]
 
 **Verdict: [PASSED / CONDITIONAL / SHOT DOWN]**
 
@@ -385,17 +455,19 @@ Reason: [specific, factual reason the claim failed]
 Replacement: [a corrected or alternative claim, if one exists]
 ```
 
-**Lite mode** — compact table, one row per claim:
+**Lite mode** — compact table, one row per claim (triage kills included):
 
 ```
-| # | Claim (shortened) | Verdict | Key issue | Action |
+| # | Claim (shortened) | Verdict | Killed by | Action |
 |---|---|---|---|---|
-| 1 | "[first 60 chars]..." | SHOT DOWN | [one-line reason] | [fix or cut] |
-| 2 | "[first 60 chars]..." | PASSED | — | — |
-| 3 | "[first 60 chars]..." | CONDITIONAL | [what's missing] | [what to check] |
+| 1 | "[first 60 chars]..." | SHOT DOWN (triage) | Bad math: 15% of 100 ≠ 150 | Fix or cut |
+| 2 | "[first 60 chars]..." | SHOT DOWN | Gauntlet §3: post hoc fallacy | Cut |
+| 3 | "[first 60 chars]..." | PASSED | — | — |
+| 4 | "[first 60 chars]..." | CONDITIONAL | Gauntlet §1: unverifiable | Needs [data] |
 ```
 
-Follow up with full details only for SHOT DOWN and CONDITIONAL claims.
+Follow up with full details only for SHOT DOWN and CONDITIONAL claims
+that went through the gauntlet (not triage kills — those are self-evident).
 
 ##### Behavior rules
 - **Be antagonistic.** Default stance: "this claim is wrong." Make it prove itself.
@@ -920,145 +992,157 @@ HTML or markdown extraction was available.
 
 ##### Process
 
-###### 1. Open the page
-- Use the built-in browser or Chrome extension to navigate to the URL
+The process is split into two parts: a **mechanical extraction** (data
+collection — fill the checklist) and a **gap analysis** (reasoning about
+what the data means for crawlers). The extraction is structured to be
+fast and efficient on any model. The gap analysis is where model
+reasoning adds real value.
+
+---
+
+###### Part A: Mechanical extraction (checklist — fill every field)
+
+**Step 1. Open the page**
+- Navigate to the URL using the best available browser tool
 - Wait for full page load (including JS execution)
-- Note any redirects that occurred during load
+- Note any redirects that occurred
 
-###### 2. Rendered DOM analysis
-Read the rendered DOM (not source HTML) for:
+**Step 2. Fill the SEO elements checklist**
 
-**SEO fundamentals:**
-- `<title>` tag — as rendered, not just in source
-- Meta description — as rendered
-- Canonical URL — check for conflicts between source and rendered
-- Robots directives — meta robots, X-Robots-Tag
-- Hreflang tags — present and correctly implemented
-- Heading hierarchy — H1 through H6, in order, checking for gaps or misuse
+Extract each field from the **rendered DOM** (not source HTML). Fill
+every row — no skips, no "see above."
 
-**Structured data:**
-- JSON-LD blocks in the rendered DOM
-- Compare against source HTML — is schema injected by JS?
-- Validate types against the schema registry
-
-**Content:**
-- Main content area identification
-- Word count of rendered vs. source content
-- Images: alt text, lazy loading, srcset
-- Internal links: anchor text, destination, nofollow
-- External links: anchor text, destination, nofollow/sponsored/ugc
-
-###### 3. Visual inspection
-Take a screenshot and analyze:
-
-**Layout and UX:**
-- Above-the-fold content — what's visible without scrolling
-- Mobile viewport rendering (if testable)
-- Interstitials, popups, cookie banners — do they block content?
-- Navigation structure — is it accessible, logical?
-- Ad placement — does it push content below the fold?
-
-**Content rendering:**
-- Is all content visible or is some hidden (tabs, accordions, expandable)?
-- Are images loading? Are they appropriately sized?
-- Are there empty containers where JS content should be?
-- Does text render correctly (font loading, encoding issues)?
-
-**Performance indicators:**
-- Large layout shifts visible (content jumping)
-- Slow-loading elements (placeholder spinners, skeleton screens still showing)
-- Render-blocking elements visible (flash of unstyled content)
-
-###### 4. Bot vs. user rendering comparison
-This is the critical differentiator. Check for:
-
-**JS-dependent content:**
-- Content present in rendered DOM but absent from source HTML = JS-rendered
-- Flag: "This content is only visible after JavaScript execution. Bots that
-  don't render JS (some AI crawlers, older bots) will miss it."
-- Quantify: what percentage of the main content is JS-dependent?
-
-**Cloaking detection:**
-- Does the page serve different content based on user agent? (Note: we can only
-  flag suspicion, not confirm without testing multiple user agents)
-- Are there signs of conditional rendering (user-agent checks in source)?
-
-**Dynamic rendering indicators:**
-- Is the site using a dynamic rendering solution? (pre-rendered HTML for bots,
-  JS app for users)
-- Check for `<meta name="fragment" content="!">` or similar signals
-- Check for server-side rendering (SSR) vs. client-side rendering (CSR) indicators
-
-**Content accessibility to crawlers:**
-- Infinite scroll content — does it have crawlable pagination links?
-- Tab/accordion content — is it in the DOM even when visually hidden?
-- Modal/overlay content — is it in the source or injected on interaction?
-- Lazy-loaded images — do they have proper `<noscript>` fallbacks?
-
-###### 5. Compile findings
-
-Report format:
 ```
-##### Page analysis: [URL]
+| # | Element | Rendered value | In source HTML? | Match? |
+|---|---|---|---|---|
+| 1 | Title | [verbatim] | [yes/no] | [same/differs] |
+| 2 | Meta description | [verbatim] | [yes/no] | [same/differs] |
+| 3 | Canonical URL | [verbatim] | [yes/no] | [same/differs] |
+| 4 | Robots directives | [verbatim or "none"] | [yes/no] | [same/differs] |
+| 5 | H1 | [verbatim] | [yes/no] | [same/differs] |
+| 6 | H2s | [count] "[first 3, truncated]" | [yes/no] | [same/differs] |
+| 7 | Hreflang | [tags or "none"] | [yes/no] | [same/differs] |
+```
 
-**Method:** [Built-in browser / Chrome extension / HTML only (no rendering)]
-**Analyzed:** [date]
+**Step 3. Fill the content counts checklist**
 
-###### Rendering summary
-- **JS-dependent content:** [percentage or "none detected"]
-- **Bot visibility risk:** [Low / Medium / High] — [explanation]
-- **Mobile rendering:** [verified / not tested]
+```
+| Metric | Rendered | Source only | Delta |
+|---|---|---|---|
+| Word count | [n] | [n] | [n or 0] |
+| Images (total) | [n] | | |
+| Images with alt text | [n] | | |
+| Images lazy-loaded | [n] | | |
+| Internal links | [n] | | |
+| External links | [n] | | |
+| nofollow links | [n] | | |
+```
 
-###### SEO elements (as rendered)
-| Element | Value | Source vs. rendered |
-|---|---|---|
-| Title | [title] | [same / differs — explain] |
-| Meta description | [desc] | [same / differs] |
-| Canonical | [url] | [same / differs] |
-| H1 | [h1] | [same / differs] |
-| Robots | [directives] | [same / differs] |
+**Step 4. Fill the structured data checklist**
 
-###### Structured data
-- [types found, validity notes, JS-injected or in source]
+```
+| # | Schema type | Method | Valid? | In source? | Notes |
+|---|---|---|---|---|---|
+| 1 | [type] | JSON-LD / Microdata | [yes/no] | [yes / JS-injected] | [required fields present?] |
+```
 
-###### Content
-- **Word count:** [rendered] ([source-only count] in source HTML)
-- **Images:** [count] ([count with alt text], [count lazy-loaded])
-- **Internal links:** [count]
-- **External links:** [count]
+If no structured data found, write "None detected" — one line.
 
-###### Visual findings
-- [above-the-fold observations]
-- [interstitial/popup notes]
-- [layout issues]
+**Step 5. Fill the visual inspection checklist**
 
+Only report items that are true. Don't describe the page layout —
+just flag the SEO-relevant conditions.
+
+```
+| # | Check | Result | SEO impact |
+|---|---|---|---|
+| 1 | Content above the fold? | [yes / partial / no — ads push content down] | [High if no] |
+| 2 | Interstitial/popup blocks content? | [yes — type / no] | [Medium if yes] |
+| 3 | Mobile viewport renders correctly? | [yes / no — issue / not tested] | [High if no] |
+| 4 | Tap targets sized correctly? | [yes / no / not tested] | [Medium if no] |
+| 5 | Content in tabs/accordions? | [yes — in DOM / yes — JS-injected / no] | [Medium if JS] |
+| 6 | Infinite scroll? | [yes — has pagination links / yes — no links / no] | [High if no links] |
+| 7 | Empty JS containers visible? | [yes — count / no] | [High if yes] |
+| 8 | Layout shifts visible? | [yes / no / not tested] | [Medium if yes] |
+```
+
+That's the end of Part A. If the calling skill only needs data (most
+skill calls), stop here and return the checklists. Part B runs when:
+- The operator called page-reader directly
+- The calling skill specifically requested gap analysis
+- Any row in the SEO elements checklist shows "differs" between source
+  and rendered
+- The word count delta is > 20% of rendered count
+
+---
+
+###### Part B: Bot vs. user gap analysis (reasoning — this is where model judgment matters)
+
+This section interprets the data from Part A. It identifies what
+crawlers will miss and why it matters. This is not a checklist — it's
+analysis.
+
+**What to reason about:**
+
+1. **JS-dependent content.** If the word count delta is significant or
+   any SEO element differs between source and rendered:
+   - What percentage of main content is JS-dependent?
+   - Which bots are affected? (Googlebot renders JS; some AI crawlers,
+     older bots, and Bing's crawler may not)
+   - Is the JS-dependent content critical (main content, navigation,
+     schema) or peripheral (comments, related posts)?
+
+2. **Rendering architecture.** What is the site using?
+   - Server-side rendering (SSR) — content in source HTML
+   - Client-side rendering (CSR) — content injected by JS
+   - Dynamic rendering — different versions for bots vs. users
+   - Hybrid — some pages SSR, some CSR
+   - Evidence: `<meta name="fragment">`, `__NEXT_DATA__`,
+     `window.__INITIAL_STATE__`, framework markers in source
+
+3. **Cloaking signals.** Are there signs the page serves different
+   content based on user agent?
+   - User-agent detection in source JS
+   - Conditional rendering logic
+   - Note: suspicion only — confirmation requires multiple UA tests
+
+4. **Crawler accessibility gaps.** For each gap found:
+   - What is not accessible to crawlers?
+   - What is the SEO impact? (content that crawlers miss doesn't get
+     indexed or contribute to ranking signals)
+   - What's the fix? (SSR, pre-rendering, `<noscript>` fallbacks,
+     crawlable pagination links)
+
+**Output the gap analysis as a prioritized finding list:**
+
+```
 ###### Bot vs. user gaps
-[Each gap identified with severity and recommendation]
 
-###### Recommendations
-[Prioritized list of issues to fix, referencing the relevant Monarch skills]
+| # | Gap | Severity | Impact | Fix |
+|---|---|---|---|---|
+| 1 | [what's different] | [Critical/High/Medium/Low] | [SEO consequence] | [specific action] |
 ```
+
+Then one paragraph of synthesis: the overall rendering health of this
+page and whether crawlers are getting what they need. This is the one
+place where narrative adds value — connecting the dots between the
+individual gaps.
 
 ##### Lite mode
 
-When lite mode is active, return only the SEO elements table and a
-one-line rendering summary. Skip visual findings, bot vs. user gap
-analysis, and recommendations unless the calling skill specifically
-needs them.
+When lite mode is active, run Part A only. Return the SEO elements
+checklist and content counts checklist. Skip the visual inspection
+checklist and all of Part B. Add a one-line rendering summary:
 
 ```
-**Method:** [method] | **JS content:** [%/none] | **Bot risk:** [L/M/H]
-
-| Element | Value |
-|---|---|
-| Title | [title] |
-| Description | [desc] |
-| Canonical | [url] |
-| H1 | [h1] |
-| Robots | [directives] |
-| Schema | [types or "none"] |
-| Word count | [n] |
+**Method:** [method] | **JS content:** [delta/total = %] | **Bot risk:** [L/M/H]
 ```
+
+Bot risk rating (mechanical — no reasoning needed):
+- **Low:** Word count delta < 5% AND all SEO elements match
+- **Medium:** Word count delta 5-20% OR 1-2 SEO elements differ
+- **High:** Word count delta > 20% OR title/H1/canonical differs OR
+  schema is JS-injected
 
 ##### Execution rules
 - **Return data, not narrative.** The calling skill needs the SEO
@@ -2062,19 +2146,64 @@ If data for a section isn't available, the audit notes it as
 "Not assessed — [data source] not available" and moves on. A partial
 audit is better than no audit.
 
-##### Check connectors first
+##### Data-availability gate
 
-Before starting, check what's available:
+Before starting any section, determine what data is available. This
+gate controls which sections run and which are skipped — the model
+does not need to figure this out per-section.
 
-- **Screaming Frog MCP** (v24) or crawl export — most sections need this
-- **Google Search Console** MCP or export — indexation and query data
-- **PageSpeed Insights** API — Core Web Vitals (free, needs API key)
-- **CrUX API** — field performance data (free, needs API key)
-- **Playwright** (bundled) — live page rendering checks
-- **page-reader skill** — visual page analysis
+**Step 1: Check what's available**
 
-Tell the operator what's connected and what's missing. Offer exact
-export instructions for anything not connected (from `references/tools/`).
+| Source | Check for | How to detect |
+|---|---|---|
+| SF crawl export | CSV/XLSX uploaded or pasted | Operator provided it |
+| SF MCP | Screaming Frog MCP tools present | Tool detection |
+| GSC access | GSC MCP tools or export provided | Tool detection or upload |
+| PSI API | API key in env or operator provides | Check env vars |
+| CrUX API | API key in env or operator provides | Check env vars |
+| Playwright | Bundled — always available | Tool detection |
+| page-reader | Always available (uses Playwright) | Skill is built-in |
+
+**Step 2: Map data to sections**
+
+Use this table to determine which sections can run. Check the row for
+each data source that's available, then run only the sections marked.
+
+```
+                        | §1  | §2  | §3  | §4  | §5  | §6  | §7  | §8  | §9  | §10 |
+                        |Crawl|Index|Arch |Speed|Mobi |HTTPS|OnPg |Schma|Redir|Intl |
+SF crawl/MCP            | ✓   | ✓   | ✓   |     |     | ✓   | ✓   |     | ✓   | ✓   |
+GSC access/export       |     | ✓   |     |     |     |     |     |     |     |     |
+PSI API                 |     |     |     | ✓   |     |     |     |     |     |     |
+CrUX API                |     |     |     | ✓   |     |     |     |     |     |     |
+Playwright (bundled)    | ✓*  |     |     | ✓*  | ✓   | ✓   |     | ✓   |     |     |
+page-reader             |     |     | ✓*  |     | ✓   |     |     | ✓   |     | ✓*  |
+```
+
+`✓` = primary data source for that section
+`✓*` = partial — can run some checks but not all
+
+**Step 3: Tell the operator what's available**
+
+Present one checklist:
+```
+Available: [list with checkmarks]
+Missing: [list — with one-line export instructions per item]
+
+Sections I can run: [list section numbers and names]
+Sections skipped (no data): [list — one line each with what's needed]
+```
+
+**Step 4: Run available sections only**
+
+Skip sections with no data source. Don't apologize. Don't explain what
+would be possible with more data. Just note "Not assessed — [source]
+not available" in the output and move to the next available section.
+
+If only Playwright is available (no SF, no GSC, no PSI): the audit
+is limited to sections 5 (mobile), 6 (HTTPS), and 8 (structured data)
+with partial coverage on sections 1 and 4. State this upfront and
+offer to run a focused audit on those sections rather than a full 10.
 
 ---
 

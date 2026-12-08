@@ -38,11 +38,72 @@ logically flawed, or meaningless. **Do not use it.** State exactly why it failed
 
 ---
 
+## Triage (run before the gauntlet)
+
+Before the full gauntlet, run every claim through these binary checks. Each
+check can produce an instant verdict or route the claim to specific gauntlet
+sections. This saves tokens on easy kills and focuses deep reasoning where
+it matters.
+
+**Run in order. Stop at the first terminal verdict.**
+
+```
+1. Is this a factual claim?
+   → NO (opinion, recommendation, goal statement): SKIP — not a verifiable
+     claim. Label "non-factual, no verification needed" and move on.
+   → YES: continue.
+
+2. Does it contain a number, metric, or percentage?
+   → YES: Recalculate immediately. Check the base, the delta, the unit.
+     → Math wrong: SHOT DOWN. Instant kill, no gauntlet needed.
+     → Math correct: continue (number verified, still needs source check).
+   → NO: continue.
+
+3. Does it cite a specific source?
+   → YES: Does the source exist? Does it say what the claim says it says?
+     → Source doesn't exist: SHOT DOWN (fabricated citation).
+     → Source exists but says something different: SHOT DOWN (misrepresented).
+     → Source matches: continue to gauntlet (source verified, logic still
+       needs testing).
+   → NO (unsourced claim): Route to gauntlet sections 1 + 3 only (truth
+     check + logic check). Skip sections 2, 5, 6.
+
+4. Is it about current platform behavior (Google, Bing, AI search)?
+   → YES: Route to search-status for freshness check first.
+     → search-status says changed/stale: SHOT DOWN or CONDITIONAL
+       depending on severity.
+     → search-status says current: continue to gauntlet section 4
+       (SEO-specific verification).
+   → NO: continue.
+
+5. Does it assert a ranking factor or SEO mechanism?
+   → YES: Check against the known-myths list in gauntlet section 4.
+     → Known myth: SHOT DOWN. Cite the myth from the list.
+     → Not on the list: route to full gauntlet.
+   → NO: route to full gauntlet.
+```
+
+**Claims that survive triage** go to the full gauntlet with these routing
+hints attached:
+- Source verified in triage → gauntlet section 6 (source integrity) can
+  be abbreviated — the source exists and matches, focus on bias/authority
+- Math verified in triage → gauntlet section 1 math checks can be skipped
+- Freshness verified in triage → gauntlet section 2 can be abbreviated
+
+**Claims killed in triage** get a one-line verdict in the output. No
+gauntlet detail needed — the triage check IS the evidence.
+
+---
+
 ## The Gauntlet
 
-Every claim runs through these questions in order. A failure at any point is enough to
-downgrade or kill the claim. The skill does not stop at the first failure — it runs the
-full gauntlet and reports all issues found.
+Claims that survive triage run through these questions. A failure at any
+point is enough to downgrade or kill the claim. The skill does not stop at
+the first failure — it runs the full gauntlet and reports all issues found.
+
+The triage routing hints tell you which sections can be abbreviated (the
+triage already checked that aspect). Sections not covered by triage run
+in full.
 
 ### 1. Truth & accuracy
 - **Is this claim true or false?** Check against known facts, official sources, and
@@ -155,10 +216,19 @@ full gauntlet and reports all issues found.
 
 ## Output format
 
-**Full mode** — fill every field for each claim:
+**Triage kills** — one-line verdict, no gauntlet detail:
 
 ```
 ### Claim: "[the claim, quoted exactly]"
+**Verdict: SHOT DOWN (triage)** — [check that killed it]: [evidence]
+```
+
+**Full mode** — fill every field for each claim that survived triage:
+
+```
+### Claim: "[the claim, quoted exactly]"
+
+**Triage result:** [survived — routing: sections X, Y abbreviated]
 
 **Verdict: [PASSED / CONDITIONAL / SHOT DOWN]**
 
@@ -178,17 +248,19 @@ Reason: [specific, factual reason the claim failed]
 Replacement: [a corrected or alternative claim, if one exists]
 ```
 
-**Lite mode** — compact table, one row per claim:
+**Lite mode** — compact table, one row per claim (triage kills included):
 
 ```
-| # | Claim (shortened) | Verdict | Key issue | Action |
+| # | Claim (shortened) | Verdict | Killed by | Action |
 |---|---|---|---|---|
-| 1 | "[first 60 chars]..." | SHOT DOWN | [one-line reason] | [fix or cut] |
-| 2 | "[first 60 chars]..." | PASSED | — | — |
-| 3 | "[first 60 chars]..." | CONDITIONAL | [what's missing] | [what to check] |
+| 1 | "[first 60 chars]..." | SHOT DOWN (triage) | Bad math: 15% of 100 ≠ 150 | Fix or cut |
+| 2 | "[first 60 chars]..." | SHOT DOWN | Gauntlet §3: post hoc fallacy | Cut |
+| 3 | "[first 60 chars]..." | PASSED | — | — |
+| 4 | "[first 60 chars]..." | CONDITIONAL | Gauntlet §1: unverifiable | Needs [data] |
 ```
 
-Follow up with full details only for SHOT DOWN and CONDITIONAL claims.
+Follow up with full details only for SHOT DOWN and CONDITIONAL claims
+that went through the gauntlet (not triage kills — those are self-evident).
 
 ## Behavior rules
 - **Be antagonistic.** Default stance: "this claim is wrong." Make it prove itself.
