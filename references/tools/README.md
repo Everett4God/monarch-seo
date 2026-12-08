@@ -11,8 +11,14 @@ Tools connect to Monarch in one of four ways, ranked from most to least automate
 The tool has an MCP server that Claude can call directly. Data flows in real time - no
 exports, no copy-paste. This is the ideal setup.
 
-**How to set up:** Install the MCP server in Claude Desktop settings. The tool-setup
-skill walks through this.
+**How to set up:**
+- Claude Code (CLI, desktop app or IDE): `claude mcp add` in a terminal, then `/mcp`
+  inside a session to check it and sign in. See "Adding connectors from the Claude
+  Code CLI" in `CONNECTORS.md`.
+- Claude Desktop: add it under Connectors (remote servers) or in the app's MCP
+  server config (local servers).
+
+The tool-setup skill walks through either.
 
 ### 2. API access (scriptable)
 The tool has an API that can be called from the machine Claude is running on. Data is

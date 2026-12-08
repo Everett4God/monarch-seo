@@ -101,6 +101,26 @@ monarch-seo/
 │       └── data/             # Exports and working data
 ```
 
+**On Windows:**
+
+- Install Claude Code from PowerShell with `irm https://claude.ai/install.ps1 | iex`
+  (no administrator rights needed), open a new terminal, and check it with
+  `claude --version`.
+- If Windows says `'claude' is not recognized`, its folder isn't on your PATH yet.
+  When the Environment Variables window is blocked by your admin, add it to your
+  user PATH from PowerShell instead, then open a new terminal:
+
+  ```powershell
+  $currentPath = [Environment]::GetEnvironmentVariable('PATH', 'User')
+  [Environment]::SetEnvironmentVariable('PATH', "$currentPath;$env:USERPROFILE\.local\bin", 'User')
+  ```
+
+- Install [Git for Windows](https://git-scm.com/downloads/win) for `git clone` and
+  Git Bash. `bin/init-client` is a bash script: run it from Git Bash, or ask Claude
+  Code to run it.
+- Python on Windows runs as `python` or `py`, not `python3`.
+
+
 ### Option B: Claude Desktop Projects (no CLI)
 
 <!-- site:option-b -->
@@ -114,7 +134,7 @@ Chat only, no terminal. Paste `SETUP-projects.md` into a project's instructions 
 
 That's it. All 34 skills are baked into the instructions.
 
-If the repo updates, re-run `python3 build/generate-projects-setup.py` and re-paste.
+If the repo updates, re-run `python3 build/generate-projects-setup.py` (`python` on Windows) and re-paste.
 
 ## First things to do
 

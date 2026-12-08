@@ -909,7 +909,8 @@ Categories:
 - **positive** - confirmed good patterns to keep using
 
 ###### Where it's saved
-The feedback file is `style-feedback.md` in the Claude Desktop project knowledge.
+The feedback file is `style-feedback.md`: in the client folder for Claude Code
+(created by bin/init-client), or in the project knowledge for Claude Desktop.
 When feedback is captured:
 
 1. Draft the new entry
@@ -4664,7 +4665,8 @@ API alternatives, and fallback methods.
 ###### 1. Discover what's available
 Check what the user has access to:
 - Ask: "What SEO tools does your team use?" (if not already listed in SETUP.md)
-- Check for installed MCP connectors in the current environment
+- Check for installed MCP connectors in the current environment. In Claude Code,
+  `claude mcp list` (terminal) or `/mcp` (in a session) shows them.
 - Check for available MCP connectors that could be installed
 - Reference `references/tools/` for tools we have documentation for
 
@@ -4674,7 +4676,9 @@ Check in this order (most automated first):
 **A. MCP connector available?**
 - Check if already installed and working
 - If available but not installed, walk through installation:
-  1. Where to find it (Claude Desktop settings, marketplace, or manual install)
+  1. Where to find it. In Claude Code (CLI, desktop app or IDE), give the exact
+     `claude mcp add` command from `CONNECTORS.md` and offer to run it. In Claude
+     Desktop, point to Connectors (remote) or the MCP config (local).
   2. How to authenticate
   3. How to verify it works (run a test query)
 - Document the connection in the project

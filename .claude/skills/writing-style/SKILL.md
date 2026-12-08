@@ -165,7 +165,8 @@ Categories:
 - **positive** - confirmed good patterns to keep using
 
 ### Where it's saved
-The feedback file is `style-feedback.md` in the Claude Desktop project knowledge.
+The feedback file is `style-feedback.md`: in the client folder for Claude Code
+(created by bin/init-client), or in the project knowledge for Claude Desktop.
 When feedback is captured:
 
 1. Draft the new entry

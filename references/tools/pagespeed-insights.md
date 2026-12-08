@@ -28,7 +28,8 @@ recommended for higher rate limits.
 - `key` - API key (optional, increases rate limits)
 
 ### MCP connector
-Check Claude Desktop MCP marketplace for PageSpeed or Lighthouse connectors.
+No official Google MCP server. Community servers exist (for example
+`pagespeed-insights-mcp`); the free API above covers most needs.
 
 ### Manual
 Run at pagespeed.web.dev - results include a shareable URL.

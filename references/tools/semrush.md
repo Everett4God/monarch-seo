@@ -15,13 +15,14 @@ Last reviewed: 2026-12-02
 ## Connection methods (in order of preference)
 
 ### MCP connector
-Check Claude Desktop's MCP marketplace for a SEMrush connector.
+Official remote MCP server: `https://mcp.semrush.com/v2/mcp` (OAuth). Calls use API units,
+so the account needs a plan with units.
 
 **Setup steps:**
-1. In Claude Desktop, go to Settings → MCP Servers
-2. Search for SEMrush connector
-3. Install and authenticate with your SEMrush account
-4. Verify connection by asking Monarch to pull a test keyword
+1. Claude Code: run `claude mcp add semrush https://mcp.semrush.com/v2/mcp -t http`, then `/mcp` in a
+   session and authenticate with your Semrush account.
+2. Claude Desktop: add a custom connector with the same URL and sign in.
+3. Verify by asking Monarch to pull a test keyword.
 
 ### SEMrush API
 SEMrush has a comprehensive API (requires Business or higher plan).

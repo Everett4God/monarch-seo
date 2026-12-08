@@ -22,7 +22,8 @@ things before producing anything on their own.
 
 - "Learn this template" / "learn this format"
 - "Here's our [report/brief/deck/audit] - use this format going forward"
-- When uploading any existing deliverable to a Claude Desktop project for the first time
+- When a user shares an existing deliverable for the first time (uploaded to a Claude
+  Desktop project, or dropped into the client folder in Claude Code)
 - When a skill's built-in output format doesn't match the team's established format
 - **Proactive:** When asked to produce a deliverable and no blueprint exists, ask:
   "Do you have an existing template or a past example I can learn from? I'll match
@@ -210,8 +211,9 @@ Once approved, tell the operator:
 ```
 Save this blueprint as: blueprint-[deliverable-name].md
 
-Add it to your Claude Desktop project knowledge so every future session
-has it. When you run [skill name], it will follow this format automatically.
+Claude Code: save it in the client folder's blueprints/ directory (offer to
+write it there yourself). Claude Desktop: add it to the project knowledge.
+Either way every future session has it. When you run [skill name], it will follow this format automatically.
 ```
 
 ## How skills use blueprints

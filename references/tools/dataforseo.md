@@ -28,7 +28,9 @@ pay-per-task pricing.
 - On-Page: `https://api.dataforseo.com/v3/on_page/task_post`
 
 ### MCP connector
-Check Claude Desktop MCP marketplace. Community MCP servers may exist.
+Official server. Remote: `https://mcp.dataforseo.com/http` (Basic auth). Local:
+`npx -y dataforseo-mcp-server` with `DATAFORSEO_USERNAME` and `DATAFORSEO_PASSWORD` set
+in your environment. Claude Code: `claude mcp add dataforseo -- npx -y dataforseo-mcp-server`.
 
 ## Data used by skills
 | Skill | Data needed | Endpoint |

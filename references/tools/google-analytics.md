@@ -13,13 +13,15 @@ Last reviewed: 2026-12-02
 ## Connection methods (in order of preference)
 
 ### MCP connector
-Check Claude Desktop's MCP marketplace for a Google Analytics connector.
+Google's official, read-only server: `analytics-mcp` (github.com/googleanalytics/google-analytics-mcp).
+Needs Python 3.10+ with pipx or uv, a Google Cloud project with the Analytics Admin and
+Data APIs enabled, Viewer access to the property, and Application Default Credentials.
+Guide: https://developers.google.com/analytics/devguides/MCP
 
 **Setup steps:**
-1. In Claude Desktop, go to Settings → MCP Servers
-2. Search for Google Analytics or GA4 connector
-3. Install and authenticate with the Google account that has property access
-4. Verify connection by asking Monarch to pull a test metric
+1. Claude Code: after the credentials setup, run `claude mcp add analytics-mcp -- pipx run analytics-mcp`.
+2. Claude Desktop: add the same command as a local MCP server in the app's MCP config.
+3. Verify by asking Monarch to pull a test metric.
 
 ### Google Analytics Data API
 GA4 has a reporting API for programmatic access.

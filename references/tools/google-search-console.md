@@ -14,14 +14,14 @@ Last reviewed: 2026-12-02
 ## Connection methods (in order of preference)
 
 ### MCP connector
-Google Search Console MCP servers exist. Check Claude Desktop's MCP marketplace or
-available connectors.
+No official Google MCP server. Community servers exist on GitHub and PyPI; review one
+before installing it.
 
 **Setup steps:**
-1. In Claude Desktop, go to Settings → MCP Servers
-2. Search for Google Search Console or GSC connector
-3. Install and authenticate with the Google account that has access to the property
-4. Verify connection by asking Monarch to pull a test query
+1. Claude Code: `claude mcp add gsc -- <the server's start command>`, then `/mcp` to check it.
+2. Claude Desktop: add it as a local MCP server in the app's MCP config.
+3. Authenticate with the Google account that has access to the property, then verify by
+   asking Monarch to pull a test query.
 
 ### Google Search Console API
 If no MCP is available, the API can be called directly.

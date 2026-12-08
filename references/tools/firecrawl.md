@@ -13,12 +13,14 @@ Last reviewed: 2026-12-07
 ## Connection methods (in order of preference)
 
 ### MCP connector
-`firecrawl-mcp` - available via npm. Check Claude Desktop MCP marketplace.
+Official server, remote (`https://mcp.firecrawl.dev/v2/mcp`) or local (`firecrawl-mcp` on npm).
+Needs a Firecrawl API key.
 
-**Setup:**
-1. In Claude Desktop, go to Settings → MCP Servers
-2. Search for Firecrawl
-3. Add and configure with API key
+**Setup steps:**
+1. Claude Code: `claude mcp add firecrawl -- npx -y firecrawl-mcp`, passing your key with `-e` as the
+   firecrawl-mcp README shows.
+2. Claude Desktop: add the same command, with the key as an environment variable, in the app's MCP config.
+3. Verify by asking Monarch to fetch a test page.
 
 ### API
 REST API with free and paid tiers.

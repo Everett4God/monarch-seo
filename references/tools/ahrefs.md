@@ -13,7 +13,9 @@ Last reviewed: 2026-12-07
 ## Connection methods (in order of preference)
 
 ### MCP connector
-Check Claude Desktop MCP marketplace for Ahrefs connectors.
+Official remote MCP server: `https://api.ahrefs.com/mcp/mcp` (OAuth or API key; calls use
+API units). Claude Code: `claude mcp add --transport http ahrefs https://api.ahrefs.com/mcp/mcp`,
+then `/mcp` to authenticate. Claude Desktop: available in Claude's connector directory.
 
 ### API
 Ahrefs API v3 (available on higher-tier plans - Lite and above).

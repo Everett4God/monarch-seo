@@ -7,6 +7,34 @@ When starting a new project, check which connectors are available and recommend
 setting up any that are missing. The tool-setup skill walks through this
 interactively - say "set up tools" to start.
 
+## Adding connectors from the Claude Code CLI
+
+Claude Code (CLI, desktop app or IDE extension) adds MCP servers with `claude mcp`.
+Run these in a terminal, not inside a Claude session:
+
+```bash
+# Remote server (signs in with OAuth or an API key)
+claude mcp add --transport http <name> <url>
+
+# Local server started by a command
+claude mcp add <name> -- <command> [args...]
+
+# See what's added
+claude mcp list
+```
+
+Inside a session, `/mcp` shows every connected server and lets you sign in to the
+ones that use OAuth. Scopes: the default `local` scope is just you in this folder;
+`--scope project` writes a shared `.mcp.json` for everyone who opens the folder;
+`--scope user` makes the server available in every folder on your machine. Never
+put API keys in a project-scoped `.mcp.json`.
+
+claude.ai connectors (like Microsoft 365) don't need `claude mcp add`: they show up
+in `/mcp` automatically when Claude Code is signed in with a claude.ai account.
+
+If your organization manages Claude Code, some servers may be blocked by policy.
+A blocked server shows as blocked in `/mcp`, and only an admin can allow it.
+
 ## Default browser (set up once)
 
 ### Playwright
@@ -54,8 +82,9 @@ interactively - say "set up tools" to start.
   serp-analysis, content-gap, cannibalization-audit
 - **Priority:** High - most skills need GSC data.
 - **MCP options:** No official Google MCP server exists for Search Console.
-  Community options: search for "Google Search Console MCP" in the Claude
-  Desktop MCP marketplace or on GitHub.
+  Community servers exist on GitHub and PyPI (for example `mcp-search-console`).
+  Review one before installing it, then add it with `claude mcp add` (Claude
+  Code) or as a local server in Claude Desktop.
 - **API alternative:** Google Search Console API via OAuth 2.0 service account.
   Requires a Google Cloud project with the Search Console API enabled.
 - **Manual export:** Performance → Export (CSV or Google Sheets). Coverage →
@@ -72,6 +101,8 @@ interactively - say "set up tools" to start.
   Analytics Admin API and Data API enabled, Viewer access to the GA4 property, and
   Application Default Credentials with the `analytics.readonly` scope. Setup guide:
   https://developers.google.com/analytics/devguides/MCP
+  - Claude Code: `claude mcp add analytics-mcp -- pipx run analytics-mcp`
+    (after the credentials setup in Google's guide).
 - **API alternative:** GA4 Data API via service account. Requires a Google Cloud
   project with the Analytics Data API enabled.
 - **Manual export:** Reports → Export (CSV, PDF, or Google Sheets). Explorations
@@ -83,7 +114,12 @@ interactively - say "set up tools" to start.
 - **Used by:** content-brief, content-gap, serp-analysis, monthly-report,
   cannibalization-audit, internal-linking
 - **Priority:** High - primary source for keyword and competitive data.
-- **MCP options:** Check Claude Desktop MCP marketplace for SEMrush connectors.
+- **MCP options:** Semrush runs an official remote MCP server at
+  `https://mcp.semrush.com/v2/mcp` (OAuth; calls use API units, so it needs a
+  plan with API units).
+  - Claude Code: `claude mcp add semrush https://mcp.semrush.com/v2/mcp -t http`,
+    then run `/mcp` in a session and authenticate.
+  - Claude Desktop: add it as a custom connector with the same URL.
 - **API alternative:** SEMrush API (paid plans only, usage-based billing). Key
   endpoints: Domain Analytics, Keyword Analytics, Backlinks.
 - **Manual export:** Any report in SEMrush → Export button (CSV, XLSX, PDF).
@@ -95,7 +131,11 @@ interactively - say "set up tools" to start.
 - **Used by:** Same skills as SEMrush - content-brief, content-gap, serp-analysis,
   monthly-report, cannibalization-audit, internal-linking
 - **Priority:** Medium - alternative to SEMrush. Use whichever the team subscribes to.
-- **MCP options:** Check Claude Desktop MCP marketplace for Ahrefs connectors.
+- **MCP options:** Ahrefs runs an official remote MCP server at
+  `https://api.ahrefs.com/mcp/mcp` (OAuth or API key; calls use API units).
+  - Claude Code: `claude mcp add --transport http ahrefs https://api.ahrefs.com/mcp/mcp`,
+    then `/mcp` to authenticate.
+  - Claude Desktop: available in Claude's connector directory.
 - **API alternative:** Ahrefs API v3 (available on higher-tier plans).
 - **Manual export:** Any report → Export (CSV). Site Explorer, Keywords Explorer,
   Content Explorer all support export.
@@ -108,8 +148,10 @@ interactively - say "set up tools" to start.
 - **Used by:** serp-analysis, content-brief, content-gap, monthly-report
 - **Priority:** Medium - cheaper alternative to SEMrush/Ahrefs for API-driven
   workflows. Good for high-volume keyword data pulls.
-- **MCP options:** Check Claude Desktop MCP marketplace. Community MCP servers
-  may exist.
+- **MCP options:** DataForSEO publishes an official MCP server. Remote:
+  `https://mcp.dataforseo.com/http` (Basic auth with your API login). Local:
+  `npx -y dataforseo-mcp-server` with `DATAFORSEO_USERNAME` and
+  `DATAFORSEO_PASSWORD` set in your environment, not in a file.
 - **API:** REST API with pay-per-task pricing. Significantly cheaper than SEMrush
   or Ahrefs for bulk data pulls. Key endpoints: SERP, Keywords Data, Backlinks,
   On-Page.
@@ -125,9 +167,10 @@ interactively - say "set up tools" to start.
 - **Used by:** technical-audit, redirect-mapper, cannibalization-audit,
   schema-generator, internal-linking
 - **Priority:** High for technical work.
-- **MCP:** Screaming Frog shipped an official MCP in SEO Spider v24 with ~29
-  tools, supporting streamable HTTP and STDIO modes. Enable it in SEO Spider's
-  settings.
+- **MCP:** Screaming Frog shipped an official MCP in SEO Spider v24 (paid
+  licence only), supporting streamable HTTP and STDIO modes. Enable it in SEO
+  Spider's settings. With HTTP mode on, Claude Code can add it with
+  `claude mcp add --transport http screaming-frog http://localhost:11435/mcp`.
   - Community alternative: `screaming-frog-mcp` on PyPI (bzsasson/screaming-frog-mcp
     on GitHub - 99 stars, actively maintained as of late 2026). MIT licensed,
     headless and CLI-based.
@@ -146,8 +189,8 @@ interactively - say "set up tools" to start.
   (performance indicators)
 - **Priority:** Medium - CWV data is important for technical audits and
   reporting.
-- **MCP options:** Check Claude Desktop MCP marketplace for PageSpeed or
-  Lighthouse connectors.
+- **MCP options:** No official Google MCP server. Community servers exist
+  (for example `pagespeed-insights-mcp`). The free API below covers most needs.
 - **API:** PageSpeed Insights API (free, no auth required for basic use; API key
   recommended for higher rate limits). Returns both field data (Chrome UX Report)
   and lab data (Lighthouse).
@@ -165,8 +208,11 @@ interactively - say "set up tools" to start.
   (fetching primary sources), feed-update (fetching articles)
 - **Priority:** Low - Playwright covers most crawl needs. Firecrawl is useful as
   a backup when Playwright can't access a page, or for bulk content extraction.
-- **MCP:** `firecrawl-mcp` - available via npm. Check Claude Desktop MCP
-  marketplace.
+- **MCP:** Official. Remote: `https://mcp.firecrawl.dev/v2/mcp` (API key) or
+  the OAuth endpoint; local: `npx -y firecrawl-mcp` with your Firecrawl key set as the environment
+  variable the server's README names (never in a file).
+  - Claude Code: `claude mcp add firecrawl -- npx -y firecrawl-mcp` (pass the key
+    with `-e` as the README shows)
 - **API:** REST API with free and paid tiers.
 - **Notes:** Firecrawl returns clean markdown by default, which is easier for
   Monarch to process than raw HTML. Good for content extraction. Not a

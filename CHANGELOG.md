@@ -6,6 +6,30 @@ Versions follow [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [Unreleased]
+
+### Added
+
+- CONNECTORS.md: "Adding connectors from the Claude Code CLI" section with
+  `claude mcp add`, `claude mcp list`, `/mcp`, scopes, and what a policy block
+  looks like.
+- README: Windows notes for Claude Code (PowerShell install, adding
+  `%USERPROFILE%\.local\bin` to the user PATH when the Environment Variables
+  window is blocked, Git for Windows for `bin/init-client`, `python` vs `python3`).
+
+### Changed
+
+- Connector setup steps in CONNECTORS.md, references/tools/ and the tool-setup
+  skill no longer assume Claude Desktop. Each gives the Claude Code command
+  first and the Claude Desktop route second, using each vendor's official MCP
+  where one exists (Semrush, Ahrefs, GA4, DataForSEO, Firecrawl, Screaming Frog).
+- template-learn and writing-style now say where blueprints and
+  style-feedback.md live in Claude Code (the client folder) as well as in
+  Claude Desktop (project knowledge).
+- SETUP-projects.md regenerated.
+
+---
+
 ## [1.1.0] - 2026-12-08
 
 Client projects now live inside the Monarch repo tree, so every client
