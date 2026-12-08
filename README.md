@@ -123,6 +123,23 @@ You don't need everything connected on day one. Monarch adapts.
 
 Type **"monarch help"** in any conversation for the full guide.
 
+## Updating
+
+Once you've cloned it, pull the latest whenever you want updates:
+
+```bash
+cd monarch-seo
+git pull
+```
+
+That's it. New skills, fixes, and improvements come down automatically. Your client directories and style feedback aren't in the repo, so a pull never touches your local work.
+
+If you're using Claude Desktop Projects, re-run the generator after pulling and re-paste the output:
+
+```bash
+python3 build/generate-projects-setup.py
+```
+
 ## License
 
-Private. Not yet public.
+MIT
