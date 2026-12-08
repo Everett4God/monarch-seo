@@ -7,7 +7,7 @@
 # Monarch SEO
 
 <!-- site:intro -->
-An AI SEO agent that runs in Claude Code or Claude Desktop Projects. Ask for the work in plain English and it picks the right one of its 33 skills: keyword research, content strategy, technical audits and reporting.
+An AI SEO agent that runs in Claude Code or Claude Desktop Projects. Ask for the work in plain English and it picks the right one of its 34 skills: keyword research, content strategy, technical audits and reporting.
 <!-- /site:intro -->
 
 **[everett4god.com/monarch-seo](https://everett4god.com/monarch-seo/)** - learn more about Monarch SEO.
@@ -23,18 +23,35 @@ Or follow the instructions below. Monarch runs in **Claude Code** (CLI, desktop,
 ### Option A: Claude Code (recommended)
 
 <!-- site:option-a -->
-CLI, desktop app or IDE extension. Clone the repo, create a client project, run `claude`, and all 33 skills load.
+CLI, desktop app or IDE extension. Clone the repo, create a client project, run `claude`, and all 34 skills load.
 <!-- /site:option-a -->
 
 ```bash
 git clone https://github.com/Everett4God/monarch-seo.git
 cd monarch-seo
 
-# Set up a client project
-bin/init-client acme-corp
+# Add the launcher to your PATH (one-time setup)
+echo 'export PATH="$HOME/monarch-seo/bin:$PATH"' >> ~/.bashrc
+source ~/.bashrc
 
-# Start working
+# Create a client and start working
+monarch --new acme-corp
+```
+
+Or if you prefer the manual way:
+
+```bash
+bin/init-client acme-corp
+cd clients/acme-corp
 claude
+```
+
+Once the launcher is on your PATH, daily usage is just:
+
+```bash
+monarch acme-corp          # open an existing client
+monarch --new summit-dental # create a new client and open it
+monarch                    # list all your clients
 ```
 
 Each client lives inside the Monarch tree and inherits all skills automatically:
@@ -42,7 +59,7 @@ Each client lives inside the Monarch tree and inherits all skills automatically:
 ```
 monarch-seo/
 ├── CLAUDE.md                 # Core agent (inherited by all clients)
-├── .claude/skills/           # 33 skills (inherited by all clients)
+├── .claude/skills/           # 34 skills (inherited by all clients)
 ├── clients/
 │   └── acme-corp/
 │       ├── CLAUDE.md         # Client-specific overrides
@@ -63,7 +80,7 @@ Chat only, no terminal. Paste `SETUP-projects.md` into a project's instructions 
 3. Paste into the project instructions
 4. Fill in the **Your Client** section at the top
 
-That's it. All 33 skills are baked into the instructions.
+That's it. All 34 skills are baked into the instructions.
 
 If the repo updates, re-run `python3 build/generate-projects-setup.py` and re-paste.
 

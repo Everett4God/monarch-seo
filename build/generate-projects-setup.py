@@ -38,6 +38,7 @@ SKILL_MAP = [
         ("monarch-help", "Monarch Help - Capability Guide"),
         ("monarch", "Monarch - Skill Launcher"),
         ("monarch-update", "Monarch Update - Pull Latest Version"),
+        ("monarch-schedule", "Monarch Schedule - Automated SEO Tasks"),
     ]),
     # Technical
     ("technical", "Technical Skills", [
