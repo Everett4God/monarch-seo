@@ -115,7 +115,7 @@ You don't need everything connected on day one. Monarch adapts.
 
 | Category | Skills |
 |---|---|
-| **Core** | bulletproof, search-status, monarch-tasks, feed-update, page-reader, writing-style, unslopify |
+| **Core** | bulletproof, search-status, monarch-tasks, feed-update, page-reader, writing-style, unslopify, monarch-help |
 | **Technical** | gsc-regex, schema-generator, redirect-mapper, technical-audit, screaming-frog-reader, backlink-analysis, log-file-analysis, hreflang |
 | **Content** | keyword-research, serp-analysis, competitor-analysis, content-brief, title-meta-optimizer, content-gap, internal-linking, cannibalization-audit, local-seo |
 | **Reporting** | monthly-report, seo-news-brief, seo-report, algorithm-update |

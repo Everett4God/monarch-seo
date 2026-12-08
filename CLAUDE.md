@@ -97,6 +97,7 @@ will select the right one. Skills are organized by category.
 | `page-reader` | Visual page analysis - renders pages in a real browser, catches JS content, identifies bot vs. user rendering gaps |
 | `writing-style` | Natural writing quality + persistent feedback capture - avoids AI tells, saves every correction permanently |
 | `unslopify` | Strip filler, AI slop, and formatting bloat from existing deliverables - flags inaccuracies with proof |
+| `monarch-help` | Capability guide - lists what Monarch can do, with examples and skill names |
 
 ### Technical
 | Skill | What it does |
