@@ -111,9 +111,10 @@ monarch-seo/
   user PATH from PowerShell instead, then open a new terminal:
 
   ```powershell
-  $currentPath = [Environment]::GetEnvironmentVariable('PATH', 'User')
-  [Environment]::SetEnvironmentVariable('PATH', "$currentPath;$env:USERPROFILE\.local\bin", 'User')
+  [Environment]::SetEnvironmentVariable("Path", [Environment]::GetEnvironmentVariable("Path", "User") + ";$env:USERPROFILE\.local\bin", "User")
   ```
+
+  Then check it with `claude --version` and `where.exe claude`.
 
 - Install [Git for Windows](https://git-scm.com/downloads/win) for `git clone` and
   Git Bash. `bin/init-client` is a bash script: run it from Git Bash, or ask Claude
