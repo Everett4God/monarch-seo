@@ -6,6 +6,10 @@ description: Strip AI slop, filler, inaccuracies, and formatting bloat from exis
 # Unslopify
 
 ## Trigger
+- **Every deliverable, automatically.** The delivery check in CLAUDE.md runs this
+  skill on each draft before it's shown: the fact check first, then the cuts.
+  In that mode, apply the fixes to the draft, skip the change summary, and
+  report only the inaccuracies corrected, for the check block.
 - "Unslopify this"
 - "Clean this up"
 - "This is sloppy - fix it"

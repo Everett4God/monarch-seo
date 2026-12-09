@@ -12,6 +12,9 @@ if not exist "%CLIENTS%\%~1\" (
   echo No client named '%~1'. Create it with: monarch --new %~1
   exit /b 1
 )
+rem Bring a client made by an older version up to date (silent when current)
+call :findbash
+if defined GBASH "%GBASH%" "%ROOT:\=/%/bin/init-client" --upgrade "%~1"
 cd /d "%CLIENTS%\%~1"
 call claude
 exit /b
@@ -37,10 +40,7 @@ if "%~2"=="" (
   echo Usage: monarch --new client-name
   exit /b 1
 )
-set "GBASH="
-if exist "%ProgramFiles%\Git\bin\bash.exe" set "GBASH=%ProgramFiles%\Git\bin\bash.exe"
-if not defined GBASH if exist "%LOCALAPPDATA%\Programs\Git\bin\bash.exe" set "GBASH=%LOCALAPPDATA%\Programs\Git\bin\bash.exe"
-if not defined GBASH for %%G in (git.exe) do if not "%%~$PATH:G"=="" if exist "%%~dp$PATH:G..\bin\bash.exe" set "GBASH=%%~dp$PATH:G..\bin\bash.exe"
+call :findbash
 if not defined GBASH (
   echo Git Bash not found. Install Git for Windows first, see step 1.
   exit /b 1
@@ -50,6 +50,14 @@ set "R=%ROOT:\=/%"
 cd /d "%CLIENTS%\%~2"
 call claude
 exit /b
+
+:findbash
+rem Sets GBASH to Git Bash's bash.exe, or leaves it empty if Git for Windows is missing.
+set "GBASH="
+if exist "%ProgramFiles%\Git\bin\bash.exe" set "GBASH=%ProgramFiles%\Git\bin\bash.exe"
+if not defined GBASH if exist "%LOCALAPPDATA%\Programs\Git\bin\bash.exe" set "GBASH=%LOCALAPPDATA%\Programs\Git\bin\bash.exe"
+if not defined GBASH for %%G in (git.exe) do if not "%%~$PATH:G"=="" if exist "%%~dp$PATH:G..\bin\bash.exe" set "GBASH=%%~dp$PATH:G..\bin\bash.exe"
+exit /b 0
 
 :banner
 rem Startup banner: the Monarch eye, with version and counts beside it.

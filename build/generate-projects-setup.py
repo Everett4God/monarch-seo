@@ -42,38 +42,38 @@ SKILL_MAP = [
     ]),
     # Technical
     ("technical", "Technical Skills", [
-        ("technical/gsc-regex", "GSC Regex Builder"),
-        ("technical/schema-generator", "Schema Markup Generator"),
-        ("technical/screaming-frog-reader", "Screaming Frog Export Reader"),
-        ("technical/technical-audit", "Technical SEO Audit"),
-        ("technical/redirect-mapper", "Redirect Mapper"),
-        ("technical/backlink-analysis", "Backlink Analysis"),
-        ("technical/log-file-analysis", "Log File Analysis"),
-        ("technical/hreflang", "International SEO / Hreflang"),
+        ("gsc-regex", "GSC Regex Builder"),
+        ("schema-generator", "Schema Markup Generator"),
+        ("screaming-frog-reader", "Screaming Frog Export Reader"),
+        ("technical-audit", "Technical SEO Audit"),
+        ("redirect-mapper", "Redirect Mapper"),
+        ("backlink-analysis", "Backlink Analysis"),
+        ("log-file-analysis", "Log File Analysis"),
+        ("hreflang", "International SEO / Hreflang"),
     ]),
     # Content
     ("content", "Content Skills", [
-        ("content/keyword-research", "Keyword Research & Mapping"),
-        ("content/serp-analysis", "SERP Analysis"),
-        ("content/competitor-analysis", "Competitor Analysis"),
-        ("content/content-brief", "Content Brief"),
-        ("content/content-gap", "Content Gap Analysis"),
-        ("content/title-meta-optimizer", "Title & Meta Description Optimizer"),
-        ("content/internal-linking", "Internal Linking"),
-        ("content/cannibalization-audit", "Cannibalization Audit"),
-        ("content/local-seo", "Local SEO"),
+        ("keyword-research", "Keyword Research & Mapping"),
+        ("serp-analysis", "SERP Analysis"),
+        ("competitor-analysis", "Competitor Analysis"),
+        ("content-brief", "Content Brief"),
+        ("content-gap", "Content Gap Analysis"),
+        ("title-meta-optimizer", "Title & Meta Description Optimizer"),
+        ("internal-linking", "Internal Linking"),
+        ("cannibalization-audit", "Cannibalization Audit"),
+        ("local-seo", "Local SEO"),
     ]),
     # Reporting
     ("reporting", "Reporting Skills", [
-        ("reporting/monthly-report", "Monthly Report"),
-        ("reporting/seo-news-brief", "SEO News Brief"),
-        ("reporting/seo-report", "SEO Report"),
-        ("reporting/algorithm-update", "Algorithm Update Briefing"),
+        ("monthly-report", "Monthly Report"),
+        ("seo-news-brief", "SEO News Brief"),
+        ("seo-report", "SEO Report"),
+        ("algorithm-update", "Algorithm Update Briefing"),
     ]),
     # Aggregation
     ("aggregation", "Data & Aggregation Skills", [
-        ("aggregation/tool-setup", "Tool Setup"),
-        ("aggregation/template-learn", "Template Learn"),
+        ("tool-setup", "Tool Setup"),
+        ("template-learn", "Template Learn"),
     ]),
 ]
 
@@ -82,6 +82,25 @@ def read_file(path: Path) -> str:
     if path.exists():
         return path.read_text(encoding="utf-8")
     return ""
+
+
+def expand_includes(text: str) -> str:
+    """Inline files named by <!-- include: path --> markers (path from repo root).
+
+    Claude Code loads these files through CLAUDE.md imports; Projects has no
+    imports, so the generator copies their text in place.
+    """
+    def _inline(m):
+        inc = REPO_ROOT / m.group(1).strip()
+        body = read_file(inc)
+        if body.startswith("# "):
+            body = body.split("\n", 1)[1] if "\n" in body else ""
+        # Drop the preamble (how Claude Code loads the file); keep the rules
+        idx = body.find("\n#")
+        if idx != -1:
+            body = body[idx:]
+        return body.strip()
+    return re.sub(r"<!--\s*include:\s*([^>]+?)\s*-->", _inline, text)
 
 
 def strip_frontmatter(text: str) -> str:
@@ -163,6 +182,23 @@ def condense_skill(text: str, compact: bool = False) -> str:
     )
 
     if compact:
+        # Drop pointers to Claude Code file loading; Projects inlines the rules
+        text = re.sub(
+            r"The rules live in `references/writing-rules\.md`.*?\n\n",
+            "",
+            text,
+            flags=re.DOTALL,
+        )
+
+        # Shorten each skill's "Data check (runs first)" block to its data
+        # line. The full procedure is in the Reference Rules section.
+        text = re.sub(
+            r"## Data check \(runs first\)\n.*?\n(Data this skill uses: [^\n]+)\n",
+            r"**Data check first** (see Reference Rules). \1\n",
+            text,
+            flags=re.DOTALL,
+        )
+
         # Strip "## Output format" sections - these are examples, not rules.
         text = re.sub(
             r"## Output format\n.*?(?=\n## |\Z)",
@@ -282,9 +318,53 @@ def extract_export_fallback(claude_md: str) -> str:
 
 
 def extract_writing_quality(claude_md: str) -> str:
-    """Extract writing quality section from CLAUDE.md."""
+    """Extract writing quality section from CLAUDE.md, minus its @import line.
+
+    The imported rules are inlined in the Writing Style skill section instead.
+    """
     match = re.search(
         r"(## Writing quality.*?)(?=\n## )",
+        claude_md,
+        flags=re.DOTALL,
+    )
+    if not match:
+        return ""
+    text = re.sub(r"^@\S+\n", "", match.group(1), flags=re.MULTILINE)
+    text = text.replace(
+        "The rules above load from `references/writing-rules.md` at the start of every\n"
+        "session, so they apply to every reply whether or not the `writing-style` skill\n"
+        "runs. The skill adds feedback capture.",
+        "The writing rules are in the Writing Style section above. They apply to every\n"
+        "reply, not only when that skill is named.",
+    )
+    return text.strip()
+
+
+def projects_data_check(claude_md: str) -> str:
+    """Data check for Projects: no MCP or scripts, so data comes from the chat."""
+    text = extract_section(claude_md, "Data check (every data skill)")
+    return re.sub(
+        r"2\. For each one, check what's reachable.*?Use the first that works\.",
+        "2. For each one, check what the operator has pasted or uploaded to the\n"
+        "   chat or project files. Use web search for public data if it's on.",
+        text,
+        flags=re.DOTALL,
+    )
+
+
+def projects_delivery_check(claude_md: str) -> str:
+    """Delivery check for Projects: scripts can't run, so step 3 is dropped."""
+    text = extract_section(claude_md, "Delivery check (every deliverable)")
+    text = re.sub(r"3\. \*\*Script check\.\*\*.*?(?=4\. \*\*Check block)", "", text, flags=re.DOTALL)
+    text = text.replace("4. **Check block.**", "3. **Check block.**")
+    text = re.sub(r"\s*In Claude Desktop Projects, step 3 is skipped[^.]*\.", "", text)
+    return text.strip()
+
+
+def extract_section(claude_md: str, heading: str) -> str:
+    """Extract one ## section of CLAUDE.md by its heading text."""
+    match = re.search(
+        r"(## " + re.escape(heading) + r".*?)(?=\n## |\Z)",
         claude_md,
         flags=re.DOTALL,
     )
@@ -307,7 +387,7 @@ def build_skill_sections(compact: bool = False) -> str:
                 )
                 continue
 
-            content = read_file(skill_file)
+            content = expand_includes(read_file(skill_file))
             condensed = condense_skill(content, compact=compact)
 
             category_skills.append(
@@ -386,11 +466,17 @@ def build_projects_setup(compact: bool = False) -> str:
         "",
         "## Reference Rules",
         "",
-        extract_core_seo_concepts(claude_md) or "*(See CLAUDE.md for core SEO concepts)*",
+        ("*(Core SEO concepts: see the Agent section above.)*"
+         if "**Ranking / position**" in agent_section
+         else extract_core_seo_concepts(claude_md) or "*(See CLAUDE.md for core SEO concepts)*"),
         "",
         extract_sourcing_standards(claude_md) or "",
         "",
         extract_writing_quality(claude_md) or "",
+        "",
+        projects_data_check(claude_md),
+        "",
+        projects_delivery_check(claude_md),
         "",
         extract_export_fallback(claude_md) or "",
         "",

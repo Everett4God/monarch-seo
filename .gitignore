@@ -26,3 +26,6 @@ __pycache__/
 
 # Helper script output (may contain client data)
 script-output/
+
+# Your own names for the hygiene check to block (client names, people, products)
+checks/blocked-names.local.txt

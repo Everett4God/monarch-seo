@@ -14,121 +14,121 @@ and flags them.
 ## Map
 
 ### references/google/search-essentials.md
-- content:serp-analysis
-- content:content-brief
-- technical:technical-audit
+- serp-analysis
+- content-brief
+- technical-audit
 - bulletproof (SEO-specific verification)
 
 ### references/google/technical-seo.md
-- technical:technical-audit
-- technical:redirect-mapper
-- reporting:monthly-report (CWV reporting)
+- technical-audit
+- redirect-mapper
+- monthly-report (CWV reporting)
 
 ### references/google/content-quality.md
-- content:content-brief
-- content:content-gap
+- content-brief
+- content-gap
 - bulletproof (content quality claims)
 
 ### references/google/on-page.md
-- content:title-meta-optimizer
-- content:content-brief
-- content:internal-linking
+- title-meta-optimizer
+- content-brief
+- internal-linking
 
 ### references/google/structured-data.md
-- technical:schema-generator
+- schema-generator
 
 ### references/google/schema-registry.md
-- technical:schema-generator
-- content:serp-analysis (SERP feature eligibility)
-- technical:technical-audit (schema audit)
-- content:content-brief (schema recommendations)
+- schema-generator
+- serp-analysis (SERP feature eligibility)
+- technical-audit (schema audit)
+- content-brief (schema recommendations)
 
 ### references/google/serp-features.md
-- content:serp-analysis
-- reporting:monthly-report (SERP feature impact)
-- reporting:seo-news-brief (AI Overviews coverage)
+- serp-analysis
+- monthly-report (SERP feature impact)
+- seo-news-brief (AI Overviews coverage)
 
 ### references/google/search-console.md
-- technical:gsc-regex
-- reporting:monthly-report
-- aggregation:template-learn (report data pipeline)
+- gsc-regex
+- monthly-report
+- template-learn (report data pipeline)
 
 ### references/bing/webmaster-guidelines.md
-- content:serp-analysis (Bing-specific)
+- serp-analysis (Bing-specific)
 - bulletproof (Bing claims)
 
 ### references/bing/indexing.md
-- technical:technical-audit (Bing-specific)
+- technical-audit (Bing-specific)
 
 ### references/bing/content.md
-- content:content-brief (Bing-specific)
+- content-brief (Bing-specific)
 
 ### references/bing/structured-data.md
-- technical:schema-generator (Bing support)
+- schema-generator (Bing support)
 
 ### references/ai-search/google-aio.md
-- content:serp-analysis (AIO impact)
-- reporting:monthly-report (AIO metrics)
-- reporting:seo-news-brief
+- serp-analysis (AIO impact)
+- monthly-report (AIO metrics)
+- seo-news-brief
 - bulletproof (AIO claims)
 
 ### references/ai-search/chatgpt-search.md
-- reporting:seo-news-brief
+- seo-news-brief
 - bulletproof (ChatGPT search claims)
 
 ### references/ai-search/perplexity.md
-- reporting:seo-news-brief
+- seo-news-brief
 - bulletproof (Perplexity claims)
 
 ### references/ai-search/bing-copilot.md
-- reporting:seo-news-brief
+- seo-news-brief
 
 ### references/cross-platform/technical-fundamentals.md
-- technical:technical-audit
-- technical:redirect-mapper
+- technical-audit
+- redirect-mapper
 
 ### references/cross-platform/content-fundamentals.md
-- content:content-brief
-- content:content-gap
+- content-brief
+- content-gap
 - bulletproof
 
 ### references/branding/default-style.md
-- reporting:monthly-report (report styling)
-- reporting:seo-news-brief (deck styling)
-- reporting:seo-report (report styling)
-- reporting:algorithm-update (report styling)
-- aggregation:template-learn (baseline to compare against learned formats)
+- monthly-report (report styling)
+- seo-news-brief (deck styling)
+- seo-report (report styling)
+- algorithm-update (report styling)
+- template-learn (baseline to compare against learned formats)
 
 ### references/evidence-tiers.md
 - monarch-tasks (classify weekly findings)
 - feed-update (classify article claims)
-- reporting:algorithm-update (tag every assertion)
-- reporting:seo-news-brief (source each news item)
+- algorithm-update (tag every assertion)
+- seo-news-brief (source each news item)
 - bulletproof (evaluate claim evidence quality)
 - search-status (verify against tier-appropriate sources)
 
 ### references/tools/*.md
-- aggregation:tool-setup
-- aggregation:template-learn (report data pipeline)
-- reporting:monthly-report
+- tool-setup
+- template-learn (report data pipeline)
+- monthly-report
 
 ---
 
 ## Reverse map - skills that call other skills
 
 ### page-reader (called by)
-- technical:schema-generator (audit existing schema on live pages)
-- technical:technical-audit (rendering inspection, CWV, mobile layout)
-- content:serp-analysis (view SERP results, analyze competitor pages)
-- content:content-brief (analyze competitor page layouts and structure)
-- content:title-meta-optimizer (see current rendering of titles/descriptions)
-- content:cannibalization-audit (compare page content visually)
-- content:internal-linking (verify link context on live pages)
-- content:content-gap (read competitor pages in Part B)
-- content:competitor-analysis (live page analysis)
-- content:local-seo (local landing page inspection)
-- technical:hreflang (verify existing implementation)
-- reporting:monthly-report (view dashboards, pull visual context)
+- schema-generator (audit existing schema on live pages)
+- technical-audit (rendering inspection, CWV, mobile layout)
+- serp-analysis (view SERP results, analyze competitor pages)
+- content-brief (analyze competitor page layouts and structure)
+- title-meta-optimizer (see current rendering of titles/descriptions)
+- cannibalization-audit (compare page content visually)
+- internal-linking (verify link context on live pages)
+- content-gap (read competitor pages in Part B)
+- competitor-analysis (live page analysis)
+- local-seo (local landing page inspection)
+- hreflang (verify existing implementation)
+- monthly-report (view dashboards, pull visual context)
 
 ### search-status (called by)
 - monarch-tasks (Monday review verification pipeline)
@@ -136,64 +136,64 @@ and flags them.
 - All skills (before recency-sensitive operations)
 
 ### schema-generator (called by)
-- content:content-brief (schema recommendations)
-- content:local-seo (LocalBusiness schema)
-- technical:technical-audit (schema audit section)
-- content:serp-analysis (SERP feature eligibility)
+- content-brief (schema recommendations)
+- local-seo (LocalBusiness schema)
+- technical-audit (schema audit section)
+- serp-analysis (SERP feature eligibility)
 
 ### screaming-frog-reader (called by)
-- technical:technical-audit (crawl data for most audit sections)
-- content:cannibalization-audit (titles, H1s, word counts, URL structure, internal links)
-- content:internal-linking (site content inventory, existing internal link data)
-- content:content-gap (existing page matching from crawl data)
-- content:keyword-research (URL inventory for keyword mapping)
-- content:competitor-analysis (site structure from crawl data)
-- technical:redirect-mapper (old/new URL cataloging)
+- technical-audit (crawl data for most audit sections)
+- cannibalization-audit (titles, H1s, word counts, URL structure, internal links)
+- internal-linking (site content inventory, existing internal link data)
+- content-gap (existing page matching from crawl data)
+- keyword-research (URL inventory for keyword mapping)
+- competitor-analysis (site structure from crawl data)
+- redirect-mapper (old/new URL cataloging)
 
 ### title-meta-optimizer (called by)
-- technical:technical-audit (handoff: fix on-page issues found in audit)
+- technical-audit (handoff: fix on-page issues found in audit)
 
 ### redirect-mapper (called by)
-- technical:technical-audit (handoff: build redirect map when cleanup needed)
-- content:cannibalization-audit (handoff: build redirect map for consolidation)
+- technical-audit (handoff: build redirect map when cleanup needed)
+- cannibalization-audit (handoff: build redirect map for consolidation)
 
 ### content-gap (called by)
-- content:content-brief (gap-driven briefs)
+- content-brief (gap-driven briefs)
 
 ### serp-analysis (called by)
-- content:content-brief (SERP research as input)
+- content-brief (SERP research as input)
 
 ### cannibalization-audit (called by)
-- content:content-brief (A3 cannibalization risk check)
-- content:keyword-research (flag keyword/URL conflicts)
+- content-brief (A3 cannibalization risk check)
+- keyword-research (flag keyword/URL conflicts)
 
 ### keyword-research (feeds into)
-- content:content-brief (keyword targets)
-- content:content-gap (keyword mapping for matching)
-- content:title-meta-optimizer (keyword data per URL)
-- content:internal-linking (keyword → URL for anchor text)
-- content:cannibalization-audit (keyword mapping for overlap detection)
+- content-brief (keyword targets)
+- content-gap (keyword mapping for matching)
+- title-meta-optimizer (keyword data per URL)
+- internal-linking (keyword → URL for anchor text)
+- cannibalization-audit (keyword mapping for overlap detection)
 
 ### bulletproof (quality gate for)
-- reporting:monthly-report (verify claims before delivery)
-- reporting:seo-report (verify claims before delivery)
-- reporting:algorithm-update (verify tier classifications)
+- monthly-report (verify claims before delivery)
+- seo-report (verify claims before delivery)
+- algorithm-update (verify tier classifications)
 
 ### unslopify (quality gate for)
-- reporting:monthly-report (clean narrative before delivery)
-- reporting:seo-report (clean narrative before delivery)
+- monthly-report (clean narrative before delivery)
+- seo-report (clean narrative before delivery)
 
 ### writing-style (applied by)
 - unslopify (anti-AI enforcement)
-- content:title-meta-optimizer (title/description writing)
-- technical:technical-audit (audit narratives)
+- title-meta-optimizer (title/description writing)
+- technical-audit (audit narratives)
 - All skills producing human-readable text
 
 ### template-learn (blueprints consumed by)
-- reporting:monthly-report
-- reporting:seo-news-brief
-- reporting:seo-report
-- reporting:algorithm-update
-- content:content-brief
-- technical:technical-audit
+- monthly-report
+- seo-news-brief
+- seo-report
+- algorithm-update
+- content-brief
+- technical-audit
 - All skills that produce deliverables (blueprint lookup chain)

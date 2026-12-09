@@ -20,7 +20,7 @@ Sources:
   across different searches
 
 ## Filtering
-- Regex filtering uses RE2 syntax (see `technical:gsc-regex` skill for full details)
+- Regex filtering uses RE2 syntax (see `gsc-regex` skill for full details)
 - One regex filter per dimension (queries, pages)
 - Case-insensitive matching by default
 - Partial match by default - anchor with `^` and `$` for exact matching

@@ -102,9 +102,9 @@ monarch-seo/
 │   └── acme-corp/
 │       ├── CLAUDE.md         # Client-specific overrides
 │       ├── client-info.md    # Fill this in
-│       ├── style-feedback.md # Auto-populated as you go
-│       ├── blueprints/       # Learned templates
-│       └── data/             # Exports and working data
+│       ├── style-feedback.md # Your corrections, loaded every session
+│       ├── blueprints/       # Learned templates and their usage log
+│       └── data/             # Exports, working data and saved drafts
 ```
 
 **On Windows:**
@@ -231,8 +231,13 @@ Just ask for what you need. Monarch picks the right skill automatically, or you 
 - "Break down the latest Google algorithm update"
 
 ### Quality checks
-- **"Bulletproof this"** - attacks every claim for truth and accuracy
-- **"Unslopify this"** - strips AI slop and filler from any deliverable
+Every deliverable gets a delivery check before you see it: a Bulletproof triage of
+each claim and number, an Unslopify pass, a script check for banned wording and
+unsourced numbers (Claude Code), and a short check block at the end that shows what
+was checked. Say "skip checks" to leave them off one deliverable.
+
+- **"Bulletproof this"** - runs the full gauntlet on every claim, not just the triage
+- **"Unslopify this"** - strips AI slop and filler from any text you paste in
 - **"Learn this template"** - teach Monarch your format
 - **"Improve this template"** - evidence-based suggestions after repeated use
 
@@ -247,7 +252,7 @@ Every skill works with whatever you have:
 <!-- /site:data-sources -->
 
 <!-- site:data -->
-You don't need every tool connected on day one. Say "set up tools" and Monarch walks you through Google Search Console, GA4, SEMrush or Ahrefs, Screaming Frog, PageSpeed Insights and more.
+You don't need every tool connected on day one. Every data skill checks what's connected before it starts, says what it's working from, and ends with a Data sources line naming each source. Say "set up tools" and Monarch walks you through Google Search Console, GA4, SEMrush or Ahrefs, Screaming Frog, PageSpeed Insights and more.
 <!-- /site:data -->
 
 ## Making it yours
@@ -259,11 +264,11 @@ The persona is commentary, never content. When voice and accuracy pull apart, th
 <!-- /site:persona -->
 
 <!-- site:templates -->
-**Templates.** Upload a finished deliverable, like a monthly report or a content brief, and Monarch builds a blueprint of its format. Every later run of that deliverable follows the blueprint.
+**Templates.** Upload a finished deliverable, like a monthly report or a content brief, and Monarch builds a blueprint of its format. Every later run of that deliverable follows the blueprint, and each one is logged, so "improve this template" works from what you actually sent.
 <!-- /site:templates -->
 
 <!-- site:corrections -->
-**Style feedback.** When you correct its wording, Monarch saves the fix to `style-feedback.md` in that client's project, so the correction carries into future sessions.
+**Style feedback.** When you correct its wording, Monarch saves the fix to `style-feedback.md` in that client's project, and loads it at the start of every session, so the correction sticks.
 <!-- /site:corrections -->
 
 <!-- site:one-client -->

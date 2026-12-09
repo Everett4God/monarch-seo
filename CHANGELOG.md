@@ -18,6 +18,38 @@ Versions follow [Semantic Versioning](https://semver.org/).
 - Startup banner: plain `monarch` now opens with the Monarch eye in ASCII, with
   the version, skill count and client count beside it. Both launchers draw it in
   Monarch teal on color terminals and in plain text when `NO_COLOR` is set.
+- Delivery check (CLAUDE.md): every deliverable now gets a Bulletproof triage, an
+  Unslopify pass, a script check and a check block at the end before it's shown.
+  "Bulletproof this" still runs the full gauntlet. "Skip checks" leaves them off.
+- `checks/deliverable-check.py`: flags banned words and phrases from the writing
+  rules, em dashes, sources with no date, numbers with no source and a missing
+  Data sources line. Standard library only.
+- Data check (CLAUDE.md and 22 data skills): each data skill checks what's
+  connected (MCP, API, browser, export) before it starts, says what it's working
+  from, and names the source of every number.
+- `references/writing-rules.md`: the writing rules, loaded every session through
+  an import in CLAUDE.md, so they apply whether or not the writing-style skill runs.
+- Template usage log: each delivery saves its draft to `data/drafts/` and an entry
+  to `blueprints/usage-log.md`. "Here's what we sent" records the final version.
+  "Improve this template" proposes changes only from patterns in two or more entries.
+- `init-client --upgrade`: brings older client folders up to the current layout.
+  The launchers run it when they open a client.
+- Repo hygiene check now blocks each client's own names (folder name, company and
+  website from `client-info.md`) plus anything in the git-ignored
+  `checks/blocked-names.local.txt`.
+
+### Changed
+
+- Skills moved from category folders to `.claude/skills/<skill-name>/SKILL.md`,
+  the layout Claude Code documents, so all 34 load as skills. The categories stay
+  in the README for reading.
+- Client CLAUDE.md files import `style-feedback.md`, so corrections load at the
+  start of every session. The writing-style skill now saves corrections to that
+  file itself in Claude Code.
+- Monthly report, SEO report and algorithm update briefing run the delivery check
+  instead of offering quality checks at the end.
+- `build/generate-projects-setup.py` inlines included files, adds the data and
+  delivery checks to the Projects file, and no longer repeats the core SEO concepts.
 
 ## [1.2.0] - 2026-12-08
 

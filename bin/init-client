@@ -9,6 +9,13 @@ set -euo pipefail
 #
 # Usage:
 #   monarch-seo/bin/init-client <client-name>
+#   monarch-seo/bin/init-client --upgrade <client-name>
+#
+# --upgrade brings a client made by an older version up to date without
+# touching anything you wrote: it adds any missing file below and the
+# @style-feedback.md import to the client's CLAUDE.md. The launchers run it
+# every time they open a client, and it prints nothing when there's nothing
+# to do.
 #
 # Examples:
 #   bin/init-client acme-corp
@@ -18,9 +25,11 @@ set -euo pipefail
 #   clients/<client-name>/
 #   ├── CLAUDE.md              # Client-specific overrides (inherits root)
 #   ├── client-info.md         # Client profile (fill in)
-#   ├── style-feedback.md      # Writing corrections (auto-populated)
+#   ├── style-feedback.md      # Writing corrections (auto-populated, loads every session)
 #   ├── blueprints/            # Client-specific learned templates
+#   │   └── usage-log.md       # How each blueprint gets used (feeds "improve this template")
 #   └── data/                  # Exports, screenshots, working files
+#       └── drafts/            # Saved deliverable drafts, compared with what was sent
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 MONARCH_ROOT="$(cd "$SCRIPT_DIR/.." && pwd)"
@@ -37,8 +46,85 @@ if [ $# -lt 1 ]; then
     exit 1
 fi
 
+UPGRADE=0
+if [ "$1" = "--upgrade" ]; then
+    if [ $# -lt 2 ]; then
+        echo "Usage: $0 --upgrade <client-name>"
+        exit 1
+    fi
+    UPGRADE=1
+    shift
+fi
+
 CLIENT_NAME="$1"
 PROJECT_DIR="$CLIENTS_DIR/$CLIENT_NAME"
+
+# --- Files every client needs. Each writer only creates a missing file. ---
+
+write_style_feedback() {
+    [ -f "$PROJECT_DIR/style-feedback.md" ] && return 0
+    cat > "$PROJECT_DIR/style-feedback.md" << 'FEEDBACK'
+# Style Feedback
+
+Writing corrections are saved here automatically. This client's CLAUDE.md
+imports this file, so it loads at the start of every session and has the
+highest style priority.
+
+---
+FEEDBACK
+    CHANGED=1
+}
+
+write_usage_log() {
+    mkdir -p "$PROJECT_DIR/blueprints" "$PROJECT_DIR/data/drafts"
+    [ -f "$PROJECT_DIR/blueprints/usage-log.md" ] && return 0
+    cat > "$PROJECT_DIR/blueprints/usage-log.md" << 'USAGELOG'
+# Blueprint usage log
+
+One entry each time a deliverable is built from a blueprint, and one each time
+the operator shares what was actually sent. "Improve this template" reads this
+log and only proposes changes that show up in two or more entries.
+
+Entry format:
+
+### YYYY-MM-DD - blueprint-name
+- Draft: data/drafts/<file>
+- Sections changed in session: [removed, rewritten, reordered, expanded, or none]
+- Data reformatted: [what and how, or none]
+- Corrections: [wording or format fixes the operator asked for, or none]
+- Final as sent: [differences from the draft, or "not shared yet"]
+
+---
+USAGELOG
+    CHANGED=1
+}
+
+add_feedback_import() {
+    local cmd="$PROJECT_DIR/CLAUDE.md"
+    [ -f "$cmd" ] || return 0
+    grep -q '^@style-feedback\.md' "$cmd" && return 0
+    if grep -q '^@client-info\.md' "$cmd"; then
+        awk '{print} /^@client-info\.md/ && !done {print "@style-feedback.md"; done=1}' "$cmd" > "$cmd.tmp" && mv "$cmd.tmp" "$cmd"
+    else
+        { printf '@style-feedback.md\n\n'; cat "$cmd"; } > "$cmd.tmp" && mv "$cmd.tmp" "$cmd"
+    fi
+    CHANGED=1
+}
+
+if [ "$UPGRADE" -eq 1 ]; then
+    if [ ! -d "$PROJECT_DIR" ]; then
+        echo "Error: clients/$CLIENT_NAME doesn't exist."
+        exit 1
+    fi
+    CHANGED=0
+    write_style_feedback
+    write_usage_log
+    add_feedback_import
+    if [ "$CHANGED" -eq 1 ]; then
+        echo "Updated clients/$CLIENT_NAME to the current client layout."
+    fi
+    exit 0
+fi
 
 if [ -d "$PROJECT_DIR" ]; then
     echo "Error: clients/$CLIENT_NAME already exists."
@@ -58,6 +144,7 @@ cat > "$PROJECT_DIR/CLAUDE.md" << 'CLAUDEMD'
 # Client Project
 
 @client-info.md
+@style-feedback.md
 
 ## Working directory
 
@@ -84,10 +171,15 @@ Lookup chain:
 Blueprints from other clients are visible but not used by default. To adopt
 one, copy it into this client's blueprints/ directory.
 
+Every deliverable built from a blueprint is saved to `data/drafts/` and logged
+in `blueprints/usage-log.md` (see "Template system" in the root CLAUDE.md).
+"improve this template" works from that log.
+
 ## Writing feedback
 
-Style corrections are saved to `style-feedback.md` and persist across
-sessions. This file has the highest style priority for this client.
+Style corrections are saved to `style-feedback.md`, imported above, so they
+load at the start of every session. This file has the highest style priority
+for this client.
 CLAUDEMD
 
 # client-info.md -- client profile to fill in
@@ -120,15 +212,10 @@ Fill in what applies. Delete lines you don't need.
 - **KPIs / success metrics:**
 CLIENTINFO
 
-# style-feedback.md -- empty, auto-populated by writing-style skill
-cat > "$PROJECT_DIR/style-feedback.md" << 'FEEDBACK'
-# Style Feedback
-
-Writing corrections are saved here automatically. This file persists
-across sessions and has the highest style priority.
-
----
-FEEDBACK
+# style-feedback.md and the blueprint usage log
+CHANGED=0
+write_style_feedback
+write_usage_log
 
 echo "Done. Client created at: clients/$CLIENT_NAME/"
 echo ""

@@ -18,9 +18,9 @@ skip them and work the old way.
 | `psi-fetch.py` | `.claude/skills/page-reader/scripts/` | PageSpeed Insights API for one URL | Nothing; `MONARCH_GOOGLE_KEY` recommended |
 | `crux-fetch.py` | `.claude/skills/page-reader/scripts/` | Chrome UX Report API for a URL or origin | `MONARCH_GOOGLE_KEY` |
 | `wayback-fetch.py` | `.claude/skills/page-reader/scripts/` | Wayback Machine capture list for one URL | Nothing |
-| `parse-sf-export.py` | `.claude/skills/technical/screaming-frog-reader/scripts/` | Screaming Frog CSV exports | Nothing |
-| `gsc-export-parser.py` | `.claude/skills/reporting/monthly-report/scripts/` | Search Console Performance export (zip, folder or CSVs) | Nothing |
-| `ga4-export-parser.py` | `.claude/skills/reporting/monthly-report/scripts/` | GA4 report CSV export | Nothing |
+| `parse-sf-export.py` | `.claude/skills/screaming-frog-reader/scripts/` | Screaming Frog CSV exports | Nothing |
+| `gsc-export-parser.py` | `.claude/skills/monthly-report/scripts/` | Search Console Performance export (zip, folder or CSVs) | Nothing |
+| `ga4-export-parser.py` | `.claude/skills/monthly-report/scripts/` | GA4 report CSV export | Nothing |
 
 Every script prints its own usage with `--help`.
 

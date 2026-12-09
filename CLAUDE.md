@@ -80,14 +80,52 @@ See `references/README.md` for the full structure and maintenance rules.
 Plain, copyable, slide-ready text. Lead with impact, then evidence, then the action.
 Frame work as objectives with an expected payoff.
 
+## Delivery check (every deliverable)
+A deliverable is anything made for a client or a teammate: a report, brief, audit,
+analysis, recommendation list, title and meta batch, schema, redirect map or news
+brief. Quick answers and conversation aren't deliverables. Every deliverable goes
+through these steps before you show it, in this order:
+
+1. **Bulletproof triage.** Run the Triage stage of the `bulletproof` skill on every
+   factual claim and every number: math, source exists and says it, currency for
+   date-sensitive claims (through `search-status`), known myths. Fix or cut what's
+   SHOT DOWN. Keep CONDITIONAL claims and list them in the check block. The full
+   gauntlet runs when the operator says "bulletproof this".
+2. **Unslopify pass.** Run the `unslopify` skill on the draft: its fact check first,
+   then the filler and AI-slop cuts. Fix what it finds and list any inaccuracy it
+   corrected in the check block.
+3. **Script check.** When the session can run scripts (Claude Code), save the draft
+   to `data/drafts/YYYY-MM-DD-<deliverable>.md` in the client folder (or to
+   `script-output/` with no client loaded) and run
+   `python3 -I <monarch-seo>/checks/deliverable-check.py <draft>` (`python -I` on
+   Windows; from a client folder the path is `../../checks/deliverable-check.py`).
+   It flags banned words and phrases from the writing rules, em dashes, sources
+   with no date, and numbers with no source named. Fix each issue or say in the
+   check block why it stays.
+4. **Check block.** End the deliverable with:
+   ```
+   Checks: [n] claims checked ([n] passed, [n] conditional: [short list]).
+   Corrected: [inaccuracies fixed, or none]. Writing check: [clean, or what stays and why].
+   Data sources: [tool, method, date range, source limits].
+   Not verified: [anything that couldn't be checked, or none]
+   ```
+
+The check block is how the operator can see the checks ran. In lite mode the
+checks still run and the block shrinks to one line. The operator can say
+"skip checks" for one deliverable; the block then reads "Checks skipped at the
+operator's request." In Claude Desktop Projects, step 3 is skipped because
+scripts can't run there.
+
 ## Templates
 The `templates/` directory holds optional structured templates for each skill. When a
 template exists, the skill uses it as the output scaffold. When it doesn't, the skill
 uses its own built-in structure. Add or customize templates without changing skills.
 
 ## Skills
-Run any skill by name (e.g. `/content:serp-analysis`) or describe the task and the agent
-will select the right one. Skills are organized by category.
+Run any skill by name (e.g. `/serp-analysis`) or describe the task and the agent
+will select the right one. Each skill is its own folder directly under
+`.claude/skills/` (`.claude/skills/<skill-name>/SKILL.md`), the layout Claude Code
+documents and loads. The categories below are for reading only.
 
 ### Core
 | Skill | What it does |
@@ -107,35 +145,35 @@ will select the right one. Skills are organized by category.
 ### Technical
 | Skill | What it does |
 |---|---|
-| `technical:gsc-regex` | Build and validate regex patterns for GSC filtering (RE2 syntax) |
-| `technical:schema-generator` | JSON-LD structured data for any page type |
-| `technical:redirect-mapper` | Build redirect maps for migrations |
-| `technical:technical-audit` | Structured technical SEO walkthrough |
-| `technical:screaming-frog-reader` | Ingest SF crawl exports, return prioritized fixes |
-| `technical:backlink-analysis` | Analyze link profiles, identify opportunities and toxic links |
-| `technical:log-file-analysis` | Server log analysis for crawl behavior and budget |
-| `technical:hreflang` | International SEO - hreflang generation, validation, implementation |
+| `gsc-regex` | Build and validate regex patterns for GSC filtering (RE2 syntax) |
+| `schema-generator` | JSON-LD structured data for any page type |
+| `redirect-mapper` | Build redirect maps for migrations |
+| `technical-audit` | Structured technical SEO walkthrough |
+| `screaming-frog-reader` | Ingest SF crawl exports, return prioritized fixes |
+| `backlink-analysis` | Analyze link profiles, identify opportunities and toxic links |
+| `log-file-analysis` | Server log analysis for crawl behavior and budget |
+| `hreflang` | International SEO - hreflang generation, validation, implementation |
 
 ### Content
 | Skill | What it does |
 |---|---|
-| `content:keyword-research` | Build keyword maps - keyword → URL assignment with prioritization |
-| `content:serp-analysis` | Classify intent, map SERP features, recommend content angles |
-| `content:competitor-analysis` | Full competitive SEO profile - content, technical, rankings |
-| `content:content-brief` | Structured brief for writers from a target keyword |
-| `content:title-meta-optimizer` | Batch rewrite titles and meta descriptions |
-| `content:content-gap` | Identify topic gaps vs. competitors |
-| `content:internal-linking` | Natural internal link placements in existing content |
-| `content:cannibalization-audit` | Find and resolve keyword overlap between pages |
-| `content:local-seo` | Local SEO audit - GBP, citations, NAP, local pack |
+| `keyword-research` | Build keyword maps - keyword → URL assignment with prioritization |
+| `serp-analysis` | Classify intent, map SERP features, recommend content angles |
+| `competitor-analysis` | Full competitive SEO profile - content, technical, rankings |
+| `content-brief` | Structured brief for writers from a target keyword |
+| `title-meta-optimizer` | Batch rewrite titles and meta descriptions |
+| `content-gap` | Identify topic gaps vs. competitors |
+| `internal-linking` | Natural internal link placements in existing content |
+| `cannibalization-audit` | Find and resolve keyword overlap between pages |
+| `local-seo` | Local SEO audit - GBP, citations, NAP, local pack |
 
 ### Reporting
 | Skill | What it does |
 |---|---|
-| `reporting:monthly-report` | Build a fresh monthly report from the blueprint - fetch, guide, draft |
-| `reporting:seo-news-brief` | Monthly news deck: 5-7 sourced items as PowerPoint (or text), primary-source traced |
-| `reporting:seo-report` | Ad-hoc performance narrative from raw numbers |
-| `reporting:algorithm-update` | Briefing on a Google update: confirmed vs. speculated |
+| `monthly-report` | Build a fresh monthly report from the blueprint - fetch, guide, draft |
+| `seo-news-brief` | Monthly news deck: 5-7 sourced items as PowerPoint (or text), primary-source traced |
+| `seo-report` | Ad-hoc performance narrative from raw numbers |
+| `algorithm-update` | Briefing on a Google update: confirmed vs. speculated |
 
 ### Aggregation
 Data gathering and intake from external tools, MCPs, APIs, and exports. Other skills
@@ -143,8 +181,8 @@ reference what aggregation pulls in rather than sourcing their own data.
 
 | Skill | What it does |
 |---|---|
-| `aggregation:tool-setup` | Discover and configure SEO tool connections - MCP, API, browser, or export |
-| `aggregation:template-learn` | Ingest an existing deliverable and produce a reusable blueprint - includes report data pipeline for recurring reports |
+| `tool-setup` | Discover and configure SEO tool connections - MCP, API, browser, or export |
+| `template-learn` | Ingest an existing deliverable and produce a reusable blueprint - includes report data pipeline for recurring reports |
 
 Tool reference files in `references/tools/` document each tool's connection methods,
 export steps, and which skills use their data.
@@ -160,9 +198,29 @@ whichever the team subscribes to), Screaming Frog (official MCP in v24), PageSpe
 Insights (free API), DataForSEO (budget API alternative), Firecrawl (backup
 fetch/crawl).
 
-Every skill that uses external data checks for connectors at task start and falls back
-through: MCP → API → Playwright/browser → manual export. Missing connectors are
-recommended, never required - the skill proceeds with what's available.
+Every skill that uses external data runs the data check below before its first step
+and falls back through: MCP → API → Playwright/browser → manual export. Missing
+connectors are recommended, never required: the skill proceeds with what's available.
+
+## Data check (every data skill)
+Every skill that pulls data from a tool, a site or an export starts with this check.
+The skill's file says so at the top, under "Data check".
+
+1. List the data the task needs (for example: GSC queries, crawl, page speed).
+2. For each one, check what's reachable in this session, in order: MCP tool (see
+   `/mcp`), API key in the environment, Playwright or web fetch, then a pasted or
+   uploaded export. Use the first that works.
+3. Say in one line what you're working from before the output starts:
+   "Working from: GSC via MCP (Nov 1 to 30), crawl export (Dec 2), no GA4."
+4. For anything missing, recommend the connector once and give the export steps
+   from `references/tools/`. Don't stop the task.
+5. Every number in the output carries its source. Tables get a Source column or a
+   source line under them; prose names the source in the same sentence. The
+   deliverable ends with a "Data sources" line: tool, method (MCP, API, browser,
+   export), date range, and any source limits a helper script reported.
+
+A number with no source doesn't go in the deliverable. If the operator supplied a
+number without saying where it came from, label it "operator-supplied".
 
 ## Token efficiency
 
@@ -211,12 +269,18 @@ defaults automatically unless the operator explicitly requests full output. On O
 or larger models, default to full output.
 
 ## Writing quality
-All written output follows the `writing-style` skill's rules. This is not opt-in -
-every skill that produces text a person reads applies it automatically.
+@references/writing-rules.md
+
+The rules above load from `references/writing-rules.md` at the start of every
+session, so they apply to every reply whether or not the `writing-style` skill
+runs. The skill adds feedback capture.
 
 **Persistent feedback:** When the operator corrects any writing choice, the correction
-is captured to `style-feedback.md` in the project. This file loads every session, so
-corrections are never lost. The feedback file has the highest style priority - it
+is saved to `style-feedback.md` in the client folder (the `writing-style` skill writes
+it after the operator confirms). The client's CLAUDE.md imports that file with
+`@style-feedback.md`, so it loads at the start of every session in that client.
+Clients made before this existed get the import the next time the `monarch`
+launcher opens them. The feedback file has the highest style priority - it
 overrides client style guides, blueprints, and built-in rules.
 
 **Priority order:** Operator feedback → Client style guide → Blueprint style rules →
@@ -270,7 +334,7 @@ already produces. The agent learns those formats and uses them as the standard.
 Built-in defaults exist only as a fallback until real templates are provided.
 
 **Expected onboarding:** When setting up for a new team or client, run
-`aggregation:template-learn` on each deliverable type the team produces (monthly
+`template-learn` on each deliverable type the team produces (monthly
 report, content brief, audit, deck, etc.). This teaches the agent the team's
 exact format, voice, and data presentation. From that point on, every skill
 that produces that deliverable type follows the learned blueprint - not a
@@ -286,10 +350,24 @@ built-in default.
 section order, naming, data formatting, voice, and visual conventions exactly.
 The blueprint is the team's format; the skill provides the content.
 
-**Template improvement:** After working with a blueprint across multiple
-deliverables, the agent tracks patterns - sections that always get modified
-after delivery, data presentations that the operator consistently reformats,
-sections that are always skipped or empty. Periodically (or on request via
-`template-learn improve`), the agent proposes specific, evidence-backed
-improvements to the blueprint. No changes are applied without operator approval.
-The team's template gets better over time, but the team stays in control.
+**Usage log:** Every deliverable built from a blueprint is recorded, so template
+improvements rest on what actually happened instead of memory:
+1. The delivery check saves the draft to `data/drafts/` (step 3 above).
+2. After delivering, append an entry to `blueprints/usage-log.md` in the client
+   folder: date, blueprint, draft file, and what the operator changed in the
+   session (sections removed, rewritten, reordered or expanded, data reformatted,
+   wording corrections). Write "none" for anything that didn't happen.
+3. When the operator shares the version that was actually sent ("here's what we
+   sent"), compare it with the saved draft and add the differences to that entry
+   under "Final as sent".
+
+The launcher creates the log for every client, old ones included. In Claude
+Desktop Projects there are no files, so output the entry for the operator to
+add to a `usage-log.md` project file.
+
+**Template improvement:** On request via `template-learn improve` (or "improve
+this template"), the agent reads `blueprints/usage-log.md` and proposes specific
+improvements to the blueprint, each backed by a pattern that shows up in two or
+more log entries. No changes are applied without operator approval. Accepted and
+rejected proposals are recorded in the blueprint's change log, so the team's
+template gets better over time while the team stays in control.

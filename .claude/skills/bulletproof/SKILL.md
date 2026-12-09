@@ -6,6 +6,9 @@ description: Adversarial claim verification - attack every assertion for truth, 
 # Bulletproof
 
 ## Trigger
+- **Every deliverable, automatically.** The delivery check in CLAUDE.md runs this
+  skill's Triage stage on every factual claim and number before a deliverable is
+  shown (see "Delivery mode" below).
 - Before including a claim in a deliverable (report, brief, recommendation)
 - When the user asks to verify or validate something
 - When the user says "bulletproof this"
@@ -86,6 +89,19 @@ hints attached:
 
 **Claims killed in triage** get a one-line verdict in the output. No
 gauntlet detail needed - the triage check IS the evidence.
+
+### Delivery mode (the default on every deliverable)
+
+When the delivery check calls this skill, run Triage only, then:
+- Fix or cut every claim that's SHOT DOWN before the deliverable is shown.
+- Send claims that need deeper reasoning (logic, value, a contested source) to
+  the gauntlet only when they carry a recommendation; otherwise mark them
+  CONDITIONAL.
+- Report the counts for the check block: claims checked, passed, conditional
+  (with a few words each).
+
+Don't print per-claim triage detail in delivery mode. The full write-up runs
+when the operator says "bulletproof this".
 
 ---
 

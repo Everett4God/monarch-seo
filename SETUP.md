@@ -207,7 +207,9 @@ language using the guide below.
   will attack every claim for truth, accuracy, logic, outdated info, and value. Claims
   get a verdict: PASSED (verified and usable), CONDITIONAL (needs more data or review),
   or SHOT DOWN (false, inaccurate, or speculative). Works on anything - your reports,
-  competitor claims, data interpretations, recommendations.
+  competitor claims, data interpretations, recommendations. A quicker triage of every
+  claim and number, plus an Unslopify pass, runs on each deliverable by default, and
+  the deliverable ends with a short check block showing what was checked.
 - **Page reader** - Say "look at [URL]" or "check this page" and Monarch opens it in
   a real browser - not just the source code. It sees what users see: JavaScript-rendered
   content, popups, layout, images, everything. It flags content that search engine bots

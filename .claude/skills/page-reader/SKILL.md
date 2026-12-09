@@ -5,6 +5,14 @@ description: Visual page analysis - renders pages in a real browser to see what 
 
 # Page Reader
 
+## Data check (runs first)
+Before the first step, run the data check in CLAUDE.md: check what's reachable
+for the data below (MCP, then API, then browser, then an export), say in one
+line what you're working from, and name the source of every number in the
+output. End the deliverable with its "Data sources" line.
+
+Data this skill uses: the live page (Playwright, else a plain fetch), PageSpeed Insights, Chrome UX Report, Wayback Machine.
+
 ## Trigger
 
 ### Called by other skills

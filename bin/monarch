@@ -106,5 +106,8 @@ if [ ! -d "$PROJECT_DIR" ]; then
     exit 1
 fi
 
+# Bring a client made by an older version up to date (silent when current)
+"$SCRIPT_DIR/init-client" --upgrade "$CLIENT_NAME" || true
+
 cd "$PROJECT_DIR"
 exec claude
