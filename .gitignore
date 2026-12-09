@@ -30,6 +30,7 @@ script-output/
 # Your own names for the hygiene check to block (client names, people, products)
 checks/blocked-names.local.txt
 
-# Monarch update check (last release seen, and the opt-out file)
+# Monarch update check (last release seen, version last started, and the opt-out file)
 .update-check
 .no-update-check
+.seen-version

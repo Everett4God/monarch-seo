@@ -5,6 +5,9 @@
 #   bin/update-check            Print one line if a newer release exists (used by monarch)
 #   bin/update-check --update   Pull the latest Monarch from GitHub (fast-forward only)
 #
+# After an update, the next start also prints a short "what's new" from that
+# release's CHANGELOG.md section, once. A first install shows nothing.
+#
 # The check reads release tags with `git ls-remote`, at most once every 6 hours,
 # with a 3 second timeout. Offline, blocked or slow networks print nothing and
 # never hold up startup. It only tells you; it never installs anything itself.
@@ -15,6 +18,8 @@
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 MONARCH_ROOT="$(cd "$SCRIPT_DIR/.." && pwd)"
 CACHE="$MONARCH_ROOT/.update-check"
+SEEN="$MONARCH_ROOT/.seen-version"
+WHATS_NEW_MAX=6   # changelog items shown after an update
 DEFAULT_URL="https://github.com/Everett4God/monarch-seo.git"
 MAX_AGE=21600   # seconds between network checks (6 hours)
 TIMEOUT=3
@@ -53,14 +58,60 @@ file_age() {
     echo $(( now - then ))
 }
 
-check() {
-    [ -n "${MONARCH_NO_UPDATE_CHECK:-}" ] && return 0
-    [ -e "$MONARCH_ROOT/.no-update-check" ] && return 0
-    command -v git >/dev/null 2>&1 || return 0
+# Short list of what changed in version $1, from its CHANGELOG.md section:
+# the first sentence of each item, at most WHATS_NEW_MAX of them.
+changelog_summary() {
+    awk -v ver="$1" -v max="$WHATS_NEW_MAX" '
+        function flush() {
+            if (item == "") return
+            n++
+            if (n <= max) {
+                gsub(/`|\*\*/, "", item)
+                s = item
+                i = index(s, ". "); if (i > 0) s = substr(s, 1, i)
+                if (length(s) > 90) {
+                    s = substr(s, 1, 87); sub(/ [^ ]*$/, "", s); s = s "..."
+                }
+                print "  - " s
+            }
+            item = ""
+        }
+        /^## \[/ { if (on) { flush(); on = 0; done = 1 } else if (!done && index($0, "## [" ver "]") == 1) on = 1; next }
+        !on { next }
+        /^- /   { flush(); item = substr($0, 3); next }
+        /^  +[^ ]/ { if (item != "") { sub(/^ +/, ""); item = item " " $0 }; next }
+        { flush() }
+        END { if (on) flush(); if (n > max) print "  ...and " (n - max) " more in CHANGELOG.md" }
+    ' "$MONARCH_ROOT/CHANGELOG.md" 2>/dev/null
+}
 
-    local mine latest=""
+# Once per new version: what's new since the last start. A first run only
+# records the version, so a fresh install stays quiet.
+whats_new() {
+    local mine="$1" seen="" summary
+    [ -f "$SEEN" ] && seen="$(head -n 1 "$SEEN" 2>/dev/null | tr -d '\r ')"
+    [ "$seen" = "$mine" ] && return 0
+    echo "$mine" > "$SEEN" 2>/dev/null || return 0
+    [ -n "$seen" ] || return 0
+    newer "$mine" "$seen" || return 0
+    [ -n "$2" ] && return 0   # turned off: record the version, show nothing
+    summary="$(changelog_summary "$mine")"
+    [ -n "$summary" ] || return 0
+    echo "What's new in Monarch v$mine:"
+    echo "$summary"
+    echo ""
+}
+
+check() {
+    local mine latest="" off=""
     mine="$(local_version)"
     [ -n "$mine" ] || return 0
+    [ -n "${MONARCH_NO_UPDATE_CHECK:-}" ] && off=1
+    [ -e "$MONARCH_ROOT/.no-update-check" ] && off=1
+    whats_new "$mine" "$off"
+
+    [ -n "$off" ] && return 0
+    command -v git >/dev/null 2>&1 || return 0
 
     if [ -f "$CACHE" ] && [ "$(file_age "$CACHE")" -lt "$MAX_AGE" ]; then
         latest="$(head -n 1 "$CACHE" 2>/dev/null)"
@@ -108,6 +159,7 @@ update() {
     echo ""
     echo "Monarch is now v$(local_version). Your client folders weren't touched."
     echo "Each client is brought up to date the next time you open it."
+    echo "You'll see what's new the next time you start Monarch."
 }
 
 case "${1:-}" in

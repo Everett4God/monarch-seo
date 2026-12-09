@@ -8,6 +8,10 @@ Versions follow [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Added
+
+- What's new after an update: the first `monarch` start on a new version prints up to six items from that version's CHANGELOG.md section, once. A fresh install, a missing section or the update-check off switch shows nothing.
+
 ## [1.3.0] - 2026-12-09
 
 ### Added

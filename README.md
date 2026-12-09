@@ -289,7 +289,7 @@ Type `/monarch` for the full skill menu, or just describe what you need.
 
 ## Updating
 
-Each time `monarch` starts, it checks GitHub for a newer release and prints one line if there is one. Run `monarch --update` to get it. The update only fast-forwards, so it stops and tells you if you've changed Monarch's own files. The check takes at most 3 seconds, runs at most every 6 hours, and stays quiet when you're offline. To turn it off, set `MONARCH_NO_UPDATE_CHECK=1` or create an empty file named `.no-update-check` in the Monarch folder.
+Each time `monarch` starts, it checks GitHub for a newer release and prints one line if there is one. Run `monarch --update` to get it, and the next start shows a short list of what's new in that release, once. The update only fast-forwards, so it stops and tells you if you've changed Monarch's own files. The check takes at most 3 seconds, runs at most every 6 hours, and stays quiet when you're offline. To turn it off, set `MONARCH_NO_UPDATE_CHECK=1` or create an empty file named `.no-update-check` in the Monarch folder.
 
 Inside Claude Code you can also tell Monarch **"pull the latest updates"** and it'll run `git pull` for you, or type `! git pull` in the input box.
 
