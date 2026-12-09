@@ -80,6 +80,6 @@ echo %L%  (      %T%(   %C%( %P%@%C% )%T%   )%L%      )%N%     skills    %SKILLS
 echo %L%   '.     %T%'.  %C%'-'%T%  .'%L%     .'%N%      clients   %NCLI%
 echo %L%     '-.    %T%'-----'%L%    .-'%N%
 echo %L%        '-...........-'%N%           %G%SEO skills for Claude Code%N%
-echo %G% '--                       --'%N%
+echo %G% '--                       --'    by Everett4God%N%
 echo.
 exit /b 0

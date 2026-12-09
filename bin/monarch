@@ -41,7 +41,7 @@ banner() {
     echo "${l}   '.     ${t}'.  ${c}'-'${t}  .'${l}     .'${r}      clients   ${clients}"
     echo "${l}     '-.    ${t}'-----'${l}    .-'${r}"
     echo "${l}        '-...........-'${r}           ${g}SEO skills for Claude Code${r}"
-    echo "${g} '--                       --'${r}"
+    echo "${g} '--                       --'    by Everett4God${r}"
     echo ""
 }
 
