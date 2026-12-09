@@ -15,6 +15,9 @@ Versions follow [Semantic Versioning](https://semver.org/).
   Bash. README shows the one-line PowerShell PATH setup.
 - `.gitattributes`: keeps `bin/` scripts and Python files LF on Windows
   checkouts so Git Bash can run them, and `.cmd` files CRLF.
+- Startup banner: plain `monarch` now opens with the Monarch eye in ASCII, with
+  the version, skill count and client count beside it. Both launchers draw it in
+  Monarch teal on color terminals and in plain text when `NO_COLOR` is set.
 
 ## [1.2.0] - 2026-12-08
 

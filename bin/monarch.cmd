@@ -16,8 +16,7 @@ cd /d "%CLIENTS%\%~1"
 call claude
 exit /b
 :list
-echo Monarch SEO -- client launcher
-echo.
+call :banner
 if exist "%CLIENTS%\" (
   echo Clients:
   dir /b /ad "%CLIENTS%"
@@ -50,3 +49,37 @@ set "R=%ROOT:\=/%"
 "%GBASH%" "%R%/bin/init-client" "%~2" || exit /b 1
 cd /d "%CLIENTS%\%~2"
 call claude
+exit /b
+
+:banner
+rem Startup banner: the Monarch eye, with version and counts beside it.
+rem Color on Windows 10 and later; set NO_COLOR to get plain text.
+set "ESC=" & set "G=" & set "L=" & set "T=" & set "C=" & set "P=" & set "B=" & set "N="
+if not defined NO_COLOR for /f %%E in ('echo prompt $E^| cmd') do set "ESC=%%E"
+if defined ESC (
+  set "G=%ESC%[38;5;240m"
+  set "L=%ESC%[38;5;252m"
+  set "T=%ESC%[38;5;38m"
+  set "C=%ESC%[38;5;45m"
+  set "P=%ESC%[1;38;5;87m"
+  set "B=%ESC%[1;38;5;38m"
+  set "N=%ESC%[0m"
+)
+set "VER=unknown"
+for /f "tokens=2" %%V in ('findstr /b /c:"**Version:**" "%ROOT%\CLAUDE.md" 2^>nul') do set "VER=%%V"
+set "SKILLS=0"
+for /f %%K in ('dir /s /b "%ROOT%\.claude\skills\SKILL.md" 2^>nul ^| find /c /v ""') do set "SKILLS=%%K"
+set "NCLI=0"
+for /f %%K in ('dir /b /ad "%CLIENTS%" 2^>nul ^| find /c /v ""') do set "NCLI=%%K"
+echo.
+echo %G% ,--                       --,%N%
+echo %L%        .-'''''''''''-.%N%           %B%MONARCH SEO%N%
+echo %L%     .-'    %T%.-----.%L%    '-.%N%        %G%-----------%N%
+echo %L%   .'     %T%.'  %C%.-.%T%  '.%L%     '.%N%      version   %VER%
+echo %L%  (      %T%(   %C%( %P%@%C% )%T%   )%L%      )%N%     skills    %SKILLS%
+echo %L%   '.     %T%'.  %C%'-'%T%  .'%L%     .'%N%      clients   %NCLI%
+echo %L%     '-.    %T%'-----'%L%    .-'%N%
+echo %L%        '-...........-'%N%           %G%SEO skills for Claude Code%N%
+echo %G% '--                       --'%N%
+echo.
+exit /b 0

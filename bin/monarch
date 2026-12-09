@@ -12,10 +12,42 @@ SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 MONARCH_ROOT="$(cd "$SCRIPT_DIR/.." && pwd)"
 CLIENTS_DIR="$MONARCH_ROOT/clients"
 
+# Startup banner: the Monarch eye, with version and counts beside it.
+# Color only on a real terminal; NO_COLOR or TERM=dumb gives plain text.
+banner() {
+    local g="" l="" t="" c="" p="" b="" r=""
+    if [ -t 1 ] && [ -z "${NO_COLOR:-}" ] && [ "${TERM:-}" != "dumb" ]; then
+        g=$'\033[38;5;240m'   # corner brackets
+        l=$'\033[38;5;252m'   # eyelids
+        t=$'\033[38;5;38m'    # iris ring, Monarch teal
+        c=$'\033[38;5;45m'    # inner iris
+        p=$'\033[1;38;5;87m'  # pupil
+        b=$'\033[1;38;5;38m'  # title
+        r=$'\033[0m'
+    fi
+    local version skills clients
+    version="$(sed -n 's/^\*\*Version:\*\* *//p' "$MONARCH_ROOT/CLAUDE.md" 2>/dev/null | head -n 1)"
+    skills="$(find "$MONARCH_ROOT/.claude/skills" -name SKILL.md 2>/dev/null | wc -l | tr -d ' ')"
+    clients=0
+    if [ -d "$CLIENTS_DIR" ]; then
+        clients="$(find "$CLIENTS_DIR" -mindepth 1 -maxdepth 1 -type d 2>/dev/null | wc -l | tr -d ' ')"
+    fi
+    echo ""
+    echo "${g} ,--                       --,${r}"
+    echo "${l}        .-'''''''''''-.${r}           ${b}MONARCH SEO${r}"
+    echo "${l}     .-'    ${t}.-----.${l}    '-.${r}        ${g}-----------${r}"
+    echo "${l}   .'     ${t}.'  ${c}.-.${t}  '.${l}     '.${r}      version   ${version:-unknown}"
+    echo "${l}  (      ${t}(   ${c}( ${p}@${c} )${t}   )${l}      )${r}     skills    ${skills}"
+    echo "${l}   '.     ${t}'.  ${c}'-'${t}  .'${l}     .'${r}      clients   ${clients}"
+    echo "${l}     '-.    ${t}'-----'${l}    .-'${r}"
+    echo "${l}        '-...........-'${r}           ${g}SEO skills for Claude Code${r}"
+    echo "${g} '--                       --'${r}"
+    echo ""
+}
+
 # No args: list clients
 if [ $# -eq 0 ]; then
-    echo "Monarch SEO -- client launcher"
-    echo ""
+    banner
     if [ -d "$CLIENTS_DIR" ] && [ "$(ls -A "$CLIENTS_DIR" 2>/dev/null)" ]; then
         echo "Clients:"
         for dir in "$CLIENTS_DIR"/*/; do
