@@ -8,15 +8,12 @@ Versions follow [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
-### Added
-
-- Update check on startup: `monarch` and `monarch.cmd` print one line when a newer release tag is on GitHub (3 second timeout, at most every 6 hours, silent offline). Turn it off with `MONARCH_NO_UPDATE_CHECK=1` or a `.no-update-check` file.
-- `monarch --update` pulls the latest release (fast-forward only, stops on local changes).
-
 ## [1.3.0] - 2026-12-09
 
 ### Added
 
+- Update check on startup: `monarch` and `monarch.cmd` print one line when a newer release tag is on GitHub (3 second timeout, at most every 6 hours, silent offline). Turn it off with `MONARCH_NO_UPDATE_CHECK=1` or a `.no-update-check` file.
+- `monarch --update` pulls the latest release (fast-forward only, stops on local changes).
 - `bin/monarch.cmd`: Windows launcher for PowerShell and Command Prompt with the
   same commands as `bin/monarch`. `monarch --new` creates the client through Git
   Bash. README shows the one-line PowerShell PATH setup.
