@@ -152,7 +152,7 @@ footer a{color:var(--soft)}
       <h2>Teach it your templates first</h2>
       <p>Monarch is built to work with your team's formats, not replace them. Before you ask it to produce anything, give it a completed example of each deliverable you make. It studies the format the way a new associate would, then matches it from then on.</p>
       <p>It learns from PowerPoint decks, Word documents, PDFs, Markdown, pasted text, shared Google Docs, and even a screenshot of a deliverable. Each format gets its own blueprint. For monthly and quarterly reports, the blueprint also captures the data pipeline: sources, filters, date logic and acquisition steps.</p>
-      <p>After repeated use, say <code>improve this template</code>. Monarch proposes changes based on what it has seen, such as sections you always edit after delivery, and you approve or reject each one.</p>
+      <p>Each delivery is logged in the client's <code>blueprints/usage-log.md</code>, with the draft saved to <code>data/drafts/</code>. Tell Monarch "here's what we sent" and it records the final version too. Then say <code>improve this template</code>: Monarch proposes a change only when it shows up in two or more deliveries, such as a section you always rewrite, and you approve or reject each one.</p>
     </div>
     <div class="panel"><div class="bar">~/template-learn</div><div class="in">
       <ol class="steps">
@@ -170,8 +170,8 @@ footer a{color:var(--soft)}
   <div class="wrap two">
     <div>
       <h2>Corrections stick</h2>
-      <p>The writing-style layer is always on. It steers away from common AI tells such as overused words, filler phrases and robotic structure.</p>
-      <p>When you correct Monarch's wording, tone or phrasing, it saves the correction to <code>style-feedback.md</code> in that client's project and follows it in every later session.</p>
+      <p>The writing rules load at the start of every session, so they're always on. They steer away from common AI tells such as overused words, filler phrases and robotic structure.</p>
+      <p>When you correct Monarch's wording, tone or phrasing, it saves the correction to <code>style-feedback.md</code> in that client's folder. That file loads at the start of every session in that client, so the correction sticks.</p>
     </div>
     <div class="panel"><div class="bar">~/style-feedback.md</div><div class="in">
       <pre class="cmd">"Don't say leverage"
@@ -184,7 +184,7 @@ footer a{color:var(--soft)}
 <section class="band" id="data">
   <div class="wrap">
     <h2>Data and tools</h2>
-    <p class="lede">Every skill works with whatever you have, in this order: live connectors (MCP servers), then API access, then manual exports with click-by-click steps. Say <code>set up tools</code> and Monarch checks what is connected and walks you through the rest. You don't need everything on day one.</p>
+    <p class="lede">Every skill works with whatever you have, in this order: live connectors (MCP servers), then API access, then manual exports with click-by-click steps. Every data skill checks what's connected before it starts, tells you what it's working from, and ends with a Data sources line naming the source of every number. Say <code>set up tools</code> and Monarch walks you through the rest. You don't need everything on day one.</p>
     <div class="tbl" style="margin-top:22px"><table>
       <thead><tr><th>Tool</th><th>What Monarch uses it for</th><th>Priority</th></tr></thead>
       <tbody>
@@ -221,7 +221,8 @@ footer a{color:var(--soft)}
 
 <section class="band" id="checks">
   <div class="wrap">
-    <h2>Quality checks you can run on anything</h2>
+    <h2>Quality checks on every deliverable</h2>
+    <p class="lede">Every deliverable gets a delivery check before you see it: a Bulletproof triage of each claim and number, an Unslopify pass, a script check for banned wording and unsourced numbers in Claude Code, and a short check block at the end that shows what was checked. Say <code>skip checks</code> to leave them off one deliverable. You can also run either check in full on anything:</p>
     <div class="grid2">
       <div class="panel"><div class="bar">~/bulletproof</div><div class="in">
         <h3>"Bulletproof this"</h3>

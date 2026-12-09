@@ -571,12 +571,12 @@ cd monarch-seo</pre>
           <div class="step-check" onclick="event.stopPropagation(); checkStep(this)"></div>
         </div>
         <div class="step-body">
-          <p>Each client gets their own isolated directory. Tell Monarch to run:</p>
+          <p>Each client gets their own isolated folder inside <code>monarch-seo/clients/</code>. From a terminal, run:</p>
           <div class="code-block">
             <button class="copy-btn" onclick="copyCode(this)">Copy</button>
-            <pre>bin/init-client your-client-name ~/clients</pre>
+            <pre>monarch --new your-client-name</pre>
           </div>
-          <p>This creates a full project directory with client info, style feedback, blueprints, and data folders. Fill in <code>client-info.md</code> with the basics about the client.</p>
+          <p>This creates the client's folder with client info, style feedback, a blueprints folder with its usage log, and data folders, then opens Claude Code in it. Older client folders are brought up to date each time you open them. Fill in <code>client-info.md</code> with the basics about the client.</p>
           <div class="note">One client per project directory. Never mix client data across directories.</div>
         </div>
       </div>

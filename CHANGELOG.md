@@ -8,6 +8,8 @@ Versions follow [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [1.3.0] - 2026-12-09
+
 ### Added
 
 - `bin/monarch.cmd`: Windows launcher for PowerShell and Command Prompt with the
@@ -232,6 +234,9 @@ writing-style, unslopify, monarch-help, monarch, monarch-update
 - Monarch house style (gunmetal/teal industrial branding)
 - Website: landing page, setup guide, help page at everett4god.com/monarch-seo/
 
+[1.3.0]: https://github.com/Everett4God/monarch-seo/releases/tag/v1.3.0
+[1.2.0]: https://github.com/Everett4God/monarch-seo/releases/tag/v1.2.0
+[1.1.1]: https://github.com/Everett4God/monarch-seo/releases/tag/v1.1.1
 [1.1.0]: https://github.com/Everett4God/monarch-seo/releases/tag/v1.1.0
 [1.0.2]: https://github.com/Everett4God/monarch-seo/releases/tag/v1.0.2
 [1.0.1]: https://github.com/Everett4God/monarch-seo/releases/tag/v1.0.1
