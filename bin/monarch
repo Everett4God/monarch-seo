@@ -7,6 +7,10 @@ set -euo pipefail
 #   monarch <client-name>    Start Claude Code in that client's directory
 #   monarch                  List available clients
 #   monarch --new <name>     Create a new client and start Claude Code in it
+#   monarch --update         Pull the latest Monarch release
+#
+# Each start checks GitHub for a newer release and prints one line if there is
+# one (see bin/update-check; turn it off with MONARCH_NO_UPDATE_CHECK=1).
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 MONARCH_ROOT="$(cd "$SCRIPT_DIR/.." && pwd)"
@@ -45,9 +49,20 @@ banner() {
     echo ""
 }
 
+# One line when a newer Monarch release is out. Never blocks or fails startup.
+update_notice() {
+    "$SCRIPT_DIR/update-check" 2>/dev/null || true
+}
+
+# --update: pull the latest Monarch
+if [ "${1:-}" = "--update" ]; then
+    exec "$SCRIPT_DIR/update-check" --update
+fi
+
 # No args: list clients
 if [ $# -eq 0 ]; then
     banner
+    update_notice
     if [ -d "$CLIENTS_DIR" ] && [ "$(ls -A "$CLIENTS_DIR" 2>/dev/null)" ]; then
         echo "Clients:"
         for dir in "$CLIENTS_DIR"/*/; do
@@ -66,11 +81,13 @@ if [ $# -eq 0 ]; then
     echo "  monarch <name>        Open client in Claude Code"
     echo "  monarch --new <name>  Create a new client and open it"
     echo "  monarch --root        Open Monarch without a client context"
+    echo "  monarch --update      Pull the latest Monarch release"
     exit 0
 fi
 
 # --root: open from repo root (no client context)
 if [ "$1" = "--root" ]; then
+    update_notice
     cd "$MONARCH_ROOT"
     exec claude
 fi
@@ -82,6 +99,7 @@ if [ "$1" = "--new" ]; then
         exit 1
     fi
     "$SCRIPT_DIR/init-client" "$2"
+    update_notice
     cd "$CLIENTS_DIR/$2"
     exec claude
 fi
@@ -108,6 +126,7 @@ fi
 
 # Bring a client made by an older version up to date (silent when current)
 "$SCRIPT_DIR/init-client" --upgrade "$CLIENT_NAME" || true
+update_notice
 
 cd "$PROJECT_DIR"
 exec claude

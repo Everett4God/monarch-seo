@@ -1,6 +1,8 @@
 @echo off
 rem monarch.cmd -- Windows launcher for Monarch SEO (PowerShell or Command Prompt)
-rem Same commands as bin/monarch: monarch, monarch NAME, monarch --new NAME, monarch --root
+rem Same commands as bin/monarch: monarch, monarch NAME, monarch --new NAME, monarch --root, monarch --update
+rem Each start checks GitHub for a newer release and prints one line if there is one
+rem (see bin/update-check; set MONARCH_NO_UPDATE_CHECK=1 to turn it off).
 rem Put this folder on your user PATH once (see README), then open a new terminal.
 setlocal
 for %%I in ("%~dp0..") do set "ROOT=%%~fI"
@@ -8,6 +10,7 @@ set "CLIENTS=%ROOT%\clients"
 if "%~1"=="" goto list
 if /i "%~1"=="--root" goto root
 if /i "%~1"=="--new" goto new
+if /i "%~1"=="--update" goto update
 if not exist "%CLIENTS%\%~1\" (
   echo No client named '%~1'. Create it with: monarch --new %~1
   exit /b 1
@@ -15,11 +18,13 @@ if not exist "%CLIENTS%\%~1\" (
 rem Bring a client made by an older version up to date (silent when current)
 call :findbash
 if defined GBASH "%GBASH%" "%ROOT:\=/%/bin/init-client" --upgrade "%~1"
+call :updatenotice
 cd /d "%CLIENTS%\%~1"
 call claude
 exit /b
 :list
 call :banner
+call :updatenotice
 if exist "%CLIENTS%\" (
   echo Clients:
   dir /b /ad "%CLIENTS%"
@@ -30,8 +35,10 @@ echo.
 echo   monarch NAME         Open a client in Claude Code
 echo   monarch --new NAME   Create a new client and open it
 echo   monarch --root       Open Monarch without a client
+echo   monarch --update     Pull the latest Monarch release
 exit /b 0
 :root
+call :updatenotice
 cd /d "%ROOT%"
 call claude
 exit /b
@@ -47,9 +54,25 @@ if not defined GBASH (
 )
 set "R=%ROOT:\=/%"
 "%GBASH%" "%R%/bin/init-client" "%~2" || exit /b 1
+call :updatenotice
 cd /d "%CLIENTS%\%~2"
 call claude
 exit /b
+
+:update
+call :findbash
+if not defined GBASH (
+  echo Git Bash not found. Install Git for Windows first, see step 1.
+  exit /b 1
+)
+"%GBASH%" "%ROOT:\=/%/bin/update-check" --update
+exit /b
+
+:updatenotice
+rem One line when a newer Monarch release is out. Needs Git Bash; never blocks startup.
+if not defined GBASH call :findbash
+if defined GBASH "%GBASH%" "%ROOT:\=/%/bin/update-check" 2>nul
+exit /b 0
 
 :findbash
 rem Sets GBASH to Git Bash's bash.exe, or leaves it empty if Git for Windows is missing.
