@@ -8,6 +8,12 @@ Versions follow [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [1.3.2] - 2026-12-21
+
+### Fixed
+
+- `monarch` now works when it's run through a symlink, such as `~/.local/bin/monarch`. Before, it looked for clients and skills in the wrong folder.
+
 ## [1.3.1] - 2026-12-09
 
 ### Added
@@ -242,6 +248,7 @@ writing-style, unslopify, monarch-help, monarch, monarch-update
 - Monarch house style (gunmetal/teal industrial branding)
 - Website: landing page, setup guide, help page at everett4god.com/monarch-seo/
 
+[1.3.2]: https://github.com/Everett4God/monarch-seo/releases/tag/v1.3.2
 [1.3.1]: https://github.com/Everett4God/monarch-seo/releases/tag/v1.3.1
 [1.3.0]: https://github.com/Everett4God/monarch-seo/releases/tag/v1.3.0
 [1.2.0]: https://github.com/Everett4God/monarch-seo/releases/tag/v1.2.0

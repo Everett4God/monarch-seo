@@ -12,7 +12,14 @@ set -euo pipefail
 # Each start checks GitHub for a newer release and prints one line if there is
 # one (see bin/update-check; turn it off with MONARCH_NO_UPDATE_CHECK=1).
 
-SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+# Follow symlinks (e.g. ~/.local/bin/monarch) back to the real bin/ folder.
+SOURCE="${BASH_SOURCE[0]}"
+while [ -L "$SOURCE" ]; do
+    LINK_DIR="$(cd -P "$(dirname "$SOURCE")" && pwd)"
+    SOURCE="$(readlink "$SOURCE")"
+    case "$SOURCE" in /*) ;; *) SOURCE="$LINK_DIR/$SOURCE" ;; esac
+done
+SCRIPT_DIR="$(cd -P "$(dirname "$SOURCE")" && pwd)"
 MONARCH_ROOT="$(cd "$SCRIPT_DIR/.." && pwd)"
 CLIENTS_DIR="$MONARCH_ROOT/clients"
 
